@@ -68,7 +68,7 @@ const LoginPage = () => {
                 router.push('/signup');
             } else {
                 setErrorMessage(error.response?.data?.error || "Une erreur s'est produite");
-                console.log(error.response.data.error);
+                // console.log(error.response.data.error);
             }
         } finally {
             setIsLoading(false);

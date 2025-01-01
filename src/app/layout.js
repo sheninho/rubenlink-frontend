@@ -6,8 +6,8 @@ import AuthProvider from './context/AuthContext'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
-  title: 'Liderkin',
-  description: 'Page sharing app',
+  title: 'RubenLink',
+  description: 'Link as code sharing app',
 }
 
 export default function RootLayout({ children }) {

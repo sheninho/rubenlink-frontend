@@ -2,8 +2,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { eventEmitter } from '../services/eventEmitter';
-import axiosService from '../services/axiosService';
-import { API_URL } from '../services/authService';
 
 const AuthContext = createContext();
 
@@ -50,7 +48,7 @@ export const AuthProvider = ({ children }) => {
         localStorage.removeItem('refreshToken');
         localStorage.removeItem('redirectUrl');
         setAuthState({ accessToken: null, refreshToken: null, isAuthenticated: false, isUserLoading: false });
-        router.push('/auth/connexion')
+        router.push('/')
     }, [router]);
 
     const setRedirectAfterLogin = (url) => {

@@ -1,47 +1,74 @@
 import axios from 'axios';
 import { API_URL } from './authService';
-import { useAuth } from '@/app/context/AuthContext.js';
+
+// On ne peut pas utiliser useAuth() directement ici car c'est un hook
+// Nous allons plutôt créer une fonction de déconnexion réutilisable
+const handleLogout = () => {
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('refreshToken');
+    window.location.href = '/login';
+};
 
 const axiosService = axios.create({
-    baseURL: `${API_URL}`
+    baseURL: API_URL
 });
 
-axiosService.interceptors.request.use(config => {
-    const accessToken = localStorage.getItem('accessToken');
-    const refreshToken = localStorage.getItem('refreshToken');
-    
-    if (accessToken && refreshToken) {
-        console.log('Token d\'accès envoyé:', accessToken);
-        console.log('Token de rafraichissement envoyé:', refreshToken);
-        config.headers.Authorization = `Bearer ${accessToken}`;
-    }
-    return config;
-}, error => {
-    return Promise.reject(error);
-});
-
-axiosService.interceptors.response.use(response => response, async error => {
-    const originalRequest = error.config;
-    const refreshToken = localStorage.getItem('refreshToken');
-    
-    if (error.response.status === 401 && !originalRequest._retry && accessToken && refreshToken) {
-        originalRequest._retry = true;
-        try {
-            const response = await axios.post(`${API_URL}token-refresh/`, {
-                refresh: refreshToken
-            });
-            const { access } = response.data;
-            localStorage.setItem('accessToken', access);
-            originalRequest.headers['Authorization'] = `Bearer ${access}`;
-            return axiosService(originalRequest);
-        } catch (refreshError) {
-            const { logout } = useAuth();
-            logout();
-            console.error('Erreur lors du rafraîchissement du token', refreshError);
-            return Promise.reject(refreshError);
+// Intercepteur pour les requêtes
+axiosService.interceptors.request.use(
+    config => {
+        const accessToken = localStorage.getItem('accessToken');
+        const refreshToken = localStorage.getItem('refreshToken');
+        
+        if (accessToken && refreshToken) {
+            config.headers.Authorization = `Bearer ${accessToken}`;
         }
+        return config;
+    },
+    error => {
+        return Promise.reject(error);
     }
-    return Promise.reject(error);
-});
+);
+
+// Intercepteur pour les réponses
+axiosService.interceptors.response.use(
+    response => response,
+    async error => {
+        const originalRequest = error.config;
+        const refreshToken = localStorage.getItem('refreshToken');
+        const accessToken = localStorage.getItem('accessToken');
+
+        // Vérifier si c'est une erreur 401 et qu'on a les tokens nécessaires
+        if (error.response?.status === 401 && !originalRequest._retry && accessToken && refreshToken) {
+            originalRequest._retry = true;
+
+            try {
+                const response = await axios.post(`${API_URL}token-refresh/`, {
+                    refresh: refreshToken
+                });
+
+                const { access } = response.data;
+                
+                // Mettre à jour le token d'accès
+                localStorage.setItem('accessToken', access);
+                originalRequest.headers['Authorization'] = `Bearer ${access}`;
+                
+                // Réessayer la requête originale
+                return axiosService(originalRequest);
+            } catch (refreshError) {
+                // Si le refresh échoue, déconnecter l'utilisateur
+                console.error('Erreur lors du rafraîchissement du token:', refreshError);
+                handleLogout();
+                return Promise.reject(refreshError);
+            }
+        }
+
+        // Si c'est une erreur 401 sans possibilité de refresh, déconnecter
+        if (error.response?.status === 401) {
+            handleLogout();
+        }
+
+        return Promise.reject(error);
+    }
+);
 
 export default axiosService;

@@ -18,7 +18,7 @@ const TermsPage = () => {
                 },
                 {
                     subtitle: "3. Utilisation acceptable",
-                    text: "Vous vous engagez à ne pas utiliser le service pour :\n- Partager du contenu illégal\n- Diffuser des malwares ou virus\n- Harceler d'autres utilisateurs\n- Surcharger nos systèmes"
+                    text: "Vous vous engagez à ne pas utiliser le service pour surcharger nos systèmes"
                 }
             ]
         },
@@ -37,40 +37,12 @@ const TermsPage = () => {
             ]
         },
         {
-            icon: CreditCard,
-            title: "Conditions de paiement",
-            content: [
-                {
-                    subtitle: "1. Abonnement Premium",
-                    text: "L'abonnement Premium est facturé mensuellement. Le paiement est automatiquement renouvelé sauf annulation de votre part."
-                },
-                {
-                    subtitle: "2. Remboursement",
-                    text: "Nous proposons une garantie satisfait ou remboursé de 30 jours sur l'abonnement Premium."
-                }
-            ]
-        },
-        {
-            icon: Clock,
-            title: "Durée et résiliation",
-            content: [
-                {
-                    subtitle: "1. Durée des codes",
-                    text: "- Version gratuite : codes valides 30 jours\n- Version Premium : codes permanents"
-                },
-                {
-                    subtitle: "2. Résiliation",
-                    text: "Vous pouvez résilier votre compte à tout moment. La résiliation entraîne la suppression de vos codes après 30 jours."
-                }
-            ]
-        },
-        {
             icon: Database,
-            title: "Limites et garanties",
+            title: "Limites du service",
             content: [
                 {
-                    subtitle: "1. Limites du service",
-                    text: "- Version gratuite : 10 codes maximum\n- Taille maximale des URLs : 2048 caractères\n- Bande passante limitée"
+                    subtitle: "1. Limites",
+                    text: "- Maximum de 100 liens\n- Taille maximale des URLs : 2048 caractères\n- Statistiques détaillées des clics\n- Gestion avancée des liens\n- Support réactif"
                 },
                 {
                     subtitle: "2. Garanties",

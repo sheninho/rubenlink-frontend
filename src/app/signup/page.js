@@ -165,19 +165,23 @@ const SignupPage = () => {
 
                         {/* Plan gratuit */}
                         <div className="mt-8 pt-8 border-t-4 border-dashed border-black">
-                            <h2 className="font-bold mb-4 text-lg">🎁 Vos super pouvoirs gratuits :</h2>
+                            <h2 className="font-bold mb-4 text-lg">🎁 Les avantages inclus :</h2>
                             <div className="space-y-3">
                                 <div className="flex items-center gap-2">
                                     <div className="w-2 h-2 rounded-full bg-yellow-400 border-2 border-black"></div>
-                                    <p>Gardez vos codes actifs pendant 30 jours !</p>
+                                    <p>Créez jusqu'à 100 liens</p>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <div className="w-2 h-2 rounded-full bg-cyan-400 border-2 border-black"></div>
-                                    <p>Créez jusqu'à 10 codes magiques ✨</p>
+                                    <p>Statistiques détaillées des clics</p>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <div className="w-2 h-2 rounded-full bg-pink-400 border-2 border-black"></div>
-                                    <p>Découvrez qui utilise vos codes !</p>
+                                    <p>Gestion avancée de vos liens</p>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <div className="w-2 h-2 rounded-full bg-violet-400 border-2 border-black"></div>
+                                    <p>Support réactif</p>
                                 </div>
                             </div>
                         </div>

@@ -13,13 +13,13 @@ const withAuth = (WrappedComponent) => {
       console.log(isAuthenticated);
       if (isAuthenticated === false) {
         setRedirectAfterLogin(pathname);
-        router.push('/auth/connexion');
+        router.push('/login');
       }
     }, [isAuthenticated, pathname, router]);
 
     if (isAuthenticated === null) {
       return (
-        <div className="flex items-center justify-center w-full min-h-screen">
+        <div className="flex items-center justify-center w-full min-h-screen bg-gradient-to-br from-violet-600 to-violet-500">
           <CircularProgress />
         </div>
       );

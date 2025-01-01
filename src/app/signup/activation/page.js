@@ -5,6 +5,20 @@ import axios from 'axios';
 import { ArrowRight, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { API_URL } from '@/app/services/authService';
 
+// Fonction utilitaire pour définir les cookies sécurisés
+const setSecureCookie = async (name, value, days = 7) => {
+    try {
+        // Appel à l'API pour définir le cookie de manière sécurisée
+        await axios.post('/api/auth/set-cookie', {
+            name,
+            value,
+            maxAge: days * 24 * 60 * 60 // Conversion en secondes
+        });
+    } catch (error) {
+        console.error('Erreur lors de la définition du cookie:', error);
+    }
+};
+
 const ActivationPage = () => {
     const [status, setStatus] = useState('activating');
     const [errorMessage, setErrorMessage] = useState('');
@@ -24,8 +38,10 @@ const ActivationPage = () => {
                 const response = await axios.post(`${API_URL}activate-profile/`, { token });
 
                 if (response.data.success) {
-                    localStorage.setItem('accessToken', response.data.access_token);
-                    localStorage.setItem('refreshToken', response.data.refresh_token);
+                    // Définir les cookies de manière sécurisée
+                    await setSecureCookie('accessToken', response.data.access_token, 1); // expire dans 1 jour
+                    await setSecureCookie('refreshToken', response.data.refresh_token, 7); // expire dans 7 jours
+                    
                     setStatus('success');
                     setTimeout(() => router.push('/dashboard'), 2000);
                 }
@@ -53,6 +69,7 @@ const ActivationPage = () => {
                             </h1>
                         </div>
 
+                        {/* Le reste du JSX reste identique */}
                         <div className="space-y-6">
                             {status === 'activating' && (
                                 <div className="flex flex-col items-center gap-4 p-8">

@@ -4,22 +4,8 @@ import axios from 'axios';
 import { API_URL } from '@/app/services/authService';
 import axiosService from '../services/axiosService';
 
-interface AccountLimits {
-    codesLimit: number;
-    codeDurationDays: number;
-}
-
-interface PremiumStatus {
-    isLoading: boolean;
-    isPremium: boolean;
-    accountLimits: AccountLimits;
-    premiumExpiration: string | null;
-    remainingDays: number | null;
-    error: string | null;
-}
-
 export const usePremiumStatus = () => {
-    const [data, setData] = useState<PremiumStatus>({
+    const [data, setData] = useState({
         isLoading: true,
         isPremium: false,
         accountLimits: {

@@ -1,0 +1,90 @@
+"use client";
+import React, { useEffect } from 'react';
+import { Infinity, Zap, BarChart3, Clock, Sparkles } from 'lucide-react';
+
+const PremiumPage = () => {
+    useEffect(() => {
+        const script = document.createElement('script');
+        script.src = 'https://gumroad.com/js/gumroad.js';
+        script.defer = true;
+        document.body.appendChild(script);
+
+        return () => {
+            document.body.removeChild(script);
+        };
+    }, []);
+
+    return (
+        <div className="min-h-screen bg-gradient-to-br from-violet-600 to-violet-500 p-4 md:p-8">
+            <div className="max-w-4xl mx-auto">
+                <div className="text-center text-white mb-12">
+                    <h1 className="text-4xl md:text-5xl font-bold mb-4">Passez à la vitesse supérieure ✨</h1>
+                    <p className="text-xl">Débloquez tout le potentiel de vos codes magiques</p>
+                </div>
+
+                <div className="container">
+                    <div className="relative">
+                        <div className="absolute -top-3 -right-3 w-full h-full bg-pink-400 rounded-3xl -z-10"></div>
+                        <div className="relative bg-black text-white rounded-3xl border-4 border-black p-6 md:p-8">
+                            {/* Badge "Offre limitée" */}
+                            <div className="absolute -top-4 -right-4 bg-yellow-400 text-black px-4 py-1 rounded-full font-bold transform rotate-12 border-2 border-black">
+                                Offre limitée !
+                            </div>
+
+                            <div className="text-center mb-6">
+                                <h2 className="text-2xl font-bold mb-2">Premium</h2>
+                                <p className="text-gray-400">Pour les pros</p>
+                                <div className="mt-4 flex justify-center items-center gap-2">
+                                    <span className="text-gray-400 line-through text-xl">14.99€</span>
+                                    <span className="text-4xl font-bold">9.99€</span>
+                                    <span className="text-gray-400">/mois</span>
+                                </div>
+                            </div>
+
+                            <div className="space-y-4 mb-8">
+                                <div className="flex items-center gap-3">
+                                    <div className="p-1 bg-violet-500 rounded-full">
+                                        <Clock className="w-4 h-4" />
+                                    </div>
+                                    <span>Jusqu'à 100 codes</span>
+                                </div>
+                                <div className="flex items-center gap-3">
+                                    <div className="p-1 bg-violet-500 rounded-full">
+                                        <BarChart3 className="w-4 h-4" />
+                                    </div>
+                                    <span>Statistiques avancées</span>
+                                </div>
+                                <div className="flex items-center gap-3">
+                                    <div className="p-1 bg-violet-500 rounded-full">
+                                        <Zap className="w-4 h-4" />
+                                    </div>
+                                    <span>Modification des URLs</span>
+                                </div>
+                            </div>
+
+                            <div className="relative">
+                                <div className="absolute -top-2 -right-2 w-full h-full bg-gradient-to-r from-yellow-400 to-yellow-300 rounded-xl -z-10 animate-pulse"></div>
+                                <a
+                                    className="gumroad-button w-full bg-white text-black py-4 rounded-xl font-bold hover:bg-gray-50 transform transition duration-300 hover:-translate-y-1 hover:shadow-xl border-4 border-black disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-lg"
+                                    href="https://shunikiem.gumroad.com/l/kosasq"
+                                    data-gumroad-single-product="true"
+                                    data-gumroad-overlay="true"
+                                >
+                                </a>
+                                <p className="text-center text-sm text-gray-400 mt-3">
+                                    Satisfait ou remboursé pendant 30 jours
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="mt-8 text-center text-white">
+                    <p>Des questions ? <a href="/faq" className="underline">Consultez notre FAQ</a></p>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default PremiumPage;

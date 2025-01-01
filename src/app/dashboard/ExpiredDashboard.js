@@ -1,0 +1,256 @@
+"use client";
+import React, { useEffect, useState } from 'react';
+import { AlertTriangle, Loader2, ExternalLink, Sparkles, Home, LogOut } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import axiosService from '@/app/services/axiosService';
+import { API_URL } from '@/app/services/authService';
+import Cookies from 'js-cookie';
+
+const ExpiredDashboard = ({ codesLimit }) => {
+    const router = useRouter();
+    const [codes, setCodes] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+
+    const handleLogout = async () => {
+        try {
+            localStorage.removeItem('accessToken');
+            localStorage.removeItem('refreshToken');
+            Cookies.remove('accessToken', { path: '/' });
+            Cookies.remove('refreshToken', { path: '/' });
+            router.push('/login');
+        } catch (error) {
+            console.error('Erreur lors de la déconnexion:', error);
+        }
+    };
+
+    useEffect(() => {
+        fetchCodes();
+    }, [currentPage]);
+
+    const fetchCodes = async () => {
+        try {
+            setLoading(true);
+            const response = await axiosService.get(`${API_URL}codes/?page=${currentPage}`);
+            if (response.data.success) {
+                setCodes(response.data.data.codes);
+                setTotalPages(response.data.data.pagination.total_pages);
+            }
+        } catch (error) {
+            setError("Erreur lors du chargement des codes");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const formatDate = (isoDate) => {
+        return new Date(isoDate).toLocaleDateString('fr-FR', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+    };
+
+    const getTimeAgo = (isoDate) => {
+        if (!isoDate) return 'Jamais';
+        const diff = new Date() - new Date(isoDate);
+        const minutes = Math.floor(diff / 60000);
+        const hours = Math.floor(minutes / 60);
+        const days = Math.floor(hours / 24);
+        if (days > 0) return `Il y a ${days} jour${days > 1 ? 's' : ''}`;
+        if (hours > 0) return `Il y a ${hours}h`;
+        if (minutes > 0) return `Il y a ${minutes}min`;
+        return "À l'instant";
+    };
+
+    if (loading) {
+        return (
+            <div className="min-h-screen bg-gradient-to-br from-violet-600 to-violet-500 flex items-center justify-center">
+                <Loader2 className="w-8 h-8 text-white animate-spin" />
+            </div>
+        );
+    }
+
+    return (
+        <div className="min-h-screen bg-gradient-to-br from-violet-600 to-violet-500">
+            {/* Header */}
+            <header className="sticky top-0 bg-violet-600 bg-opacity-95 backdrop-blur-sm border-b-4 border-black p-4 z-20">
+                <div className="max-w-6xl mx-auto flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    {/* Expired Banner */}
+                    <div className="bg-red-100 border-l-4 border-red-500 p-4 rounded-lg w-full mb-4">
+                        <div className="flex items-center gap-2">
+                            <AlertTriangle className="w-5 h-5 text-red-500" />
+                            <div className="flex-1">
+                                <p className="text-red-700 font-semibold">
+                                    Votre période d'essai est expirée
+                                </p>
+                                <p className="text-red-600 text-sm">
+                                    Vos codes ne sont plus actifs. Souscrivez à un abonnement pour continuer à les utiliser.
+                                </p>
+                                <div className="relative inline-block mt-3">
+                                    <div className="absolute -top-2 -right-2 w-full h-full bg-red-400 rounded-xl -z-10" />
+                                    <button 
+                                        onClick={() => router.push("/dashboard/subscribe")}
+                                        className="bg-red-500 text-white px-4 py-2 rounded-xl font-bold hover:bg-red-600 transform transition hover:-translate-y-1 border-4 border-black"
+                                    >
+                                        Souscrire maintenant
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h1 className="text-2xl sm:text-3xl font-bold text-white">
+                            ✨ Mes codes magiques
+                        </h1>
+                        <p className="text-white text-sm opacity-90">
+                            {codes.length} / {codesLimit} codes créés
+                        </p>
+                    </div>
+                    <div className="flex gap-3">
+                        {/* Bouton d'accueil */}
+                        <div className="relative">
+                            <div className="absolute -top-2 -right-2 w-full h-full bg-green-400 rounded-xl -z-10" />
+                            <button
+                                onClick={() => router.push("/")}
+                                className="h-full px-4 py-3 bg-white text-black rounded-xl font-bold hover:bg-gray-50 transform transition hover:-translate-y-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border-4 border-black"
+                            >
+                                <Home className="w-5 h-5" />
+                                <span className="text-xs sm:text-base block">Accueil</span>
+                            </button>
+                        </div>
+                        {/* Bouton de déconnexion */}
+                        <div className="relative">
+                            <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-xl -z-10" />
+                            <button
+                                onClick={handleLogout}
+                                className="h-full px-4 py-3 bg-white text-black rounded-xl font-bold hover:bg-gray-50 transform transition hover:-translate-y-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border-4 border-black"
+                            >
+                                <LogOut className="w-5 h-5" />
+                                <span className="text-xs sm:text-base block">Déconnexion</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main className="p-4 max-w-6xl mx-auto space-y-4">
+                {error && (
+                    <div className="bg-red-100 border-l-4 border-red-500 p-4 rounded-lg">
+                        <p className="text-red-700">{error}</p>
+                    </div>
+                )}
+
+                {/* État vide */}
+                {!loading && codes.length === 0 ? (
+                    <div className="relative mt-8">
+                        <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-2xl -z-10" />
+                        <div className="bg-white rounded-2xl border-4 border-black p-8 text-center">
+                            <div className="max-w-md mx-auto">
+                                <div className="w-16 h-16 bg-violet-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                    <Sparkles className="w-8 h-8 text-violet-600" />
+                                </div>
+                                <h2 className="text-2xl font-bold mb-4">
+                                    Aucun code créé
+                                </h2>
+                                <p className="text-gray-600 mb-8">
+                                    Souscrivez à un abonnement pour commencer à créer des codes courts.
+                                </p>
+                                <div className="relative inline-block">
+                                    <div className="absolute -top-2 -right-2 w-full h-full bg-red-400 rounded-xl -z-10" />
+                                    <button
+                                        onClick={() => router.push("/pricing")}
+                                        className="bg-red-500 text-white px-6 py-3 rounded-xl font-bold hover:bg-red-600 transform transition hover:-translate-y-1 border-4 border-black"
+                                    >
+                                        Voir les offres
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                ) : (
+                    <>
+                        {/* Liste des codes (en lecture seule) */}
+                        <div className="opacity-50">
+                            {codes.map((code) => (
+                                <div key={code.code} className="relative mb-4">
+                                    <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-2xl -z-10" />
+                                    <div className="bg-white rounded-2xl border-4 border-black p-4">
+                                        <div className="flex items-start justify-between mb-4">
+                                            <div>
+                                                <div className="flex items-center gap-2 mb-1">
+                                                    <span className="font-mono text-xl font-bold">{code.code}</span>
+                                                </div>
+                                                <p className="text-sm text-gray-500">
+                                                    Créé le {formatDate(code.created_at)}
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div className="relative mb-4">
+                                            <div className="absolute -top-2 -right-2 w-full h-full bg-cyan-400 rounded-lg -z-10" />
+                                            <div className="bg-white rounded-lg border-4 border-black p-3">
+                                                <div className="flex items-center justify-between gap-2">
+                                                    <p className="truncate text-sm flex-1">{code.destination_url}</p>
+                                                    <a
+                                                        href={code.destination_url}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="p-1.5 hover:bg-gray-100 rounded-lg"
+                                                    >
+                                                        <ExternalLink className="w-4 h-4" />
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-3">
+                                            <div className="relative">
+                                                <div className="absolute -top-1.5 -right-1.5 w-full h-full bg-pink-400 rounded-lg -z-10" />
+                                                <div className="bg-white rounded-lg border-4 border-black p-3">
+                                                    <p className="text-xs text-gray-500 mb-1">Clics totaux</p>
+                                                    <p className="text-lg font-bold">{code.total_clicks}</p>
+                                                </div>
+                                            </div>
+                                            <div className="relative">
+                                                <div className="absolute -top-1.5 -right-1.5 w-full h-full bg-yellow-400 rounded-lg -z-10" />
+                                                <div className="bg-white rounded-lg border-4 border-black p-3">
+                                                    <p className="text-xs text-gray-500 mb-1">Dernier clic</p>
+                                                    <p className="text-sm font-bold">{getTimeAgo(code.last_click_at)}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Pagination */}
+                        {totalPages > 1 && (
+                            <div className="flex justify-center gap-2 mt-4">
+                                {Array.from({ length: totalPages }, (_, i) => (
+                                    <button
+                                        key={i + 1}
+                                        onClick={() => setCurrentPage(i + 1)}
+                                        className={`px-4 py-2 rounded-lg border-2 border-black ${
+                                            currentPage === i + 1
+                                                ? 'bg-black text-white'
+                                                : 'bg-white hover:bg-gray-100'
+                                        }`}
+                                    >
+                                        {i + 1}
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+                    </>
+                )}
+            </main>
+        </div>
+    );
+};
+
+export default ExpiredDashboard;

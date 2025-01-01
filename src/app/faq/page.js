@@ -55,33 +55,11 @@ const FAQPage = () => {
             questions: [
                 {
                     question: "Comment fonctionne le service ?",
-                    answer: "Vous collez votre URL longue, nous générons un code court de 5 caractères. Partagez ce code et vos visiteurs seront automatiquement redirigés vers votre URL originale."
+                    answer: "Vous collez votre URL longue, nous générons un code court de 5 caractères. Partagez ce code dans vos vidéos TikTok et vos visiteurs seront automatiquement redirigés vers votre URL originale."
                 },
                 {
                     question: "Combien de codes puis-je créer ?",
-                    answer: "En version gratuite, vous pouvez créer jusqu'à 10 codes actifs. En version Premium, vous avez un nombre illimité de codes."
-                },
-                {
-                    question: "Mes codes expirent-ils ?",
-                    answer: "En version gratuite, vos codes expirent après 30 jours. En version Premium, vos codes sont permanents et n'expirent jamais."
-                }
-            ]
-        },
-        premium: {
-            title: "Premium et Facturation",
-            icon: CreditCard,
-            questions: [
-                {
-                    question: "Combien coûte l'abonnement Premium ?",
-                    answer: "L'abonnement Premium coûte 9€ par mois. Vous pouvez annuler à tout moment."
-                },
-                {
-                    question: "Y a-t-il un engagement ?",
-                    answer: "Non, il n'y a aucun engagement. Vous pouvez annuler votre abonnement à tout moment et il restera actif jusqu'à la fin de la période payée."
-                },
-                {
-                    question: "Proposez-vous une garantie ?",
-                    answer: "Oui, nous proposons une garantie satisfait ou remboursé de 30 jours. Si vous n'êtes pas satisfait, nous vous remboursons intégralement."
+                    answer: "Vous pouvez créer jusqu'à 100 codes actifs."
                 }
             ]
         },
@@ -100,16 +78,12 @@ const FAQPage = () => {
             ]
         },
         stats: {
-            title: "Statistiques et Analytics",
+            title: "Statistiques",
             icon: BarChart3,
             questions: [
                 {
                     question: "Quelles statistiques sont disponibles ?",
                     answer: "Vous pouvez voir le nombre de clics, la localisation des visiteurs, les appareils utilisés, et les heures de pics d'utilisation."
-                },
-                {
-                    question: "Puis-je exporter mes données ?",
-                    answer: "Oui, les utilisateurs Premium peuvent exporter toutes leurs statistiques au format CSV ou PDF."
                 }
             ]
         },
@@ -119,11 +93,11 @@ const FAQPage = () => {
             questions: [
                 {
                     question: "Comment avoir de l'aide ?",
-                    answer: "Vous pouvez nous contacter par email 24/7. Les utilisateurs Premium bénéficient d'un support prioritaire avec réponse garantie sous 24h."
+                    answer: "Vous pouvez nous contacter par email avec une réponse sous 24h."
                 },
                 {
                     question: "Que faire si un code ne fonctionne pas ?",
-                    answer: "Vérifiez que le code n'a pas expiré et qu'il est correctement saisi. En cas de problème, contactez notre support."
+                    answer: "Vérifiez que le code est correctement saisi. En cas de problème, contactez notre support."
                 }
             ]
         }

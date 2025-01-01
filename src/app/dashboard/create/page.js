@@ -48,6 +48,7 @@ const CreatePage = () => {
 
             if (response.data.success) {
                 setCreatedCode(response.data.data);
+                router.push('/dashboard')
                 setUrl('');
             }
         } catch (error) {

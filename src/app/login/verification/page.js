@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import axios from 'axios';
 import { ArrowRight, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { API_URL } from '@/app/services/authService';
+import Cookies from 'js-cookie';  // Ajout de cet import
 
 const VerificationPage = () => {
     const [status, setStatus] = useState('verifying');
@@ -11,6 +12,7 @@ const VerificationPage = () => {
     const router = useRouter();
     const searchParams = useSearchParams();
     const token = searchParams.get('token');
+
 
     useEffect(() => {
         const verifyToken = async () => {
@@ -24,12 +26,30 @@ const VerificationPage = () => {
                 const response = await axios.post(`${API_URL}verify-token/`, { token });
 
                 if (response.data.success) {
+                    // Stocker dans localStorage
                     localStorage.setItem('accessToken', response.data.access_token);
                     localStorage.setItem('refreshToken', response.data.refresh_token);
+                    
+                    // Stocker dans les cookies
+                    // Pour le middleware, on utilise simplement 'token'
+                    Cookies.set('accessToken', response.data.access_token, { 
+                        expires: 7, // expire dans 7 jours
+                        path: '/',
+                        sameSite: 'Lax'
+                    });
+                    
+                    // Stocker le refresh token dans un cookie httpOnly si nécessaire
+                    Cookies.set('refreshToken', response.data.refresh_token, {
+                        expires: 30, // expire dans 30 jours
+                        path: '/',
+                        sameSite: 'Lax'
+                    });
+
                     setStatus('success');
                     setTimeout(() => router.push('/dashboard'), 1500);
                 }
             } catch (error) {
+                console.error(error)
                 setStatus('error');
                 setErrorMessage(error.response?.data?.error || "Une erreur s'est produite lors de la vérification");
             }

@@ -84,7 +84,7 @@ const PaymentFlow = () => {
                             <div className="bg-white rounded-xl border-4 border-black p-4">
                                 <div className="flex justify-between items-center mb-4">
                                     <span className="font-bold">Plan Premium</span>
-                                    <span className="font-bold">3.99€/mois</span>
+                                    <span className="font-bold">9.99€/mois</span>
                                 </div>
                                 <div className="space-y-2 text-sm text-gray-600">
                                     <div className="flex items-center gap-2">
@@ -149,7 +149,7 @@ const PaymentFlow = () => {
                                     type="submit"
                                     className="w-full bg-black text-white py-3 rounded-xl font-bold hover:bg-gray-800 transform transition hover:-translate-y-1 flex items-center justify-center gap-2 border-4 border-black"
                                 >
-                                    Payer 3.99€/mois
+                                    Payer 9.99€/mois
                                 </button>
                             </div>
                         </form>

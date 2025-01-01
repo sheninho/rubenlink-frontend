@@ -57,52 +57,6 @@ const ContactPage = () => {
                     <p className="text-xl">Notre équipe est là pour vous aider</p>
                 </div>
 
-                <div className="grid md:grid-cols-3 gap-6 mb-12">
-                    {/* Email */}
-                    <div className="relative">
-                        <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-2xl -z-10"></div>
-                        <div className="bg-white rounded-2xl border-4 border-black p-6 text-center h-full">
-                            <div className="p-3 bg-violet-500 rounded-full inline-flex items-center justify-center border-4 border-black mb-4">
-                                <Mail className="w-6 h-6 text-white" />
-                            </div>
-                            <h3 className="font-bold mb-2">Email</h3>
-                            <p className="text-gray-600 text-sm">
-                                support@votresite.com
-                            </p>
-                        </div>
-                    </div>
-
-                    {/* Temps de réponse */}
-                    <div className="relative">
-                        <div className="absolute -top-2 -right-2 w-full h-full bg-cyan-400 rounded-2xl -z-10"></div>
-                        <div className="bg-white rounded-2xl border-4 border-black p-6 text-center h-full">
-                            <div className="p-3 bg-violet-500 rounded-full inline-flex items-center justify-center border-4 border-black mb-4">
-                                <Clock className="w-6 h-6 text-white" />
-                            </div>
-                            <h3 className="font-bold mb-2">Délai de réponse</h3>
-                            <p className="text-gray-600 text-sm">
-                                Sous 24h en Premium<br />
-                                Sous 48h en gratuit
-                            </p>
-                        </div>
-                    </div>
-
-                    {/* Chat */}
-                    <div className="relative">
-                        <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-2xl -z-10"></div>
-                        <div className="bg-white rounded-2xl border-4 border-black p-6 text-center h-full">
-                            <div className="p-3 bg-violet-500 rounded-full inline-flex items-center justify-center border-4 border-black mb-4">
-                                <MessageSquare className="w-6 h-6 text-white" />
-                            </div>
-                            <h3 className="font-bold mb-2">Chat Premium</h3>
-                            <p className="text-gray-600 text-sm">
-                                Support en direct<br />
-                                Pour les membres Premium
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
                 {/* Formulaire */}
                 <div className="relative">
                     <div className="absolute -top-4 -right-4 w-full h-full bg-yellow-400 rounded-3xl -z-10"></div>
@@ -123,7 +77,7 @@ const ContactPage = () => {
                                         className="flex-1 p-4 outline-none bg-transparent"
                                         required
                                         value={formData.email}
-                                        onChange={(e) => setFormData({...formData, email: e.target.value})}
+                                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                     />
                                 </div>
                             </div>
@@ -135,11 +89,10 @@ const ContactPage = () => {
                                     className="w-full p-4 bg-white border-4 border-black rounded-xl appearance-none"
                                     required
                                     value={formData.subject}
-                                    onChange={(e) => setFormData({...formData, subject: e.target.value})}
+                                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                                 >
                                     <option value="">Sélectionnez un sujet</option>
                                     <option value="support">Support technique</option>
-                                    <option value="billing">Facturation</option>
                                     <option value="feature">Suggestion</option>
                                     <option value="other">Autre</option>
                                 </select>
@@ -153,7 +106,7 @@ const ContactPage = () => {
                                     className="w-full p-4 bg-white border-4 border-black rounded-xl min-h-[150px] outline-none"
                                     required
                                     value={formData.message}
-                                    onChange={(e) => setFormData({...formData, message: e.target.value})}
+                                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                                 ></textarea>
                             </div>
 
@@ -171,6 +124,7 @@ const ContactPage = () => {
                         </form>
                     </div>
                 </div>
+
 
                 {/* FAQ Link */}
                 <div className="mt-8 text-center">
