@@ -68,7 +68,7 @@ const PremiumPage = () => {
                                     <div className="p-1 bg-violet-500 rounded-full">
                                         <Clock className="w-4 h-4" />
                                     </div>
-                                    <span>Jusqu'à 100 codes</span>
+                                    <span>Jusqu&apos;à 100 codes</span>
                                 </div>
                                 <div className="flex items-center gap-3">
                                     <div className="p-1 bg-violet-500 rounded-full">

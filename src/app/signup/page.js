@@ -81,8 +81,8 @@ const SignupPage = () => {
 
                     <div className="relative bg-white rounded-3xl border-4 border-black p-6 md:p-8">
                         <div className="text-center mb-8">
-                            <h1 className="text-4xl font-bold mb-4">Bienvenue dans l'aventure ! ✨</h1>
-                            <p className="text-gray-600">Rejoignez-nous en quelques secondes, c'est magique !</p>
+                            <h1 className="text-4xl font-bold mb-4">Bienvenue dans l&apos;aventure ! ✨</h1>
+                            <p className="text-gray-600">Rejoignez-nous en quelques secondes, c&apos;est magique !</p>
                         </div>
 
                         <form onSubmit={handleSubmit} className="space-y-6">
@@ -145,7 +145,7 @@ const SignupPage = () => {
                                     ) : (
                                         <>
                                             <Sparkles className="w-6 h-6" />
-                                            C'est parti pour l'aventure !
+                                            C&apos;est parti pour l&apos;aventure !
                                         </>
                                     )}
                                 </button>
@@ -169,7 +169,7 @@ const SignupPage = () => {
                             <div className="space-y-3">
                                 <div className="flex items-center gap-2">
                                     <div className="w-2 h-2 rounded-full bg-yellow-400 border-2 border-black"></div>
-                                    <p>Créez jusqu'à 100 liens</p>
+                                    <p>Créez jusqu&apos;à 100 liens</p>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <div className="w-2 h-2 rounded-full bg-cyan-400 border-2 border-black"></div>
@@ -201,7 +201,7 @@ const SignupPage = () => {
                         )}
 
                         <div className="mt-6 text-center text-sm text-gray-500">
-                            En rejoignant l'aventure, vous acceptez nos{' '}
+                            En rejoignant l&apos;aventure, vous acceptez nos{' '}
                             <a href="/conditions" className="underline hover:text-gray-700">conditions magiques</a>
                         </div>
                     </div>
