@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import axios from 'axios';
 import { ArrowRight, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
@@ -8,18 +8,18 @@ import { API_URL } from '@/app/services/authService';
 // Fonction utilitaire pour définir les cookies sécurisés
 const setSecureCookie = async (name, value, days = 7) => {
     try {
-        // Appel à l'API pour définir le cookie de manière sécurisée
         await axios.post('/api/auth/set-cookie', {
             name,
             value,
-            maxAge: days * 24 * 60 * 60 // Conversion en secondes
+            maxAge: days * 24 * 60 * 60
         });
     } catch (error) {
         console.error('Erreur lors de la définition du cookie:', error);
     }
 };
 
-const ActivationPage = () => {
+// Composant de contenu principal
+const ActivationContent = () => {
     const [status, setStatus] = useState('activating');
     const [errorMessage, setErrorMessage] = useState('');
     const router = useRouter();
@@ -38,9 +38,8 @@ const ActivationPage = () => {
                 const response = await axios.post(`${API_URL}activate-profile/`, { token });
 
                 if (response.data.success) {
-                    // Définir les cookies de manière sécurisée
-                    await setSecureCookie('accessToken', response.data.access_token, 1); // expire dans 1 jour
-                    await setSecureCookie('refreshToken', response.data.refresh_token, 7); // expire dans 7 jours
+                    await setSecureCookie('accessToken', response.data.access_token, 1);
+                    await setSecureCookie('refreshToken', response.data.refresh_token, 7);
                     
                     setStatus('success');
                     setTimeout(() => router.push('/dashboard'), 2000);
@@ -61,6 +60,7 @@ const ActivationPage = () => {
                     <div className="absolute -top-4 -right-4 w-full h-full bg-yellow-400 rounded-3xl -z-10"></div>
 
                     <div className="relative bg-white rounded-3xl border-4 border-black p-6 md:p-8">
+                        {/* ... Le reste du JSX reste identique ... */}
                         <div className="text-center mb-8">
                             <h1 className="text-4xl font-bold mb-4">
                                 {status === 'activating' && "✨ Activation en cours..."}
@@ -69,7 +69,6 @@ const ActivationPage = () => {
                             </h1>
                         </div>
 
-                        {/* Le reste du JSX reste identique */}
                         <div className="space-y-6">
                             {status === 'activating' && (
                                 <div className="flex flex-col items-center gap-4 p-8">
@@ -132,6 +131,19 @@ const ActivationPage = () => {
                 </div>
             </main>
         </div>
+    );
+};
+
+// Composant principal avec Suspense
+const ActivationPage = () => {
+    return (
+        <Suspense fallback={
+            <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-violet-600 to-violet-500">
+                <Loader2 className="w-12 h-12 animate-spin text-white" />
+            </div>
+        }>
+            <ActivationContent />
+        </Suspense>
     );
 };
 
