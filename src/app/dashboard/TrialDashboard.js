@@ -231,9 +231,9 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                         <div className="flex items-center gap-2">
                             <AlertTriangle className="w-5 h-5 text-blue-500" />
                             <div>
-                                <p className="text-blue-700 font-semibold">Période d'essai en cours</p>
+                                <p className="text-blue-700 font-semibold">Période d&apos;essai en cours</p>
                                 <p className="text-blue-600 text-sm">
-                                    Il vous reste {remainingDays} jour{remainingDays > 1 ? 's' : ''} d'essai
+                                    Il vous reste {remainingDays} jour{remainingDays > 1 ? 's' : ''} d&apos;essai
                                 </p>
                             </div>
                         </div>
@@ -468,7 +468,7 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                                     Modifier le code {selectedCode?.code}
                                 </h3>
                                 <p className="text-sm text-gray-500 mt-1">
-                                    Modifiez l'URL de destination de votre code
+                                    Modifiez l&apos;URL de destination de votre code
                                 </p>
                             </div>
                             <button

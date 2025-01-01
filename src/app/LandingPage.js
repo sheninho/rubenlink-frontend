@@ -220,7 +220,7 @@ const LandingPage = () => {
                         <div className="absolute -top-2 -left-2 w-full h-full bg-pink-400 rounded-xl -z-10"></div>
                         <div className="bg-white rounded-xl p-6 border-2 border-black">
                             <h3 className="font-bold text-lg mb-6 flex items-center justify-center gap-2">
-                                <span>2 façons d'utiliser votre code sur TikTok</span>
+                                <span>2 façons d&apos;utiliser votre code sur TikTok</span>
                             </h3>
 
                             <div className="space-y-4">
@@ -229,7 +229,7 @@ const LandingPage = () => {
                                         1
                                     </div>
                                     <div>
-                                        <h4 className="font-semibold mb-1">Montrez le code à l'écran</h4>
+                                        <h4 className="font-semibold mb-1">Montrez le code à l&apos;écran</h4>
                                         <p className="text-sm text-gray-600">
                                             Pour que vos viewers puissent facilement le voir et le retenir
                                         </p>
@@ -259,7 +259,7 @@ const LandingPage = () => {
                             <div className="space-y-3 mb-6">
                                 <p className="text-lg">Voici ce que propose notre service :</p>
                                 <ul className="text-sm space-y-2">
-                                    <li>• Créez jusqu'à 100 codes</li>
+                                    <li>• Créez jusqu&apos;à 100 codes</li>
                                     <li>• Statistiques détaillées des clics</li>
                                     <li>• Gestion avancée de vos codes</li>
                                     <li>• Support réactif</li>
@@ -271,7 +271,7 @@ const LandingPage = () => {
                             >
                                 Commencer gratuitement
                             </button>
-                            <p className="text-sm mt-3 text-gray-400">1 mois d'essai gratuit sans engagement</p>
+                            <p className="text-sm mt-3 text-gray-400">1 mois d&apos;essai gratuit sans engagement</p>
                         </div>
                     </div>
                 </div>

@@ -503,7 +503,7 @@ const DashboardPage = () => {
                                     Modifier le code {selectedCode?.code}
                                 </h3>
                                 <p className="text-sm text-gray-500 mt-1">
-                                    Modifiez l'URL de destination de votre code
+                                    Modifiez l&apos;URL de destination de votre code
                                 </p>
                             </div>
                             <button

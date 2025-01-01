@@ -209,7 +209,7 @@ const LandingPage = () => {
                     {/* En-tête avec proposition de valeur claire */}
                     <div className="text-center text-white mb-8">
                         <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                            Vous aussi partagez vos liens là où c'est impossible
+                            Vous aussi partagez vos liens là où c&apos;est impossible
                         </h1>
                     </div>
 

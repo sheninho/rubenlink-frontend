@@ -74,7 +74,7 @@ const PaymentFlow = () => {
                     <div className="bg-white rounded-3xl border-4 border-black p-6 md:p-8">
                         {/* En-tête */}
                         <div className="text-center mb-8">
-                            <h2 className="text-2xl font-bold mb-2">Plus qu'une étape ! ✨</h2>
+                            <h2 className="text-2xl font-bold mb-2">Plus qu&apos;une étape ! ✨</h2>
                             <p className="text-gray-600">Activez votre compte Premium</p>
                         </div>
 
@@ -117,7 +117,7 @@ const PaymentFlow = () => {
                                     </div>
                                     <div className="grid grid-cols-2 gap-4">
                                         <div>
-                                            <label className="block text-sm font-bold mb-2">Date d'expiration</label>
+                                            <label className="block text-sm font-bold mb-2">Date d&apos;expiration</label>
                                             <input
                                                 type="text"
                                                 placeholder="MM/YY"

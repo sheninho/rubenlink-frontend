@@ -84,7 +84,7 @@ const ExpiredDashboard = ({ codesLimit }) => {
                             <AlertTriangle className="w-5 h-5 text-red-500" />
                             <div className="flex-1">
                                 <p className="text-red-700 font-semibold">
-                                    Votre période d'essai est expirée
+                                    Votre période d&apos;essai est expirée
                                 </p>
                                 <p className="text-red-600 text-sm">
                                     Vos codes ne sont plus actifs. Souscrivez à un abonnement pour continuer à les utiliser.

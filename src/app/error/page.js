@@ -10,7 +10,7 @@ const ErrorPage = () => {
 
                     <div className="relative bg-white rounded-3xl border-4 border-black p-6 md:p-8 text-center">
                         <h1 className="text-6xl font-bold mb-4">Oops!</h1>
-                        <p className="text-xl mb-8">Ce code n'existe pas ou a expiré</p>
+                        <p className="text-xl mb-8">Ce code n&apos;existe pas ou a expiré</p>
 
                         <div className="space-y-4">
                             <button className="w-full bg-black text-white py-4 rounded-xl font-bold hover:bg-gray-800 transform transition hover:-translate-y-1 flex items-center justify-center gap-2">
@@ -20,7 +20,7 @@ const ErrorPage = () => {
 
                             <button className="w-full bg-white border-4 border-black py-4 rounded-xl font-bold hover:bg-gray-50 transform transition hover:-translate-y-1 flex items-center justify-center gap-2">
                                 <Home className="w-5 h-5" />
-                                Retour à l'accueil
+                                Retour à l&apos;accueil
                             </button>
                         </div>
                     </div>

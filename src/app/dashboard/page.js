@@ -63,7 +63,7 @@ const DashboardRouter = () => {
             <div className="min-h-screen bg-gradient-to-br from-violet-600 to-violet-500 p-4">
                 <div className="bg-red-100 border-l-4 border-red-500 p-4 rounded-lg">
                     <p className="text-red-700">
-                        Status d'abonnement invalide
+                        Status d&apos;abonnement invalide
                     </p>
                 </div>
             </div>

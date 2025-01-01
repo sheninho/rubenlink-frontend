@@ -17,7 +17,7 @@ export default function ClientWrapper({ children }) {
         return (
             <div className="flex flex-col items-center justify-center min-h-screen text-center px-4">
                 <h1 className="text-2xl font-bold mb-4">Oops! Something went wrong</h1>
-                <p className="mb-4">We're having trouble loading the page right now.</p>
+                <p className="mb-4">We&apos;re having trouble loading the page right now.</p>
                 <button
                     onClick={() => window.location.reload()}
                     className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
