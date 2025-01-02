@@ -4,9 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import axios from 'axios';
 import { ArrowRight, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { API_URL } from '@/app/services/authService';
-import Cookies from 'js-cookie';
 
-// Composant de contenu séparé
 const VerificationContent = () => {
     const [status, setStatus] = useState('verifying');
     const [errorMessage, setErrorMessage] = useState('');
@@ -28,24 +26,17 @@ const VerificationContent = () => {
                 if (response.data.success) {
                     localStorage.setItem('accessToken', response.data.access_token);
                     localStorage.setItem('refreshToken', response.data.refresh_token);
-                    
-                    Cookies.set('accessToken', response.data.access_token, { 
-                        expires: 7,
-                        path: '/',
-                        sameSite: 'Lax'
-                    });
-                    
-                    Cookies.set('refreshToken', response.data.refresh_token, {
-                        expires: 30,
-                        path: '/',
-                        sameSite: 'Lax'
+                    // Définir les cookies via l'API route
+                    await axios.post('/api/auth/set-cookies', {
+                        accessToken: response.data.access_token,
+                        refreshToken: response.data.refresh_token
                     });
 
                     setStatus('success');
                     setTimeout(() => router.push('/dashboard'), 1500);
                 }
             } catch (error) {
-                console.error(error)
+                console.error(error);
                 setStatus('error');
                 setErrorMessage(error.response?.data?.error || "Une erreur s'est produite lors de la vérification");
             }
@@ -113,7 +104,6 @@ const VerificationContent = () => {
     );
 };
 
-// Composant principal avec Suspense
 const VerificationPage = () => {
     return (
         <Suspense fallback={

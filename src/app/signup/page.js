@@ -58,6 +58,7 @@ const SignupPage = () => {
                 setStatus('error');
             }
         } catch (error) {
+            console.error(error.response.data.error)
             setStatus('error');
             if (error.response?.status === 429) {
                 const waitTimeInSeconds = Math.max(0, (new Date(error.response.data.next_available_email_time) - new Date()) / 1000);

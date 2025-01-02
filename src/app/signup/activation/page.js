@@ -5,19 +5,6 @@ import axios from 'axios';
 import { ArrowRight, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { API_URL } from '@/app/services/authService';
 
-// Fonction utilitaire pour définir les cookies sécurisés
-const setSecureCookie = async (name, value, days = 7) => {
-    try {
-        await axios.post('/api/auth/set-cookie', {
-            name,
-            value,
-            maxAge: days * 24 * 60 * 60
-        });
-    } catch (error) {
-        console.error('Erreur lors de la définition du cookie:', error);
-    }
-};
-
 // Composant de contenu principal
 const ActivationContent = () => {
     const [status, setStatus] = useState('activating');
@@ -38,8 +25,13 @@ const ActivationContent = () => {
                 const response = await axios.post(`${API_URL}activate-profile/`, { token });
 
                 if (response.data.success) {
-                    await setSecureCookie('accessToken', response.data.access_token, 1);
-                    await setSecureCookie('refreshToken', response.data.refresh_token, 7);
+                    localStorage.setItem('accessToken', response.data.access_token);
+                    localStorage.setItem('refreshToken', response.data.refresh_token);
+                    // Définir les cookies via l'API
+                    await axios.post('/api/auth/set-cookies', {
+                        accessToken: response.data.access_token,
+                        refreshToken: response.data.refresh_token
+                    });
                     
                     setStatus('success');
                     setTimeout(() => router.push('/dashboard'), 2000);
@@ -60,7 +52,6 @@ const ActivationContent = () => {
                     <div className="absolute -top-4 -right-4 w-full h-full bg-yellow-400 rounded-3xl -z-10"></div>
 
                     <div className="relative bg-white rounded-3xl border-4 border-black p-6 md:p-8">
-                        {/* ... Le reste du JSX reste identique ... */}
                         <div className="text-center mb-8">
                             <h1 className="text-4xl font-bold mb-4">
                                 {status === 'activating' && "✨ Activation en cours..."}
@@ -134,7 +125,6 @@ const ActivationContent = () => {
     );
 };
 
-// Composant principal avec Suspense
 const ActivationPage = () => {
     return (
         <Suspense fallback={
