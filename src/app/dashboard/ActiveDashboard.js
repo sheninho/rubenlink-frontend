@@ -116,11 +116,11 @@ const DashboardPage = () => {
         try {
             // Supprimer les cookies via l'API
             await axios.post('/api/auth/logout');
-            
+
             // Nettoyer le localStorage si nécessaire
             localStorage.removeItem('accessToken');
             localStorage.removeItem('refreshToken');
-    
+
             // Redirection vers la page de connexion
             router.push('/login');
         } catch (error) {
@@ -309,7 +309,7 @@ const DashboardPage = () => {
                         <div className="relative">
                             <div className="absolute -top-2 -right-2 w-full h-full bg-green-400 rounded-xl -z-10"></div>
                             <button
-                                onClick={() => router.push("/")}
+                                onClick={() => window.open("/", "_blank", 'noopener,noreferrer')}
                                 className="h-full px-4 py-3 bg-white text-black rounded-xl font-bold hover:bg-gray-50 transform transition hover:-translate-y-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border-4 border-black"
                             >
                                 <Home className="w-5 h-5" />

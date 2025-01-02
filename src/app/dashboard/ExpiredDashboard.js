@@ -19,11 +19,11 @@ const ExpiredDashboard = ({ codesLimit }) => {
         try {
             // Supprimer les cookies via l'API
             await axios.post('/api/auth/logout');
-            
+
             // Nettoyer le localStorage si nécessaire
             localStorage.removeItem('accessToken');
             localStorage.removeItem('refreshToken');
-    
+
             // Redirection vers la page de connexion
             router.push('/login');
         } catch (error) {
@@ -96,7 +96,7 @@ const ExpiredDashboard = ({ codesLimit }) => {
                                 </p>
                                 <div className="relative inline-block mt-3">
                                     <div className="absolute -top-2 -right-2 w-full h-full bg-red-400 rounded-xl -z-10" />
-                                    <button 
+                                    <button
                                         onClick={() => router.push("/dashboard/subscribe")}
                                         className="bg-red-500 text-white px-4 py-2 rounded-xl font-bold hover:bg-red-600 transform transition hover:-translate-y-1 border-4 border-black"
                                     >
@@ -120,7 +120,7 @@ const ExpiredDashboard = ({ codesLimit }) => {
                         <div className="relative">
                             <div className="absolute -top-2 -right-2 w-full h-full bg-green-400 rounded-xl -z-10" />
                             <button
-                                onClick={() => router.push("/")}
+                                onClick={() => window.open("/", "_blank", 'noopener,noreferrer')}
                                 className="h-full px-4 py-3 bg-white text-black rounded-xl font-bold hover:bg-gray-50 transform transition hover:-translate-y-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border-4 border-black"
                             >
                                 <Home className="w-5 h-5" />
@@ -240,11 +240,10 @@ const ExpiredDashboard = ({ codesLimit }) => {
                                     <button
                                         key={i + 1}
                                         onClick={() => setCurrentPage(i + 1)}
-                                        className={`px-4 py-2 rounded-lg border-2 border-black ${
-                                            currentPage === i + 1
+                                        className={`px-4 py-2 rounded-lg border-2 border-black ${currentPage === i + 1
                                                 ? 'bg-black text-white'
                                                 : 'bg-white hover:bg-gray-100'
-                                        }`}
+                                            }`}
                                     >
                                         {i + 1}
                                     </button>
