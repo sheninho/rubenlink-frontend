@@ -3,10 +3,20 @@ import { API_URL } from './authService';
 
 // On ne peut pas utiliser useAuth() directement ici car c'est un hook
 // Nous allons plutôt créer une fonction de déconnexion réutilisable
-const handleLogout = () => {
-    localStorage.removeItem('accessToken');
-    localStorage.removeItem('refreshToken');
-    window.location.href = '/login';
+const handleLogout = async () => {
+    try {
+        // Supprimer les cookies via l'API
+        await axios.post('/api/auth/logout');
+        
+        // Nettoyer le localStorage si nécessaire
+        localStorage.removeItem('accessToken');
+        localStorage.removeItem('refreshToken');
+
+        // Redirection vers la page de connexion
+        router.push('/login');
+    } catch (error) {
+        console.error('Erreur lors de la déconnexion:', error);
+    }
 };
 
 const axiosService = axios.create({

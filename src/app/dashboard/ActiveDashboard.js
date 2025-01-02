@@ -113,14 +113,13 @@ const DashboardPage = () => {
 
     const handleLogout = async () => {
         try {
-            // Nettoyer le localStorage
+            // Supprimer les cookies via l'API
+            await axios.post('/api/auth/logout');
+            
+            // Nettoyer le localStorage si nécessaire
             localStorage.removeItem('accessToken');
             localStorage.removeItem('refreshToken');
-
-            // Nettoyer les cookies
-            Cookies.remove('accessToken', { path: '/' });
-            Cookies.remove('refreshToken', { path: '/' });
-
+    
             // Redirection vers la page de connexion
             router.push('/login');
         } catch (error) {

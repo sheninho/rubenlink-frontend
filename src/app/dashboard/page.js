@@ -3,7 +3,6 @@ import React, { useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import axiosService from '@/app/services/axiosService';
 import { API_URL } from '@/app/services/authService';
-import withAuth from '../hoc/authRequired';
 import TrialDashboard from './TrialDashboard';
 import ActiveDashboard from './ActiveDashboard';
 import ExpiredDashboard from './ExpiredDashboard';

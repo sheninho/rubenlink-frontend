@@ -80,10 +80,14 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
 
     const handleLogout = async () => {
         try {
+            // Supprimer les cookies via l'API
+            await axios.post('/api/auth/logout');
+            
+            // Nettoyer le localStorage si nécessaire
             localStorage.removeItem('accessToken');
             localStorage.removeItem('refreshToken');
-            Cookies.remove('accessToken', { path: '/' });
-            Cookies.remove('refreshToken', { path: '/' });
+    
+            // Redirection vers la page de connexion
             router.push('/login');
         } catch (error) {
             console.error('Erreur lors de la déconnexion:', error);
