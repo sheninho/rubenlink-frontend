@@ -4,6 +4,7 @@ import { Plus, Home, Trash2, Edit, Copy, ExternalLink, AlertTriangle, Sparkles, 
 import { useRouter } from 'next/navigation';
 import { usePremiumStatus } from '../hooks/usePremiumStatus';
 import axiosService from '@/app/services/axiosService';
+import axios from 'axios';
 import { API_URL } from '@/app/services/authService';
 import Cookies from 'js-cookie';
 
