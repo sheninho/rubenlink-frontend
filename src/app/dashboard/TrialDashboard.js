@@ -366,13 +366,6 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                                                             </span>
                                                         )}
                                                     </button>
-                                                    <button
-                                                        onClick={() => generatePNG(code)}
-                                                        className="p-1.5 hover:bg-gray-100 rounded-lg transition"
-                                                        title="Télécharger en PNG"
-                                                    >
-                                                        <Download className="w-4 h-4" />
-                                                    </button>
                                                 </div>
                                             </div>
                                             <p className="text-sm text-gray-500">Créé le {formatDate(code.created_at)}</p>
