@@ -13,14 +13,12 @@ export function middleware(request: NextRequest) {
     // Liste des routes protégées qui nécessitent une authentification
     const protectedRoutes = [
         '/dashboard',
-        '/premium',
     ]
 
     // Liste des routes publiques
     const publicRoutes = [
         '/',
         '/login',
-        '/signup',
         '/faq',
         '/conditions',
         '/contact',
@@ -52,7 +50,7 @@ export function middleware(request: NextRequest) {
     }
 
     // Routes accessibles uniquement aux non-connectés
-    const authOnlyRoutes = ['/login', '/signup']
+    const authOnlyRoutes = ['/login']
     if (accessToken && authOnlyRoutes.some(route => pathname.startsWith(route))) {
         // Rediriger vers le dashboard si déjà connecté
         return NextResponse.redirect(new URL('/dashboard', request.url))
@@ -75,10 +73,8 @@ export const config = {
     matcher: [
         // Routes protégées
         '/dashboard/:path*',  // Inclut /dashboard et tous ses sous-chemins
-        '/premium/:path*',
         // Routes d'authentification
         '/login/:path*',     // Inclut verification
-        '/signup/:path*',    // Inclut activation
         // Routes publiques (pour la redirection si déjà connecté)
         '/',
     ]

@@ -266,7 +266,7 @@ const LandingPage = () => {
                                 </ul>
                             </div>
                             <button
-                                onClick={() => router.push('/signup')}
+                                onClick={() => router.push('/login')}
                                 className="bg-white text-black px-6 py-3 rounded-xl font-bold hover:bg-gray-100 transform transition hover:-translate-y-1"
                             >
                                 Commencer gratuitement

@@ -8,7 +8,7 @@ import { API_URL } from '@/app/services/authService';
 const LoginPage = () => {
     const [email, setEmail] = useState('');
     const [isLoading, setIsLoading] = useState(false);
-    const [status, setStatus] = useState('idle'); // 'idle', 'success', 'error'
+    const [status, setStatus] = useState('idle');
     const [errorMessage, setErrorMessage] = useState('');
     const [countdown, setCountdown] = useState(0);
     const router = useRouter();
@@ -47,7 +47,10 @@ const LoginPage = () => {
 
         setIsLoading(true);
         try {
-            const response = await axios.post(`${API_URL}login/`, { email });
+            const response = await axios.post(`${API_URL}auth/`, { 
+                email,
+                type: 'login'  // Spécifie que c'est une tentative de connexion
+            });
             
             if (response.data.success) {
                 setStatus('success');
@@ -68,7 +71,6 @@ const LoginPage = () => {
                 router.push('/signup');
             } else {
                 setErrorMessage(error.response?.data?.error || "Une erreur s'est produite");
-                // console.log(error.response.data.error);
             }
         } finally {
             setIsLoading(false);
@@ -84,7 +86,8 @@ const LoginPage = () => {
                     <div className="relative bg-white rounded-3xl border-4 border-black p-6 md:p-8">
                         <div className="text-center mb-8">
                             <h1 className="text-4xl font-bold mb-4">Ravi de vous revoir !</h1>
-                            <p className="text-gray-600">Nous allons vous envoyer un lien pour vous connecter en toute sécurité</p>
+                            <p className="text-gray-600">Plus besoin de mot de passe ! Nous utilisons une connexion sécurisée par email.</p>
+                            <p className="text-gray-500 mt-2">Entrez votre email ci-dessous pour recevoir votre lien de connexion.</p>
                         </div>
 
                         <form onSubmit={handleSubmit} className="space-y-6">
@@ -109,7 +112,6 @@ const LoginPage = () => {
                                 </div>
                             </div>
 
-                            {/* Timer */}
                             {countdown > 0 && (
                                 <div className="flex items-center gap-2 bg-yellow-50 border-2 border-yellow-400 rounded-xl p-4">
                                     <Timer className="w-5 h-5 text-yellow-600" />
@@ -117,7 +119,6 @@ const LoginPage = () => {
                                 </div>
                             )}
 
-                            {/* Error Message */}
                             {status === 'error' && errorMessage && (
                                 <div className="flex items-start gap-2 bg-red-50 border-2 border-red-400 rounded-xl p-4">
                                     <AlertCircle className="w-5 h-5 text-red-600 mt-0.5" />
@@ -125,11 +126,13 @@ const LoginPage = () => {
                                 </div>
                             )}
 
-                            {/* Success Message */}
-                            {status === 'success' && (
+                                                                {status === 'success' && (
                                 <div className="flex items-start gap-2 bg-green-50 border-2 border-green-400 rounded-xl p-4">
                                     <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5" />
-                                    <span className="text-green-600">Un email de connexion vous a été envoyé !</span>
+                                    <div className="flex-1">
+                                        <p className="text-green-600">Email envoyé avec succès !</p>
+                                        <p className="text-green-600/80 text-sm mt-1">Le lien de connexion arrivera dans quelques instants.</p>
+                                    </div>
                                 </div>
                             )}
 
@@ -154,21 +157,36 @@ const LoginPage = () => {
                             </div>
                         </form>
 
-                        {/* Instructions après succès */}
                         {status === 'success' && (
                             <div className="mt-6 pt-6 border-t-4 border-dashed border-black">
+                                <h3 className="font-bold mb-4">Prochaines étapes :</h3>
                                 <div className="space-y-3">
-                                    <div className="flex items-center gap-2">
-                                        <div className="w-2 h-2 rounded-full bg-yellow-400 border-2 border-black"></div>
-                                        <p>Vérifiez votre boîte mail et vos spams</p>
+                                    <div className="flex items-start gap-2">
+                                        <div className="w-6 h-6 rounded-full bg-yellow-400 border-2 border-black flex items-center justify-center flex-shrink-0 mt-0.5">
+                                            <span className="font-bold">1</span>
+                                        </div>
+                                        <div>
+                                            <p className="font-medium">Consultez votre boîte mail</p>
+                                            <p className="text-sm text-gray-600">Pensez à vérifier vos spams si vous ne trouvez pas l'email</p>
+                                        </div>
                                     </div>
-                                    <div className="flex items-center gap-2">
-                                        <div className="w-2 h-2 rounded-full bg-cyan-400 border-2 border-black"></div>
-                                        <p>Le lien est valable pendant 1 heure</p>
+                                    <div className="flex items-start gap-2">
+                                        <div className="w-6 h-6 rounded-full bg-cyan-400 border-2 border-black flex items-center justify-center flex-shrink-0 mt-0.5">
+                                            <span className="font-bold">2</span>
+                                        </div>
+                                        <div>
+                                            <p className="font-medium">Cliquez sur le lien reçu</p>
+                                            <p className="text-sm text-gray-600">Valable pendant 1 heure pour votre sécurité</p>
+                                        </div>
                                     </div>
-                                    <div className="flex items-center gap-2">
-                                        <div className="w-2 h-2 rounded-full bg-pink-400 border-2 border-black"></div>
-                                        <p>Un simple clic et vous serez connecté !</p>
+                                    <div className="flex items-start gap-2">
+                                        <div className="w-6 h-6 rounded-full bg-pink-400 border-2 border-black flex items-center justify-center flex-shrink-0 mt-0.5">
+                                            <span className="font-bold">3</span>
+                                        </div>
+                                        <div>
+                                            <p className="font-medium">Accédez à votre compte</p>
+                                            <p className="text-sm text-gray-600">Vous serez automatiquement connecté</p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
