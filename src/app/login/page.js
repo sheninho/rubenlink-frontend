@@ -167,7 +167,7 @@ const LoginPage = () => {
                                         </div>
                                         <div>
                                             <p className="font-medium">Consultez votre boîte mail</p>
-                                            <p className="text-sm text-gray-600">Pensez à vérifier vos spams si vous ne trouvez pas l'email</p>
+                                            <p className="text-sm text-gray-600">Pensez à vérifier vos spams si vous ne trouvez pas l&apos;email</p>
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-2">
