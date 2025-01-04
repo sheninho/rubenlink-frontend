@@ -12,8 +12,9 @@ const CustomDialog = ({ isOpen, onClose, children }) => {
 
     return (
         <div className="fixed inset-0 z-50 overflow-y-auto">
-            <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm transition-opacity" onClick={onClose} />
-            <div className="flex min-h-full items-center justify-center p-4">
+            <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm transition-opacity"
+                onClick={onClose} />
+            <div className="flex min-h-full items-end sm:items-center justify-center p-4">
                 <div className="relative w-full max-w-md transform transition-all">
                     <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-xl" />
                     <div className="relative bg-white rounded-xl border-4 border-black">
@@ -28,19 +29,25 @@ const CustomDialog = ({ isOpen, onClose, children }) => {
 // Delete Modal Component
 const DeleteModal = ({ isOpen, onClose, onConfirm, code }) => {
     if (!isOpen) return null;
+
     return (
         <div className="fixed inset-0 z-50 overflow-y-auto">
-            <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm transition-opacity" onClick={onClose} />
-            <div className="fixed inset-0 flex items-center justify-center p-4">
+            <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm transition-opacity"
+                onClick={onClose} />
+            <div className="flex min-h-full items-end sm:items-center justify-center p-4">
                 <div className="relative w-full max-w-md transform">
                     <div className="absolute -top-3 -right-3 w-full h-full bg-red-400 rounded-2xl" />
                     <div className="relative bg-white rounded-2xl border-4 border-black p-6">
-                        <button onClick={onClose} className="absolute top-3 right-3 p-1 hover:bg-gray-100 rounded-lg">
-                            <X className="w-5 h-5" />
+                        <button
+                            onClick={onClose}
+                            className="absolute top-3 right-3 p-2 hover:bg-gray-100 
+                                active:bg-gray-200 rounded-lg transition-colors"
+                        >
+                            <X className="w-5 h-5 text-gray-900" />
                         </button>
                         <div className="space-y-4">
                             <div>
-                                <h3 className="text-lg font-bold">Supprimer le code</h3>
+                                <h3 className="text-lg font-bold text-gray-900">Supprimer le code</h3>
                                 <p className="text-gray-600 mt-1">
                                     Êtes-vous sûr de vouloir supprimer ce code ? Cette action est irréversible.
                                 </p>
@@ -48,18 +55,29 @@ const DeleteModal = ({ isOpen, onClose, onConfirm, code }) => {
                             <div className="relative">
                                 <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-xl -z-10" />
                                 <div className="bg-white rounded-xl border-4 border-black p-3 flex justify-center">
-                                    <span className="font-mono text-xl font-bold">{code}</span>
+                                    <span className="font-mono text-xl font-bold text-gray-900">{code}</span>
                                 </div>
                             </div>
                             <div className="flex gap-3 pt-4">
-                                <button onClick={onClose}
-                                    className="flex-1 px-4 py-3 border-4 border-black rounded-xl bg-white hover:bg-gray-50 font-bold transition transform hover:-translate-y-0.5">
+                                <button
+                                    onClick={onClose}
+                                    className="flex-1 px-4 py-3 border-4 border-black rounded-xl 
+                                        bg-white text-gray-900 font-bold
+                                        hover:bg-gray-50 active:bg-gray-100 
+                                        transition transform hover:-translate-y-0.5
+                                        active:transform-none"
+                                >
                                     Annuler
                                 </button>
                                 <div className="relative flex-1">
                                     <div className="absolute -top-2 -right-2 w-full h-full bg-red-400 rounded-xl -z-10" />
-                                    <button onClick={onConfirm}
-                                        className="w-full px-4 py-3 bg-red-500 text-white rounded-xl font-bold hover:bg-red-600 transition transform hover:-translate-y-0.5 border-4 border-black">
+                                    <button
+                                        onClick={onConfirm}
+                                        className="w-full px-4 py-3 bg-red-500 text-white rounded-xl font-bold 
+                                            hover:bg-red-600 active:bg-red-700 
+                                            transition transform hover:-translate-y-0.5
+                                            active:transform-none border-4 border-black"
+                                    >
                                         Supprimer
                                     </button>
                                 </div>
@@ -228,89 +246,111 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
     // Return statement with updated UI structure
     return (
         <div className="min-h-screen bg-gradient-to-br from-violet-600 to-violet-500">
-            <header className="sticky top-0 bg-violet-600 bg-opacity-95 backdrop-blur-sm border-b-4 border-black p-4 z-20">
-                <div className="max-w-6xl mx-auto flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            {/* Header */}
+            <header className="sticky top-0 bg-violet-600 bg-opacity-95 backdrop-blur-sm border-b-4 border-black 
+                p-4 z-20">
+                <div className="max-w-6xl mx-auto flex flex-col gap-4">
                     {/* Trial Banner */}
-                    <div className="bg-blue-100 border-l-4 border-blue-500 p-4 rounded-lg w-full mb-4">
-                        <div className="flex items-center gap-2">
-                            <AlertTriangle className="w-5 h-5 text-blue-500" />
+                    <div className="bg-blue-100 border-l-4 border-blue-500 p-4 rounded-lg w-full">
+                        <div className="flex items-start gap-2">
+                            <AlertTriangle className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
                             <div>
-                                <p className="text-blue-700 font-semibold">Période d&apos;essai en cours</p>
-                                <p className="text-blue-600 text-sm">
+                                <p className="text-blue-700 font-semibold text-sm md:text-base">
+                                    Période d&apos;essai en cours
+                                </p>
+                                <p className="text-blue-600 text-xs md:text-sm">
                                     Il vous reste {remainingDays} jour{remainingDays > 1 ? 's' : ''} d&apos;essai
                                 </p>
                             </div>
                         </div>
                     </div>
 
-                    <div>
-                        <h1 className="text-2xl sm:text-3xl font-bold text-white">
-                            ✨ Mes codes magiques
-                        </h1>
-                        <p className="text-white text-sm opacity-90">
-                            {codes.length} / 100 codes créés
-                        </p>
-                    </div>
-                    <div className="flex gap-3">
-                        {/* Bouton de création */}
-                        <div className="relative">
-                            <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-xl -z-10" />
-                            <button
-                                onClick={() => router.push("/dashboard/create")}
-                                disabled={codes.length >= 100}
-                                className="w-full sm:w-auto bg-black text-white px-4 py-3 rounded-xl font-bold hover:bg-gray-800 transform transition hover:-translate-y-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border-4 border-black disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:transform-none"
-                            >
-                                <Plus className="w-5 h-5" />
-                                <span className="text-xs sm:text-base block">Créer</span>
-                            </button>
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <h1 className="text-2xl sm:text-3xl font-bold text-white">
+                                ✨ Mes codes magiques
+                            </h1>
+                            <p className="text-white text-sm opacity-90">
+                                {codes.length} / 100 codes créés
+                            </p>
                         </div>
-                        {/* Bouton d'accueil */}
-                        <div className="relative">
-                            <div className="absolute -top-2 -right-2 w-full h-full bg-green-400 rounded-xl -z-10" />
-                            <button
-                                onClick={() => window.open("/", "_blank", 'noopener,noreferrer')}
-                                className="h-full px-4 py-3 bg-white text-black rounded-xl font-bold hover:bg-gray-50 transform transition hover:-translate-y-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border-4 border-black"
-                            >
-                                <Home className="w-5 h-5" />
-                                <span className="text-xs sm:text-base block">Accueil</span>
-                            </button>
-                        </div>
-                        {/* Bouton de déconnexion */}
-                        <div className="relative">
-                            <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-xl -z-10" />
-                            <button
-                                onClick={handleLogout}
-                                className="h-full px-4 py-3 bg-white text-black rounded-xl font-bold hover:bg-gray-50 transform transition hover:-translate-y-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border-4 border-black"
-                            >
-                                <LogOut className="w-5 h-5" />
-                                <span className="text-xs sm:text-base block">Déconnexion</span>
-                            </button>
+
+                        <div className="flex gap-3 justify-end">
+                            {/* Bouton de création */}
+                            <div className="relative">
+                                <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-xl -z-10" />
+                                <button
+                                    onClick={() => router.push("/dashboard/create")}
+                                    disabled={codes.length >= 100}
+                                    className="h-full px-4 py-2 md:py-3 bg-black text-white rounded-xl font-bold 
+                                        hover:bg-gray-800 transform transition hover:-translate-y-1 
+                                        flex items-center gap-2 border-4 border-black min-w-[90px]
+                                        active:transform-none active:bg-gray-900
+                                        disabled:opacity-50 disabled:cursor-not-allowed 
+                                        disabled:hover:transform-none"
+                                >
+                                    <Plus className="w-5 h-5 flex-shrink-0" />
+                                    <span className="hidden sm:inline">Créer</span>
+                                </button>
+                            </div>
+
+                            {/* Bouton d'accueil */}
+                            <div className="relative">
+                                <div className="absolute -top-2 -right-2 w-full h-full bg-green-400 rounded-xl -z-10" />
+                                <button
+                                    onClick={() => window.open("/", "_blank", 'noopener,noreferrer')}
+                                    className="h-full px-4 py-2 md:py-3 bg-white text-gray-900 rounded-xl font-bold 
+                                        hover:bg-gray-50 transform transition hover:-translate-y-1 
+                                        flex items-center gap-2 border-4 border-black min-w-[90px]
+                                        active:transform-none active:bg-gray-100"
+                                >
+                                    <Home className="w-5 h-5 flex-shrink-0" />
+                                    <span className="hidden sm:inline">Accueil</span>
+                                </button>
+                            </div>
+
+                            {/* Bouton de déconnexion */}
+                            <div className="relative">
+                                <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-xl -z-10" />
+                                <button
+                                    onClick={handleLogout}
+                                    className="h-full px-4 py-2 md:py-3 bg-white text-gray-900 rounded-xl font-bold 
+                                        hover:bg-gray-50 transform transition hover:-translate-y-1 
+                                        flex items-center gap-2 border-4 border-black min-w-[90px]
+                                        active:transform-none active:bg-gray-100"
+                                >
+                                    <LogOut className="w-5 h-5 flex-shrink-0" />
+                                    <span className="hidden sm:inline">Déconnexion</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </header>
 
             {/* Main Content */}
-
-
             <main className="p-4 max-w-6xl mx-auto space-y-4">
                 {error && (
                     <div className="bg-red-100 border-l-4 border-red-500 p-4 rounded-lg">
-                        <p className="text-red-700">{error}</p>
+                        <div className="flex items-start gap-2">
+                            <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                            <p className="text-red-700 flex-1">{error}</p>
+                        </div>
                     </div>
                 )}
 
                 {/* État vide */}
                 {!isLoading && codes.length === 0 ? (
                     <div className="relative mt-8">
-                        <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-2xl -z-10"></div>
-                        <div className="bg-white rounded-2xl border-4 border-black p-8 text-center">
+                        <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-2xl -z-10" />
+                        <div className="bg-white rounded-2xl border-4 border-black p-6 md:p-8 text-center">
                             <div className="max-w-md mx-auto">
-                                <div className="w-16 h-16 bg-violet-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <div className="w-16 h-16 bg-violet-100 rounded-full flex items-center justify-center 
+                                    mx-auto mb-6">
                                     <Sparkles className="w-8 h-8 text-violet-600" />
                                 </div>
 
-                                <h2 className="text-2xl font-bold mb-4">
+                                <h2 className="text-2xl font-bold mb-4 text-gray-900">
                                     Créez votre premier code magique !
                                 </h2>
 
@@ -320,13 +360,16 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                                 </p>
 
                                 <div className="relative inline-block">
-                                    <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-xl -z-10"></div>
+                                    <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-xl -z-10" />
                                     <button
                                         onClick={() => router.push("/dashboard/create")}
-                                        className="bg-black text-white px-8 py-4 rounded-xl font-bold hover:bg-gray-800 transform transition hover:-translate-y-1 flex items-center justify-center gap-2 border-4 border-black"
+                                        className="bg-black text-white px-6 py-4 rounded-xl font-bold 
+                                            hover:bg-gray-800 transform transition hover:-translate-y-1 
+                                            flex items-center justify-center gap-2 border-4 border-black
+                                            active:transform-none active:bg-gray-900"
                                     >
-                                        <Plus className="w-5 h-5" />
-                                        Créer mon premier code
+                                        <Plus className="w-5 h-5 flex-shrink-0" />
+                                        <span>Créer mon premier code</span>
                                     </button>
                                 </div>
                             </div>
@@ -336,9 +379,9 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                     <>
                         {!canCreateNewCode && (
                             <div className="bg-orange-100 border-l-4 border-orange-500 p-4 rounded-lg">
-                                <div className="flex items-center gap-2">
-                                    <AlertTriangle className="w-5 h-5 text-orange-500" />
-                                    <p className="text-orange-700">
+                                <div className="flex items-start gap-2">
+                                    <AlertTriangle className="w-5 h-5 text-orange-500 flex-shrink-0 mt-0.5" />
+                                    <p className="text-orange-700 flex-1">
                                         Vous avez atteint votre limite de 100 codes.
                                     </p>
                                 </div>
@@ -348,32 +391,40 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                         {/* Liste des codes */}
                         {codes.map((code) => (
                             <div key={code.code} className="relative">
-                                <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-2xl -z-10"></div>
+                                <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-2xl -z-10" />
                                 <div className="bg-white rounded-2xl border-4 border-black p-4">
                                     <div className="flex items-start justify-between mb-4">
                                         <div>
                                             <div className="flex items-center gap-2 mb-1">
-                                                <span className="font-mono text-xl font-bold">{code.code}</span>
+                                                <span className="font-mono text-xl font-bold text-gray-900">
+                                                    {code.code}
+                                                </span>
                                                 <div className="flex gap-2">
                                                     <button
                                                         onClick={() => copyToClipboard(code.code)}
-                                                        className="p-1.5 hover:bg-gray-100 rounded-lg transition relative"
+                                                        className="p-2 hover:bg-gray-100 active:bg-gray-200 
+                                                            rounded-lg transition relative"
                                                     >
-                                                        <Copy className="w-4 h-4" />
+                                                        <Copy className="w-4 h-4 text-gray-900" />
                                                         {copySuccess === code.code && (
-                                                            <span className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs py-1 px-2 rounded">
+                                                            <span className="absolute -top-8 left-1/2 transform -translate-x-1/2 
+                                                                bg-black text-white text-xs py-1 px-2 rounded">
                                                                 Copié !
                                                             </span>
                                                         )}
                                                     </button>
                                                 </div>
                                             </div>
-                                            <p className="text-sm text-gray-500">Créé le {formatDate(code.created_at)}</p>
+                                            <p className="text-sm text-gray-500">
+                                                Créé le {formatDate(code.created_at)}
+                                            </p>
                                         </div>
                                         <div className="flex gap-2">
                                             <button
                                                 onClick={() => openDeleteModal(code.code)}
-                                                className="p-2 hover:bg-red-50 text-red-500 rounded-lg transition-colors"
+                                                className="p-2 hover:bg-red-50 active:bg-red-100 
+                                                    text-red-500 rounded-lg transition-colors"
+                                                aria-label="Supprimer le code"
                                             >
                                                 <Trash2 className="w-5 h-5" />
                                             </button>
@@ -381,43 +432,51 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                                     </div>
 
                                     <div className="relative mb-4">
-                                        <div className="absolute -top-2 -right-2 w-full h-full bg-cyan-400 rounded-lg -z-10"></div>
+                                        <div className="absolute -top-2 -right-2 w-full h-full bg-cyan-400 rounded-lg -z-10" />
                                         <div className="bg-white rounded-lg border-4 border-black p-3">
                                             <div className="flex items-center justify-between gap-2">
-                                                <p className="truncate text-sm flex-1">{code.destination_url}</p>
+                                                <p className="truncate text-sm flex-1 text-gray-900">
+                                                    {code.destination_url}
+                                                </p>
                                                 <div className="flex gap-1 flex-shrink-0">
                                                     <button
                                                         onClick={() => handleEdit(code)}
-                                                        className="p-1.5 hover:bg-gray-100 rounded-lg"
+                                                        className="p-2 hover:bg-gray-100 active:bg-gray-200 
+                                                            rounded-lg transition-colors"
+                                                        aria-label="Modifier l'URL"
                                                     >
-                                                        <Edit className="w-4 h-4" />
+                                                        <Edit className="w-4 h-4 text-gray-900" />
                                                     </button>
                                                     <a
                                                         href={code.destination_url}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="p-1.5 hover:bg-gray-100 rounded-lg"
+                                                        className="p-2 hover:bg-gray-100 active:bg-gray-200 
+                                                            rounded-lg transition-colors"
+                                                        aria-label="Ouvrir le lien"
                                                     >
-                                                        <ExternalLink className="w-4 h-4" />
+                                                        <ExternalLink className="w-4 h-4 text-gray-900" />
                                                     </a>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div className="grid grid-cols-2 gap-3 mb-4">
+                                    <div className="grid grid-cols-2 gap-3">
                                         <div className="relative">
-                                            <div className="absolute -top-1.5 -right-1.5 w-full h-full bg-pink-400 rounded-lg -z-10"></div>
+                                            <div className="absolute -top-1.5 -right-1.5 w-full h-full bg-pink-400 rounded-lg -z-10" />
                                             <div className="bg-white rounded-lg border-4 border-black p-3">
                                                 <p className="text-xs text-gray-500 mb-1">Clics totaux</p>
-                                                <p className="text-lg font-bold">{code.total_clicks}</p>
+                                                <p className="text-lg font-bold text-gray-900">{code.total_clicks}</p>
                                             </div>
                                         </div>
                                         <div className="relative">
-                                            <div className="absolute -top-1.5 -right-1.5 w-full h-full bg-yellow-400 rounded-lg -z-10"></div>
+                                            <div className="absolute -top-1.5 -right-1.5 w-full h-full bg-yellow-400 rounded-lg -z-10" />
                                             <div className="bg-white rounded-lg border-4 border-black p-3">
                                                 <p className="text-xs text-gray-500 mb-1">Dernier clic</p>
-                                                <p className="text-sm font-bold">{getTimeAgo(code.last_click_at)}</p>
+                                                <p className="text-sm font-bold text-gray-900">
+                                                    {getTimeAgo(code.last_click_at)}
+                                                </p>
                                             </div>
                                         </div>
                                     </div>
@@ -425,16 +484,18 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                             </div>
                         ))}
 
-                        {/* Pagination */}
+                        {/* Pagination optimisée pour mobile */}
                         {totalPages > 1 && (
-                            <div className="flex justify-center gap-2 mt-4">
+                            <div className="flex justify-center gap-2 mt-6">
                                 {Array.from({ length: totalPages }, (_, i) => (
                                     <button
                                         key={i + 1}
                                         onClick={() => setCurrentPage(i + 1)}
-                                        className={`px-4 py-2 rounded-lg border-2 border-black ${currentPage === i + 1
-                                            ? 'bg-black text-white'
-                                            : 'bg-white hover:bg-gray-100'
+                                        className={`w-10 h-10 rounded-lg border-4 border-black
+                                            flex items-center justify-center font-bold
+                                            ${currentPage === i + 1
+                                                ? 'bg-black text-white'
+                                                : 'bg-white text-gray-900 hover:bg-gray-50 active:bg-gray-100'
                                             }`}
                                     >
                                         {i + 1}
@@ -452,16 +513,12 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                     </div>
                 )}
 
-                {/* Modal de mise à jour */}
-                <CustomDialog
-                    isOpen={isDialogOpen}
-                    onClose={handleCloseDialog}
-                >
+                {/* Modal de mise à jour optimisé pour mobile */}
+                <CustomDialog isOpen={isDialogOpen} onClose={handleCloseDialog}>
                     <div className="p-6 space-y-6">
-                        {/* En-tête du modal */}
                         <div className="flex items-start justify-between">
                             <div>
-                                <h3 className="text-xl font-bold">
+                                <h3 className="text-xl font-bold text-gray-900">
                                     Modifier le code {selectedCode?.code}
                                 </h3>
                                 <p className="text-sm text-gray-500 mt-1">
@@ -470,20 +527,20 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                             </div>
                             <button
                                 onClick={handleCloseDialog}
-                                className="p-1 hover:bg-gray-100 rounded-lg transition-colors"
+                                className="p-2 hover:bg-gray-100 active:bg-gray-200 
+                                    rounded-lg transition-colors"
                             >
-                                <X className="w-5 h-5" />
+                                <X className="w-5 h-5 text-gray-900" />
                             </button>
                         </div>
 
-                        {/* Formulaire */}
                         <div className="space-y-4">
                             <div className="space-y-2">
-                                <label className="block text-sm font-medium">
+                                <label className="block text-sm font-medium text-gray-900">
                                     Nouvelle URL de destination
                                 </label>
                                 <div className="relative">
-                                    <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-xl -z-10"></div>
+                                    <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-xl -z-10" />
                                     <input
                                         type="url"
                                         value={updatedUrl}
@@ -491,43 +548,54 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                                             setUpdatedUrl(e.target.value);
                                             setUpdateError('');
                                         }}
-                                        className="w-full p-4 bg-white border-4 border-black rounded-xl focus:outline-none disabled:bg-gray-50"
+                                        className="w-full p-4 bg-white border-4 border-black rounded-xl 
+                                            focus:outline-none disabled:bg-gray-50 
+                                            text-gray-900 placeholder:text-gray-400"
                                         placeholder="https://votre-nouvelle-url.com"
                                         disabled={isUpdating}
                                     />
                                 </div>
                             </div>
 
-                            {/* Message d'erreur */}
                             {updateError && (
                                 <div className="flex items-start gap-2 bg-red-50 border-2 border-red-400 rounded-xl p-4">
-                                    <AlertTriangle className="w-5 h-5 text-red-600 mt-0.5" />
-                                    <span className="text-red-600">{updateError}</span>
+                                    <AlertTriangle className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
+                                    <span className="text-red-600 flex-1">{updateError}</span>
                                 </div>
                             )}
 
-                            {/* Actions */}
                             <div className="flex gap-3 pt-4">
                                 <button
                                     onClick={handleCloseDialog}
-                                    className="flex-1 px-4 py-3 border-4 border-black rounded-xl bg-white hover:bg-gray-50 font-bold"
+                                    className="flex-1 px-4 py-3 border-4 border-black rounded-xl 
+                                        bg-white text-gray-900 font-bold
+                                        hover:bg-gray-50 active:bg-gray-100 
+                                        transition transform hover:-translate-y-0.5
+                                        active:transform-none"
                                 >
                                     Annuler
                                 </button>
-                                <button
-                                    onClick={handleUpdate}
-                                    disabled={isUpdating || !validateUrl(updatedUrl)}
-                                    className="flex-1 px-4 py-3 border-4 border-black rounded-xl bg-black text-white hover:bg-gray-800 font-bold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                                >
-                                    {isUpdating ? (
-                                        <>
-                                            <Loader2 className="w-5 h-5 animate-spin" />
-                                            Mise à jour...
-                                        </>
-                                    ) : (
-                                        'Mettre à jour'
-                                    )}
-                                </button>
+                                <div className="relative flex-1">
+                                    <div className="absolute -top-2 -right-2 w-full h-full bg-cyan-400 rounded-xl -z-10" />
+                                    <button
+                                        onClick={handleUpdate}
+                                        disabled={isUpdating || !validateUrl(updatedUrl)}
+                                        className="w-full px-4 py-3 bg-black text-white rounded-xl font-bold
+                                            hover:bg-gray-800 active:bg-gray-900 border-4 border-black
+                                            transition transform hover:-translate-y-0.5 active:transform-none
+                                            disabled:opacity-50 disabled:cursor-not-allowed
+                                            flex items-center justify-center gap-2"
+                                    >
+                                        {isUpdating ? (
+                                            <>
+                                                <Loader2 className="w-5 h-5 animate-spin" />
+                                                <span>Mise à jour...</span>
+                                            </>
+                                        ) : (
+                                            'Mettre à jour'
+                                        )}
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>

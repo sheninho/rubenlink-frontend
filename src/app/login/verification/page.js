@@ -26,7 +26,6 @@ const VerificationContent = () => {
                 if (response.data.success) {
                     localStorage.setItem('accessToken', response.data.access_token);
                     localStorage.setItem('refreshToken', response.data.refresh_token);
-                    // Définir les cookies via l'API route
                     await axios.post('/api/auth/set-cookies', {
                         accessToken: response.data.access_token,
                         refreshToken: response.data.refresh_token
@@ -47,13 +46,13 @@ const VerificationContent = () => {
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-violet-600 to-violet-500 p-4 md:p-8">
-            <main className="max-w-xl mx-auto">
+            <main className="w-full max-w-xl mx-auto">
                 <div className="relative">
                     <div className="absolute -top-4 -right-4 w-full h-full bg-yellow-400 rounded-3xl -z-10"></div>
 
                     <div className="relative bg-white rounded-3xl border-4 border-black p-6 md:p-8">
                         <div className="text-center mb-8">
-                            <h1 className="text-4xl font-bold mb-4">
+                            <h1 className="text-4xl font-bold mb-4 text-gray-900">
                                 {status === 'verifying' && "✨ Vérification en cours..."}
                                 {status === 'success' && "🎉 Connexion réussie !"}
                                 {status === 'error' && "Oups ! Un problème est survenu"}
@@ -64,16 +63,16 @@ const VerificationContent = () => {
                             {status === 'verifying' && (
                                 <div className="flex flex-col items-center gap-4 p-8">
                                     <Loader2 className="w-12 h-12 animate-spin text-violet-600" />
-                                    <p className="text-gray-600">Nous vérifions votre lien magique...</p>
+                                    <p className="text-gray-600 font-medium">Nous vérifions votre lien magique...</p>
                                 </div>
                             )}
 
                             {status === 'success' && (
                                 <div className="flex items-start gap-2 bg-green-50 border-2 border-green-400 rounded-xl p-4">
-                                    <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5" />
-                                    <div>
-                                        <p className="text-green-600">Connexion réussie !</p>
-                                        <p className="text-sm text-green-500">Redirection vers votre espace magique...</p>
+                                    <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                                    <div className="flex-1">
+                                        <p className="text-green-600 font-medium">Connexion réussie !</p>
+                                        <p className="text-sm text-green-600/80">Redirection vers votre espace magique...</p>
                                     </div>
                                 </div>
                             )}
@@ -81,17 +80,21 @@ const VerificationContent = () => {
                             {status === 'error' && (
                                 <div className="space-y-4">
                                     <div className="flex items-start gap-2 bg-red-50 border-2 border-red-400 rounded-xl p-4">
-                                        <AlertCircle className="w-5 h-5 text-red-600 mt-0.5" />
-                                        <span className="text-red-600">{errorMessage}</span>
+                                        <AlertCircle className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
+                                        <span className="text-red-600 flex-1">{errorMessage}</span>
                                     </div>
+                                    
                                     <div className="relative">
                                         <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-xl -z-10"></div>
                                         <button
                                             onClick={() => router.push('/login')}
-                                            className="w-full bg-black text-white py-4 rounded-xl font-bold text-lg hover:bg-gray-800 transform transition hover:-translate-y-1 flex items-center justify-center gap-2"
+                                            className="w-full bg-black text-white py-4 rounded-xl font-bold text-lg 
+                                                hover:bg-gray-800 transform transition hover:-translate-y-1 
+                                                flex items-center justify-center gap-2 
+                                                active:transform-none active:bg-gray-900"
                                         >
-                                            <ArrowRight className="w-6 h-6" />
-                                            Retour à la connexion
+                                            <ArrowRight className="w-6 h-6 flex-shrink-0" />
+                                            <span>Retour à la connexion</span>
                                         </button>
                                     </div>
                                 </div>

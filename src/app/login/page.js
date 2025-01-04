@@ -99,7 +99,7 @@ const LoginPage = () => {
                                     </div>
                                     <input
                                         type="email"
-                                        placeholder="Entrez votre adresse email"
+                                        placeholder="Adresse email"
                                         value={email}
                                         onChange={(e) => {
                                             setEmail(e.target.value);

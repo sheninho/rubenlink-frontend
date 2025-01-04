@@ -9,7 +9,7 @@ import { usePremiumStatus } from '@/app/hooks/usePremiumStatus';
 const CreatePage = () => {
     const router = useRouter();
     const [url, setUrl] = useState('');
-    const [isLoading, setIsLoading] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
     const [createdCode, setCreatedCode] = useState(null);
     const [copySuccess, setCopySuccess] = useState(false);
@@ -48,7 +48,7 @@ const CreatePage = () => {
 
             if (response.data.success) {
                 setCreatedCode(response.data.data);
-                router.push('/dashboard')
+                router.push('/dashboard');
                 setUrl('');
             }
         } catch (error) {
@@ -72,7 +72,6 @@ const CreatePage = () => {
         }
     };
 
-
     const generatePNG = async () => {
         if (!createdCode) return;
 
@@ -93,11 +92,10 @@ const CreatePage = () => {
         ctx.arc(60, 100, 40, 0, Math.PI * 2);
         ctx.fill();
 
-        // Ajouter une icône de lien stylisée (simple)
+        // Ajouter une icône de lien stylisée
         ctx.strokeStyle = '#FFFFFF';
         ctx.lineWidth = 3;
         ctx.beginPath();
-        // Dessiner un simple symbole de lien
         ctx.moveTo(45, 100);
         ctx.lineTo(75, 100);
         ctx.moveTo(50, 90);
@@ -120,13 +118,13 @@ const CreatePage = () => {
 
     return (
         <div className="min-h-screen flex justify-center items-center bg-gradient-to-br from-violet-600 to-violet-500 p-4 md:p-8">
-            <main className="max-w-xl mx-auto w-full">
+            <main className="w-full max-w-xl mx-auto">
                 <div className="relative">
                     <div className="absolute -top-4 -right-4 w-full h-full bg-yellow-400 rounded-3xl -z-10"></div>
 
                     <div className="relative bg-white rounded-3xl border-4 border-black p-6 md:p-8">
                         <div className="mb-8">
-                            <h1 className="text-2xl font-bold">Créer un nouveau code</h1>
+                            <h1 className="text-2xl font-bold text-gray-900">Créer un nouveau code</h1>
                             <p className="text-sm text-gray-600 mt-2">
                                 {isPremium ? 
                                     "✨ Mode Premium - Vos codes n'expirent jamais !" :
@@ -137,12 +135,14 @@ const CreatePage = () => {
 
                         <form onSubmit={handleSubmit} className="space-y-6">
                             <div>
-                                <label className="block text-lg font-bold mb-2">Votre lien</label>
+                                <label className="block text-lg font-bold mb-2 text-gray-900">Votre lien</label>
                                 <div className="relative">
                                     <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-xl -z-10"></div>
                                     <input
                                         type="url"
-                                        className="w-full p-4 bg-white border-4 border-black rounded-xl focus:outline-none disabled:bg-gray-50"
+                                        className="w-full p-4 bg-white border-4 border-black rounded-xl 
+                                            focus:outline-none disabled:bg-gray-50 text-gray-900 
+                                            placeholder:text-gray-400"
                                         placeholder="https://votre-lien-a-partager.com"
                                         value={url}
                                         onChange={(e) => {
@@ -156,8 +156,8 @@ const CreatePage = () => {
 
                             {error && (
                                 <div className="flex items-start gap-2 bg-red-50 border-2 border-red-400 rounded-xl p-4">
-                                    <AlertCircle className="w-5 h-5 text-red-600 mt-0.5" />
-                                    <span className="text-red-600">{error}</span>
+                                    <AlertCircle className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
+                                    <span className="text-red-600 flex-1">{error}</span>
                                 </div>
                             )}
 
@@ -170,35 +170,40 @@ const CreatePage = () => {
                                                 <div className="flex justify-between items-center">
                                                     <div>
                                                         <p className="text-sm text-gray-600">Votre code</p>
-                                                        <p className="text-3xl font-bold tracking-wider">{createdCode.code}</p>
+                                                        <p className="text-2xl md:text-3xl font-bold tracking-wider text-gray-900">
+                                                            {createdCode.code}
+                                                        </p>
                                                     </div>
                                                     <div className="flex gap-2">
                                                         <button
                                                             type="button"
                                                             onClick={() => copyToClipboard(createdCode.code)}
-                                                            className="p-2 hover:bg-gray-100 rounded-lg transition-colors relative"
+                                                            className="p-2 hover:bg-gray-100 active:bg-gray-200 
+                                                                rounded-lg transition-colors relative"
                                                             title="Copier le code"
                                                         >
                                                             {copySuccess && (
-                                                                <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs py-1 px-2 rounded">
+                                                                <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 
+                                                                    bg-black text-white text-xs py-1 px-2 rounded">
                                                                     Copié !
                                                                 </div>
                                                             )}
-                                                            <Copy className="w-6 h-6" />
+                                                            <Copy className="w-6 h-6 text-gray-900" />
                                                         </button>
                                                         <button
                                                             type="button"
                                                             onClick={generatePNG}
-                                                            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                                                            className="p-2 hover:bg-gray-100 active:bg-gray-200 
+                                                                rounded-lg transition-colors"
                                                             title="Télécharger en PNG"
                                                         >
-                                                            <Download className="w-6 h-6" />
+                                                            <Download className="w-6 h-6 text-gray-900" />
                                                         </button>
                                                     </div>
                                                 </div>
                                                 <div>
                                                     <p className="text-sm text-gray-600">URL de destination</p>
-                                                    <p className="text-sm font-medium break-all">
+                                                    <p className="text-sm font-medium break-all text-gray-900">
                                                         {createdCode.destination_url}
                                                     </p>
                                                 </div>
@@ -211,28 +216,37 @@ const CreatePage = () => {
                                 </div>
                             )}
 
-                            <button
-                                type="submit"
-                                disabled={isLoading}
-                                className="w-full bg-black text-white py-4 rounded-xl font-bold text-lg hover:bg-gray-800 transform transition hover:-translate-y-1 flex items-center justify-center gap-2 disabled:bg-gray-700 disabled:hover:transform-none"
-                            >
-                                {isLoading ? (
-                                    <>
-                                        <Loader2 className="w-6 h-6 animate-spin" />
-                                        Création en cours...
-                                    </>
-                                ) : (
-                                    <>
-                                        <ArrowRight className="w-6 h-6" />
-                                        Générer le code
-                                    </>
-                                )}
-                            </button>
+                            <div className="relative">
+                                <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-xl -z-10"></div>
+                                <button
+                                    type="submit"
+                                    disabled={isLoading}
+                                    className="w-full bg-black text-white py-4 rounded-xl font-bold text-lg 
+                                        hover:bg-gray-800 transform transition hover:-translate-y-1 
+                                        flex items-center justify-center gap-2 
+                                        disabled:bg-gray-700 disabled:hover:transform-none
+                                        active:transform-none active:bg-gray-900"
+                                >
+                                    {isLoading ? (
+                                        <>
+                                            <Loader2 className="w-6 h-6 animate-spin flex-shrink-0" />
+                                            <span>Création en cours...</span>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <ArrowRight className="w-6 h-6 flex-shrink-0" />
+                                            <span>Générer le code</span>
+                                        </>
+                                    )}
+                                </button>
+                            </div>
                         </form>
 
                         <button
                             onClick={() => router.push('/dashboard')}
-                            className="mt-6 text-center w-full text-sm text-gray-600 hover:text-gray-800"
+                            className="mt-6 text-center w-full text-sm text-gray-600 
+                                hover:text-gray-800 active:text-gray-900 
+                                py-2 transition-colors"
                         >
                             ← Retour au tableau de bord
                         </button>

@@ -68,26 +68,27 @@ const TermsPage = () => {
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-violet-600 to-violet-500 p-4 md:p-8">
-            <div className="max-w-4xl mx-auto">
+            <div className="w-full max-w-4xl mx-auto">
                 {/* En-tête */}
-                <div className="text-center text-white mb-12">
-                    <h1 className="text-4xl md:text-5xl font-bold mb-4">Conditions générales</h1>
-                    <p className="text-xl">Dernière mise à jour : 30 avril 2024</p>
+                <div className="text-center text-white mb-8 md:mb-12">
+                    <h1 className="text-3xl md:text-5xl font-bold mb-4">Conditions générales</h1>
+                    <p className="text-lg md:text-xl">Dernière mise à jour : 30 avril 2024</p>
                 </div>
 
                 {/* Menu rapide */}
-                <div className="relative mb-12">
+                <div className="relative mb-8 md:mb-12">
                     <div className="absolute -top-3 -right-3 w-full h-full bg-yellow-400 rounded-2xl -z-10"></div>
-                    <div className="bg-white rounded-2xl border-4 border-black p-6">
-                        <h2 className="font-bold mb-4">Navigation rapide :</h2>
-                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div className="bg-white rounded-2xl border-4 border-black p-4 md:p-6">
+                        <h2 className="font-bold mb-4 text-gray-900">Navigation rapide :</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
                             {sections.map((section, index) => (
                                 <a
                                     key={index}
                                     href={`#section-${index}`}
-                                    className="flex items-center gap-2 hover:text-violet-600 transition-colors"
+                                    className="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-50 
+                                        active:bg-gray-100 text-gray-900 transition-colors"
                                 >
-                                    <section.icon className="w-4 h-4" />
+                                    <section.icon className="w-4 h-4 flex-shrink-0" />
                                     <span>{section.title}</span>
                                 </a>
                             ))}
@@ -96,25 +97,26 @@ const TermsPage = () => {
                 </div>
 
                 {/* Sections */}
-                <div className="space-y-8">
+                <div className="space-y-6 md:space-y-8">
                     {sections.map((section, index) => (
-                        <div key={index} id={`section-${index}`} className="relative">
+                        <div key={index} id={`section-${index}`} className="relative scroll-mt-4">
                             <div className="absolute -top-3 -right-3 w-full h-full bg-cyan-400 rounded-2xl -z-10"></div>
-                            <div className="bg-white rounded-2xl border-4 border-black p-6">
+                            <div className="bg-white rounded-2xl border-4 border-black p-4 md:p-6">
                                 <div className="flex items-center gap-3 mb-6">
-                                    <div className="p-2 bg-violet-500 rounded-full flex items-center justify-center border-4 border-black">
+                                    <div className="p-2 bg-violet-500 rounded-full flex items-center justify-center 
+                                        border-4 border-black flex-shrink-0">
                                         <section.icon className="w-5 h-5 text-white" />
                                     </div>
-                                    <h2 className="text-xl font-bold">{section.title}</h2>
+                                    <h2 className="text-xl font-bold text-gray-900">{section.title}</h2>
                                 </div>
 
-                                <div className="space-y-6">
+                                <div className="space-y-4 md:space-y-6">
                                     {section.content.map((item, itemIndex) => (
                                         <div key={itemIndex} className="relative">
                                             <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-xl -z-10"></div>
                                             <div className="bg-white rounded-xl border-4 border-black p-4">
-                                                <h3 className="font-bold mb-2">{item.subtitle}</h3>
-                                                <p className="text-gray-600 whitespace-pre-line">{item.text}</p>
+                                                <h3 className="font-bold mb-2 text-gray-900">{item.subtitle}</h3>
+                                                <p className="text-gray-900 whitespace-pre-line">{item.text}</p>
                                             </div>
                                         </div>
                                     ))}
@@ -125,8 +127,18 @@ const TermsPage = () => {
                 </div>
 
                 {/* Footer */}
-                <div className="mt-12 text-center text-white">
-                    <p>Des questions ? <a href="/contact" className="underline">Contactez-nous</a></p>
+                <div className="mt-8 md:mt-12 text-center">
+                    <p className="text-white">
+                        Des questions ?{' '}
+                        <a 
+                            href="/contact" 
+                            className="underline hover:text-gray-100 active:text-gray-200 
+                                transition-colors focus:outline-none focus:ring-2 
+                                focus:ring-white focus:ring-opacity-50 rounded"
+                        >
+                            Contactez-nous
+                        </a>
+                    </p>
                 </div>
             </div>
         </div>
