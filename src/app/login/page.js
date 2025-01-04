@@ -194,16 +194,6 @@ const LoginPage = () => {
                                 </div>
                             </div>
                         )}
-
-                        <div className="mt-6 text-center text-sm">
-                            <span className="text-gray-500">Première visite ?{' '}</span>
-                            <button
-                                onClick={() => router.push('/signup')}
-                                className="text-violet-600 font-bold hover:underline"
-                            >
-                                Créez votre compte en quelques secondes
-                            </button>
-                        </div>
                     </div>
                 </div>
             </main>
