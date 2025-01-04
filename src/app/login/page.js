@@ -2,7 +2,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, Mail, Timer, AlertCircle, CheckCircle2 } from 'lucide-react';
 import axios from 'axios';
-import { useRouter } from 'next/navigation';
 import { API_URL } from '@/app/services/authService';
 
 const LoginPage = () => {
@@ -11,7 +10,7 @@ const LoginPage = () => {
     const [status, setStatus] = useState('idle');
     const [errorMessage, setErrorMessage] = useState('');
     const [countdown, setCountdown] = useState(0);
-    const router = useRouter();
+    const [isNewAccount, setIsNewAccount] = useState(false);
 
     const validateEmail = (email) => {
         const re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -38,6 +37,7 @@ const LoginPage = () => {
         e.preventDefault();
         setErrorMessage('');
         setStatus('idle');
+        setIsNewAccount(false);
 
         if (!validateEmail(email)) {
             setErrorMessage("L'adresse email n'est pas valide");
@@ -47,18 +47,16 @@ const LoginPage = () => {
 
         setIsLoading(true);
         try {
-            const response = await axios.post(`${API_URL}auth/`, { 
-                email,
-                type: 'login'
-            });
+            const response = await axios.post(`${API_URL}auth/`, { email });
             
             if (response.data.success) {
+                setIsNewAccount(response.data.is_new_account);
                 setStatus('success');
-            } else if (response.data.next_available_email_time) {
+            }
+            
+            if (response.data.next_available_email_time) {
                 const waitTimeInSeconds = Math.max(0, (new Date(response.data.next_available_email_time) - new Date()) / 1000);
                 setCountdown(Math.round(waitTimeInSeconds));
-                setErrorMessage(response.data.error || 'Veuillez attendre avant de demander un nouvel email');
-                setStatus('error');
             }
         } catch (error) {
             setStatus('error');
@@ -67,8 +65,6 @@ const LoginPage = () => {
                 const waitTimeInSeconds = Math.max(0, (new Date(error.response.data.next_available_email_time) - new Date()) / 1000);
                 setCountdown(Math.round(waitTimeInSeconds));
                 setErrorMessage(error.response.data.error);
-            } else if (error.response?.data.action === 'register') {
-                router.push('/signup');
             } else {
                 setErrorMessage(error.response?.data?.error || "Une erreur s'est produite");
             }
@@ -85,9 +81,15 @@ const LoginPage = () => {
                     
                     <div className="relative bg-white rounded-3xl border-4 border-black p-6 md:p-8">
                         <div className="text-center mb-8">
-                            <h1 className="text-4xl font-bold mb-4 text-gray-900">Ravi de vous revoir !</h1>
+                            <h1 className="text-4xl font-bold mb-4 text-gray-900">
+                                {isNewAccount ? 'Créez votre compte' : 'Ravi de vous revoir !'}
+                            </h1>
                             <p className="text-gray-600">Plus besoin de mot de passe ! Nous utilisons une connexion sécurisée par email.</p>
-                            <p className="text-gray-500 mt-2">Entrez votre email ci-dessous pour recevoir votre lien de connexion.</p>
+                            <p className="text-gray-500 mt-2">
+                                {isNewAccount 
+                                    ? "Entrez votre email ci-dessous pour créer votre compte."
+                                    : "Entrez votre email ci-dessous pour recevoir votre lien de connexion."}
+                            </p>
                         </div>
 
                         <form onSubmit={handleSubmit} className="space-y-6">
@@ -131,7 +133,11 @@ const LoginPage = () => {
                                     <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
                                     <div className="flex-1">
                                         <p className="text-green-600">Email envoyé avec succès !</p>
-                                        <p className="text-green-600/80 text-sm mt-1">Le lien de connexion arrivera dans quelques instants.</p>
+                                        <p className="text-green-600/80 text-sm mt-1">
+                                            {isNewAccount 
+                                                ? "L'email d'activation arrivera dans quelques instants."
+                                                : "Le lien de connexion arrivera dans quelques instants."}
+                                        </p>
                                     </div>
                                 </div>
                             )}
@@ -179,7 +185,11 @@ const LoginPage = () => {
                                         </div>
                                         <div>
                                             <p className="font-medium text-gray-900">Cliquez sur le lien reçu</p>
-                                            <p className="text-sm text-gray-600">Valable pendant 1 heure pour votre sécurité</p>
+                                            <p className="text-sm text-gray-600">
+                                                {isNewAccount 
+                                                    ? "Pour activer votre compte"
+                                                    : "Valable pendant 1 heure pour votre sécurité"}
+                                            </p>
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-2">
@@ -187,7 +197,9 @@ const LoginPage = () => {
                                             <span className="font-bold text-gray-900">3</span>
                                         </div>
                                         <div>
-                                            <p className="font-medium text-gray-900">Accédez à votre compte</p>
+                                            <p className="font-medium text-gray-900">
+                                                {isNewAccount ? 'Commencez à utiliser votre compte' : 'Accédez à votre compte'}
+                                            </p>
                                             <p className="text-sm text-gray-600">Vous serez automatiquement connecté</p>
                                         </div>
                                     </div>
