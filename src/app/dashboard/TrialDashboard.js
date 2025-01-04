@@ -179,7 +179,7 @@ const CreateModal = ({ isOpen, onClose }) => {
                             <div>
                                 <h3 className="text-xl font-bold text-gray-900">Créer un nouveau code</h3>
                                 <p className="text-sm text-gray-500 mt-1">
-                                    Entrez l'URL que vous souhaitez raccourcir
+                                    Entrez l&apos;URL que vous souhaitez raccourcir
                                 </p>
                             </div>
 
