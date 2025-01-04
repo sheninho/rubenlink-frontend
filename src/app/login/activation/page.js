@@ -106,7 +106,7 @@ const ActivationContent = () => {
                                     <div className="relative">
                                         <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-xl -z-10"></div>
                                         <button
-                                            onClick={() => router.push('/signup')}
+                                            onClick={() => router.push('/login')}
                                             className="w-full bg-black text-white py-4 rounded-xl font-bold text-lg 
                                                 hover:bg-gray-800 transform transition hover:-translate-y-1 
                                                 flex items-center justify-center gap-2 
