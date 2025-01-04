@@ -213,36 +213,6 @@ const CreateModal = ({ isOpen, onClose }) => {
                                     </div>
                                 )}
 
-                                {createdCode && (
-                                    <div className="relative">
-                                        <div className="absolute -top-2 -right-2 w-full h-full bg-cyan-400 rounded-xl -z-10" />
-                                        <div className="bg-white rounded-xl border-4 border-black p-4 space-y-3">
-                                            <div className="flex items-center justify-between">
-                                                <p className="font-mono text-xl font-bold text-gray-900">
-                                                    {createdCode.code}
-                                                </p>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => copyToClipboard(createdCode.code)}
-                                                    className="p-2 hover:bg-gray-100 active:bg-gray-200 
-                                                        rounded-lg transition relative"
-                                                >
-                                                    <Copy className="w-4 h-4 text-gray-900" />
-                                                    {copySuccess && (
-                                                        <span className="absolute -top-8 left-1/2 transform -translate-x-1/2 
-                                                            bg-black text-white text-xs py-1 px-2 rounded">
-                                                            Copié !
-                                                        </span>
-                                                    )}
-                                                </button>
-                                            </div>
-                                            <p className="text-sm text-gray-600 break-all">
-                                                {createdCode.destination_url}
-                                            </p>
-                                        </div>
-                                    </div>
-                                )}
-
                                 <div className="flex gap-3 pt-4">
                                     <button
                                         type="button"
