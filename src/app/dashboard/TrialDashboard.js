@@ -141,7 +141,9 @@ const CreateModal = ({ isOpen, onClose }) => {
     const [url, setUrl] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
-
+    const [createdCode, setCreatedCode] = useState(null);
+    const [copySuccess, setCopySuccess] = useState(false);
+    
     const validateUrl = (url) => {
         try {
             new URL(url);
