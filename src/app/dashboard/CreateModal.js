@@ -3,7 +3,7 @@ import { X, Loader2, AlertTriangle } from 'lucide-react';
 import axiosService from '@/app/services/axiosService';
 import { API_URL } from '@/app/services/authService';
 
-const CreateModal = ({ isOpen, onClose }) => {
+const CreateModal = ({ isOpen, onClose, onSuccess }) => {
     const [url, setUrl] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
@@ -44,8 +44,11 @@ const CreateModal = ({ isOpen, onClose }) => {
             if (response.data.success) {
                 setCreatedCode(response.data.data);
                 setUrl('');
-                // Refresh codes list after creation
-                window.location.reload();
+                // Appeler le callback onSuccess avec les données du nouveau code
+                if (onSuccess) {
+                    onSuccess(response.data.data);
+                }
+                onClose();
             }
         } catch (error) {
             if (error.response?.data?.error) {

@@ -406,6 +406,9 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                 <CreateModal
                     isOpen={isCreateModalOpen}
                     onClose={() => setIsCreateModalOpen(false)}
+                    onSuccess={(newCode) => {
+                        setCodes(prevCodes => [newCode, ...prevCodes]);
+                    }}
                 />
             </main>
         </div>

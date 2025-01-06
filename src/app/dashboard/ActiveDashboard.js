@@ -387,6 +387,9 @@ const DashboardPage = () => {
                 <CreateModal
                     isOpen={isCreateModalOpen}
                     onClose={() => setIsCreateModalOpen(false)}
+                    onSuccess={(newCode) => {
+                        setCodes(prevCodes => [newCode, ...prevCodes]);
+                    }}
                 />
             </main>
         </div>
