@@ -51,7 +51,7 @@ export function middleware(request: NextRequest) {
 
     // Routes accessibles uniquement aux non-connectés
     const authOnlyRoutes = ['/login']
-    if (accessToken && authOnlyRoutes.some(route => pathname.startsWith(route))) {
+    if ((accessToken || refreshToken)  && authOnlyRoutes.some(route => pathname.startsWith(route))) {
         // Rediriger vers le dashboard si déjà connecté
         return NextResponse.redirect(new URL('/dashboard', request.url))
     }
