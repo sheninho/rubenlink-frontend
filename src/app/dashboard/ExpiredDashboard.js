@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import axiosService from '@/app/services/axiosService';
 import axios from 'axios';
 import { API_URL } from '@/app/services/authService';
-import Cookies from 'js-cookie';
 
 const ExpiredDashboard = ({ codesLimit }) => {
     const router = useRouter();

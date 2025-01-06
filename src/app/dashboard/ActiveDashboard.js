@@ -1,117 +1,18 @@
 "use client";
 import React, { useEffect, useState } from 'react';
-import { Plus, Home, Trash2, Edit, Copy, ExternalLink, AlertTriangle, Sparkles, Loader2, Download, X, LogOut } from 'lucide-react';
+import { Plus, Home, Trash2, Edit, Copy, ExternalLink, AlertTriangle, Sparkles, Loader2, LogOut } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { usePremiumStatus } from '../hooks/usePremiumStatus';
 import axiosService from '@/app/services/axiosService';
 import axios from 'axios';
 import { API_URL } from '@/app/services/authService';
-import Cookies from 'js-cookie';
-
-// Composant Dialog personnalisé
-const CustomDialog = ({ isOpen, onClose, children }) => {
-    if (!isOpen) return null;
-
-    return (
-        <div className="fixed inset-0 z-50 overflow-y-auto">
-            <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm transition-opacity"
-                onClick={onClose} />
-            <div className="flex min-h-full items-end sm:items-center justify-center p-4">
-                <div className="relative w-full max-w-md transform transition-all">
-                    <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-xl" />
-                    <div className="relative bg-white rounded-xl border-4 border-black">
-                        {children}
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
-};
-
-const DeleteModal = ({ isOpen, onClose, onConfirm, code }) => {
-    if (!isOpen) return null;
-
-    return (
-        <div className="fixed inset-0 z-50 overflow-y-auto">
-            <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm transition-opacity"
-                onClick={onClose} />
-            <div className="flex min-h-full items-end sm:items-center justify-center p-4">
-                <div className="relative w-full max-w-md transform">
-                    <div className="absolute -top-3 -right-3 w-full h-full bg-red-400 rounded-2xl" />
-                    <div className="relative bg-white rounded-2xl border-4 border-black p-6">
-                        <button
-                            onClick={onClose}
-                            className="absolute top-3 right-3 p-2 hover:bg-gray-100 
-                                active:bg-gray-200 rounded-lg transition-colors"
-                        >
-                            <X className="w-5 h-5 text-gray-900" />
-                        </button>
-                        <div className="space-y-4">
-                            <div>
-                                <h3 className="text-lg font-bold text-gray-900">Supprimer le code</h3>
-                                <p className="text-gray-600 mt-1">
-                                    Êtes-vous sûr de vouloir supprimer ce code ? Cette action est irréversible.
-                                </p>
-                            </div>
-                            <div className="relative">
-                                <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-xl -z-10" />
-                                <div className="bg-white rounded-xl border-4 border-black p-3 flex justify-center">
-                                    <span className="font-mono text-xl font-bold text-gray-900">{code}</span>
-                                </div>
-                            </div>
-                            <div className="flex gap-3 pt-4">
-                                <button
-                                    onClick={onClose}
-                                    className="flex-1 px-4 py-3 border-4 border-black rounded-xl 
-                                        bg-white text-gray-900 font-bold
-                                        hover:bg-gray-50 active:bg-gray-100 
-                                        transition transform hover:-translate-y-0.5
-                                        active:transform-none"
-                                >
-                                    Annuler
-                                </button>
-                                <div className="relative flex-1">
-                                    <div className="absolute -top-2 -right-2 w-full h-full bg-red-400 rounded-xl -z-10" />
-                                    <button
-                                        onClick={onConfirm}
-                                        className="w-full px-4 py-3 bg-red-500 text-white rounded-xl font-bold 
-                                            hover:bg-red-600 active:bg-red-700 
-                                            transition transform hover:-translate-y-0.5
-                                            active:transform-none border-4 border-black"
-                                    >
-                                        Supprimer
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
-};
+import DeleteModal from './DeleteModal';
+import CreateModal from './CreateModal';
+import EditModal from './EditModal';
 
 const DashboardPage = () => {
     const router = useRouter();
     const accountLimits = {
         codesLimit: 100
-    };
-
-
-    const handleLogout = async () => {
-        try {
-            // Supprimer les cookies via l'API
-            await axios.post('/api/auth/logout');
-
-            // Nettoyer le localStorage si nécessaire
-            localStorage.removeItem('accessToken');
-            localStorage.removeItem('refreshToken');
-
-            // Redirection vers la page de connexion
-            router.push('/login');
-        } catch (error) {
-            console.error('Erreur lors de la déconnexion:', error);
-        }
     };
 
     const [codes, setCodes] = useState([]);
@@ -120,19 +21,31 @@ const DashboardPage = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
     const [copySuccess, setCopySuccess] = useState(null);
-    const [selectedCode, setSelectedCode] = useState(null);
-    const [updatedUrl, setUpdatedUrl] = useState('');
-    const [isUpdating, setIsUpdating] = useState(false);
-    const [updateError, setUpdateError] = useState('');
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [deleteModal, setDeleteModal] = useState({
         isOpen: false,
         codeToDelete: null
     });
+    const [editModal, setEditModal] = useState({
+        isOpen: false,
+        code: null,
+        initialUrl: ''
+    });
+    const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
     useEffect(() => {
         fetchCodes();
     }, [currentPage]);
+
+    const handleLogout = async () => {
+        try {
+            await axios.post('/api/auth/logout');
+            localStorage.removeItem('accessToken');
+            localStorage.removeItem('refreshToken');
+            router.push('/login');
+        } catch (error) {
+            console.error('Erreur lors de la déconnexion:', error);
+        }
+    };
 
     const fetchCodes = async () => {
         try {
@@ -143,7 +56,6 @@ const DashboardPage = () => {
                 setTotalPages(response.data.data.pagination.total_pages);
             }
         } catch (error) {
-            console.log(error)
             setError("Erreur lors du chargement des codes");
         } finally {
             setIsLoading(false);
@@ -151,75 +63,27 @@ const DashboardPage = () => {
     };
 
     const handleEdit = (code) => {
-        setSelectedCode(code);
-        setUpdatedUrl(code.destination_url);
-        setUpdateError('');
-        setIsDialogOpen(true);
+        setEditModal({
+            isOpen: true,
+            code: code.code,
+            initialUrl: code.destination_url
+        });
     };
 
-    const handleCloseDialog = () => {
-        setIsDialogOpen(false);
-        setSelectedCode(null);
-        setUpdatedUrl('');
-        setUpdateError('');
-    };
-
-    const handleUpdate = async () => {
-        if (!selectedCode) return;
-
-        setIsUpdating(true);
-        setUpdateError('');
-
-        try {
-            const response = await axiosService.put(`${API_URL}codes/${selectedCode.code}/`, {
-                destination_url: updatedUrl
-            });
-
-            if (response.data.success) {
-                const updatedCodes = codes.map(c =>
-                    c.code === selectedCode.code
-                        ? { ...c, destination_url: updatedUrl }
-                        : c
-                );
-                setCodes(updatedCodes);
-                handleCloseDialog();
-            }
-        } catch (error) {
-            setUpdateError(error.response?.data?.error || "Erreur lors de la mise à jour du code");
-        } finally {
-            setIsUpdating(false);
-        }
+    const handleUpdateSuccess = (code, newUrl) => {
+        setCodes(codes.map(c =>
+            c.code === code
+                ? { ...c, destination_url: newUrl }
+                : c
+        ));
     };
 
     const openDeleteModal = (code) => {
-        setDeleteModal({
-            isOpen: true,
-            codeToDelete: code
-        });
+        setDeleteModal({ isOpen: true, codeToDelete: code });
     };
 
-    const closeDeleteModal = () => {
-        setDeleteModal({
-            isOpen: false,
-            codeToDelete: null
-        });
-    };
-
-    const handleDelete = async () => {
-        if (!deleteModal.codeToDelete) return;
-
-        try {
-            const response = await axiosService.delete(
-                `${API_URL}codes/${deleteModal.codeToDelete}/delete/`
-            );
-
-            if (response.data.success) {
-                setCodes(codes.filter(c => c.code !== deleteModal.codeToDelete));
-                closeDeleteModal();
-            }
-        } catch (error) {
-            setError("Erreur lors de la suppression du code");
-        }
+    const handleDeleteSuccess = (deletedCode) => {
+        setCodes(codes.filter(c => c.code !== deletedCode));
     };
 
     const copyToClipboard = async (code) => {
@@ -229,15 +93,6 @@ const DashboardPage = () => {
             setTimeout(() => setCopySuccess(null), 2000);
         } catch (err) {
             setError("Impossible de copier le code");
-        }
-    };
-
-    const validateUrl = (url) => {
-        try {
-            new URL(url);
-            return true;
-        } catch {
-            return false;
         }
     };
 
@@ -251,16 +106,14 @@ const DashboardPage = () => {
 
     const getTimeAgo = (isoDate) => {
         if (!isoDate) return 'Jamais';
-
         const diff = new Date() - new Date(isoDate);
         const minutes = Math.floor(diff / 60000);
         const hours = Math.floor(minutes / 60);
         const days = Math.floor(hours / 24);
-
         if (days > 0) return `Il y a ${days} jour${days > 1 ? 's' : ''}`;
         if (hours > 0) return `Il y a ${hours}h`;
         if (minutes > 0) return `Il y a ${minutes}min`;
-        return 'À l\'instant';
+        return "À l'instant";
     };
 
     const canCreateNewCode = codes.length < accountLimits.codesLimit;
@@ -285,7 +138,7 @@ const DashboardPage = () => {
                         <div className="relative">
                             <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-xl -z-10" />
                             <button
-                                onClick={() => router.push("/dashboard/create")}
+                                onClick={() => setIsCreateModalOpen(true)}
                                 disabled={codes.length >= 100}
                                 className="h-full px-4 py-2 md:py-3 bg-black text-white rounded-xl font-bold 
                                     hover:bg-gray-800 transform transition hover:-translate-y-1 
@@ -364,7 +217,7 @@ const DashboardPage = () => {
                                 <div className="relative inline-block">
                                     <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-xl -z-10" />
                                     <button
-                                        onClick={() => router.push("/dashboard/create")}
+                                        onClick={() => setIsCreateModalOpen(true)}
                                         className="bg-black text-white px-6 py-4 rounded-xl font-bold 
                                             hover:bg-gray-800 transform transition hover:-translate-y-1 
                                             flex items-center justify-center gap-2 border-4 border-black
@@ -406,7 +259,6 @@ const DashboardPage = () => {
                                                         onClick={() => copyToClipboard(code.code)}
                                                         className="p-2 hover:bg-gray-100 active:bg-gray-200 
                                                             rounded-lg transition relative"
-                                                        aria-label="Copier le code"
                                                     >
                                                         <Copy className="w-4 h-4 text-gray-900" />
                                                         {copySuccess === code.code && (
@@ -470,9 +322,7 @@ const DashboardPage = () => {
                                             <div className="absolute -top-1.5 -right-1.5 w-full h-full bg-pink-400 rounded-lg -z-10" />
                                             <div className="bg-white rounded-lg border-4 border-black p-3">
                                                 <p className="text-xs text-gray-500 mb-1">Clics totaux</p>
-                                                <p className="text-lg font-bold text-gray-900">
-                                                    {code.total_clicks}
-                                                </p>
+                                                <p className="text-lg font-bold text-gray-900">{code.total_clicks}</p>
                                             </div>
                                         </div>
                                         <div className="relative">
@@ -518,7 +368,8 @@ const DashboardPage = () => {
                     </div>
                 )}
 
-<EditModal
+                {/* Modals */}
+                <EditModal
                     isOpen={editModal.isOpen}
                     onClose={() => setEditModal({ isOpen: false, code: null, initialUrl: '' })}
                     code={editModal.code}
@@ -537,7 +388,6 @@ const DashboardPage = () => {
                     isOpen={isCreateModalOpen}
                     onClose={() => setIsCreateModalOpen(false)}
                 />
-
             </main>
         </div>
     );
