@@ -67,7 +67,7 @@ axiosService.interceptors.response.use(
             } catch (refreshError) {
                 // Si le refresh échoue, déconnecter l'utilisateur
                 console.error('Erreur lors du rafraîchissement du token:', refreshError);
-                handleLogout();
+                // handleLogout();
                 return Promise.reject(refreshError);
             }
         }
