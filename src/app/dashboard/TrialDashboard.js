@@ -144,9 +144,11 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                             <h1 className="text-2xl sm:text-3xl font-bold text-white">
                                 ✨ Mes codes magiques
                             </h1>
-                            <p className="text-white text-sm opacity-90">
-                                {codes.length} / 100 codes créés
-                            </p>
+                            {!isLoading &&
+                                <p className="text-white text-sm opacity-90">
+                                    {codes.length} / 100 codes créés
+                                </p>
+                            }
                         </div>
 
                         <div className="flex gap-3 justify-end">
