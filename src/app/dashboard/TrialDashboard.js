@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from 'react';
-import { Plus, Home, Trash2, Edit, Copy, ExternalLink, AlertTriangle, Sparkles, Loader2, X, LogOut } from 'lucide-react';
+import { Plus, Home, Trash2, Edit, Copy, ExternalLink, AlertTriangle, Sparkles, Loader2, LogOut } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import axiosService from '@/app/services/axiosService';
 import axios from 'axios';
@@ -9,28 +9,10 @@ import DeleteModal from './DeleteModal';
 import CreateModal from './CreateModal';
 import EditModal from './EditModal';
 
-
-
 const TrialDashboard = ({ remainingDays, codesLimit }) => {
     const router = useRouter();
     const accountLimits = {
         codesLimit: 100
-    };
-
-    const handleLogout = async () => {
-        try {
-            // Supprimer les cookies via l'API
-            await axios.post('/api/auth/logout');
-
-            // Nettoyer le localStorage si nécessaire
-            localStorage.removeItem('accessToken');
-            localStorage.removeItem('refreshToken');
-
-            // Redirection vers la page de connexion
-            router.push('/login');
-        } catch (error) {
-            console.error('Erreur lors de la déconnexion:', error);
-        }
     };
 
     const [codes, setCodes] = useState([]);
@@ -54,6 +36,17 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
         fetchCodes();
     }, [currentPage]);
 
+    const handleLogout = async () => {
+        try {
+            await axios.post('/api/auth/logout');
+            localStorage.removeItem('accessToken');
+            localStorage.removeItem('refreshToken');
+            router.push('/login');
+        } catch (error) {
+            console.error('Erreur lors de la déconnexion:', error);
+        }
+    };
+
     const fetchCodes = async () => {
         try {
             setIsLoading(true);
@@ -69,7 +62,6 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
         }
     };
 
-    // Other functions remain the same...
     const handleEdit = (code) => {
         setEditModal({
             isOpen: true,
@@ -86,52 +78,10 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
         ));
     };
 
-    const handleCloseDialog = () => {
-        setIsDialogOpen(false);
-        setSelectedCode(null);
-        setUpdatedUrl('');
-        setUpdateError('');
-    };
-
-    const handleUpdate = async () => {
-        if (!selectedCode) return;
-        setIsUpdating(true);
-        setUpdateError('');
-        try {
-            const response = await axiosService.put(`${API_URL}codes/${selectedCode.code}/`, {
-                destination_url: updatedUrl
-            });
-            if (response.data.success) {
-                setCodes(codes.map(c => c.code === selectedCode.code ? { ...c, destination_url: updatedUrl } : c));
-                handleCloseDialog();
-            }
-        } catch (error) {
-            setUpdateError(error.response?.data?.error || "Erreur lors de la mise à jour");
-        } finally {
-            setIsUpdating(false);
-        }
-    };
-
     const openDeleteModal = (code) => {
         setDeleteModal({ isOpen: true, codeToDelete: code });
     };
 
-    const closeDeleteModal = () => {
-        setDeleteModal({ isOpen: false, codeToDelete: null });
-    };
-
-    const handleDelete = async () => {
-        if (!deleteModal.codeToDelete) return;
-        try {
-            const response = await axiosService.delete(`${API_URL}codes/${deleteModal.codeToDelete}/delete/`);
-            if (response.data.success) {
-                setCodes(codes.filter(c => c.code !== deleteModal.codeToDelete));
-                closeDeleteModal();
-            }
-        } catch (error) {
-            setError("Erreur lors de la suppression");
-        }
-    };
     const handleDeleteSuccess = (deletedCode) => {
         setCodes(codes.filter(c => c.code !== deletedCode));
     };
@@ -143,15 +93,6 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
             setTimeout(() => setCopySuccess(null), 2000);
         } catch (err) {
             setError("Impossible de copier le code");
-        }
-    };
-
-    const validateUrl = (url) => {
-        try {
-            new URL(url);
-            return true;
-        } catch {
-            return false;
         }
     };
 
@@ -177,7 +118,6 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
 
     const canCreateNewCode = codes.length < accountLimits.codesLimit;
 
-    // Return statement with updated UI structure
     return (
         <div className="min-h-screen bg-gradient-to-br from-violet-600 to-violet-500">
             {/* Header */}
@@ -217,11 +157,11 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                                     onClick={() => setIsCreateModalOpen(true)}
                                     disabled={codes.length >= 100}
                                     className="h-full px-4 py-2 md:py-3 bg-black text-white rounded-xl font-bold 
-            hover:bg-gray-800 transform transition hover:-translate-y-1 
-            flex items-center gap-2 border-4 border-black min-w-[90px]
-            active:transform-none active:bg-gray-900
-            disabled:opacity-50 disabled:cursor-not-allowed 
-            disabled:hover:transform-none"
+                                        hover:bg-gray-800 transform transition hover:-translate-y-1 
+                                        flex items-center gap-2 border-4 border-black min-w-[90px]
+                                        active:transform-none active:bg-gray-900
+                                        disabled:opacity-50 disabled:cursor-not-allowed 
+                                        disabled:hover:transform-none"
                                 >
                                     <Plus className="w-5 h-5 flex-shrink-0" />
                                     <span className="hidden sm:inline">Créer</span>
@@ -298,9 +238,9 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                                     <button
                                         onClick={() => setIsCreateModalOpen(true)}
                                         className="bg-black text-white px-6 py-4 rounded-xl font-bold 
-            hover:bg-gray-800 transform transition hover:-translate-y-1 
-            flex items-center justify-center gap-2 border-4 border-black
-            active:transform-none active:bg-gray-900"
+                                            hover:bg-gray-800 transform transition hover:-translate-y-1 
+                                            flex items-center justify-center gap-2 border-4 border-black
+                                            active:transform-none active:bg-gray-900"
                                     >
                                         <Plus className="w-5 h-5 flex-shrink-0" />
                                         <span>Créer mon premier code</span>
@@ -418,7 +358,7 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                             </div>
                         ))}
 
-                        {/* Pagination optimisée pour mobile */}
+                        {/* Pagination */}
                         {totalPages > 1 && (
                             <div className="flex justify-center gap-2 mt-6">
                                 {Array.from({ length: totalPages }, (_, i) => (
@@ -447,8 +387,7 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                     </div>
                 )}
 
-                {/* Modal de mise à jour optimisé pour mobile */}
-                {/* Remplacer le CustomDialog par : */}
+                {/* Modals */}
                 <EditModal
                     isOpen={editModal.isOpen}
                     onClose={() => setEditModal({ isOpen: false, code: null, initialUrl: '' })}

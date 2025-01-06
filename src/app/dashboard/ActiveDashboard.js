@@ -518,101 +518,26 @@ const DashboardPage = () => {
                     </div>
                 )}
 
-                {/* Modal de mise à jour optimisé pour mobile */}
-                <CustomDialog isOpen={isDialogOpen} onClose={handleCloseDialog}>
-                    <div className="p-6 space-y-6">
-                        <div className="flex items-start justify-between">
-                            <div>
-                                <h3 className="text-xl font-bold text-gray-900">
-                                    Modifier le code {selectedCode?.code}
-                                </h3>
-                                <p className="text-sm text-gray-500 mt-1">
-                                    Modifiez l&apos;URL de destination de votre code
-                                </p>
-                            </div>
-                            <button
-                                onClick={handleCloseDialog}
-                                className="p-2 hover:bg-gray-100 active:bg-gray-200 
-                                    rounded-lg transition-colors"
-                                aria-label="Fermer"
-                            >
-                                <X className="w-5 h-5 text-gray-900" />
-                            </button>
-                        </div>
-
-                        <div className="space-y-4">
-                            <div className="space-y-2">
-                                <label className="block text-sm font-medium text-gray-900">
-                                    Nouvelle URL de destination
-                                </label>
-                                <div className="relative">
-                                    <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-xl -z-10" />
-                                    <input
-                                        type="url"
-                                        value={updatedUrl}
-                                        onChange={(e) => {
-                                            setUpdatedUrl(e.target.value);
-                                            setUpdateError('');
-                                        }}
-                                        className="w-full p-4 bg-white border-4 border-black rounded-xl 
-                                            focus:outline-none disabled:bg-gray-50 
-                                            text-gray-900 placeholder:text-gray-400"
-                                        placeholder="https://votre-nouvelle-url.com"
-                                        disabled={isUpdating}
-                                    />
-                                </div>
-                            </div>
-
-                            {updateError && (
-                                <div className="flex items-start gap-2 bg-red-50 border-2 border-red-400 rounded-xl p-4">
-                                    <AlertTriangle className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
-                                    <span className="text-red-600 flex-1">{updateError}</span>
-                                </div>
-                            )}
-
-                            <div className="flex gap-3 pt-4">
-                                <button
-                                    onClick={handleCloseDialog}
-                                    className="flex-1 px-4 py-3 border-4 border-black rounded-xl 
-                                        bg-white text-gray-900 font-bold
-                                        hover:bg-gray-50 active:bg-gray-100 
-                                        transition transform hover:-translate-y-0.5
-                                        active:transform-none"
-                                >
-                                    Annuler
-                                </button>
-                                <div className="relative flex-1">
-                                    <div className="absolute -top-2 -right-2 w-full h-full bg-cyan-400 rounded-xl -z-10" />
-                                    <button
-                                        onClick={handleUpdate}
-                                        disabled={isUpdating || !validateUrl(updatedUrl)}
-                                        className="w-full px-4 py-3 bg-black text-white rounded-xl font-bold
-                                            hover:bg-gray-800 active:bg-gray-900 border-4 border-black
-                                            transition transform hover:-translate-y-0.5 active:transform-none
-                                            disabled:opacity-50 disabled:cursor-not-allowed
-                                            flex items-center justify-center gap-2"
-                                    >
-                                        {isUpdating ? (
-                                            <>
-                                                <Loader2 className="w-5 h-5 animate-spin" />
-                                                <span>Mise à jour...</span>
-                                            </>
-                                        ) : (
-                                            'Mettre à jour'
-                                        )}
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </CustomDialog>
+<EditModal
+                    isOpen={editModal.isOpen}
+                    onClose={() => setEditModal({ isOpen: false, code: null, initialUrl: '' })}
+                    code={editModal.code}
+                    initialUrl={editModal.initialUrl}
+                    onUpdate={handleUpdateSuccess}
+                />
 
                 <DeleteModal
                     isOpen={deleteModal.isOpen}
-                    onClose={closeDeleteModal}
-                    onConfirm={handleDelete}
+                    onClose={() => setDeleteModal({ isOpen: false, codeToDelete: null })}
                     code={deleteModal.codeToDelete}
+                    onSuccess={handleDeleteSuccess}
                 />
+
+                <CreateModal
+                    isOpen={isCreateModalOpen}
+                    onClose={() => setIsCreateModalOpen(false)}
+                />
+
             </main>
         </div>
     );
