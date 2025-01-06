@@ -5,291 +5,11 @@ import { useRouter } from 'next/navigation';
 import axiosService from '@/app/services/axiosService';
 import axios from 'axios';
 import { API_URL } from '@/app/services/authService';
+import DeleteModal from './DeleteModal';
+import CreateModal from './CreateModal';
+import EditModal from './EditModal';
 
-// Custom Dialog Component
-const CustomDialog = ({ isOpen, onClose, children }) => {
-    if (!isOpen) return null;
 
-    return (
-        <div className="fixed inset-0 z-50 overflow-y-auto">
-            <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm transition-opacity"
-                onClick={onClose} />
-            <div className="flex min-h-full items-end sm:items-center justify-center p-4">
-                <div className="relative w-full max-w-md transform transition-all">
-                    <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-xl" />
-                    <div className="relative bg-white rounded-xl border-4 border-black">
-                        {children}
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
-};
-
-// Delete Modal Component
-const DeleteModal = ({ isOpen, onClose, code, onSuccess }) => {
-    const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState('');
-
-    const handleDelete = async () => {
-        if (!code) return;
-        setIsLoading(true);
-        setError('');
-
-        try {
-            const response = await axiosService.delete(`${API_URL}codes/${code}/delete/`);
-            if (response.data.success) {
-                onSuccess(code);
-                onClose();
-            }
-        } catch (error) {
-            setError("Une erreur s'est produite lors de la suppression");
-        } finally {
-            setIsLoading(false);
-        }
-    };
-
-    if (!isOpen) return null;
-
-    return (
-        <div className="fixed inset-0 z-50 overflow-y-auto">
-            <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm transition-opacity"
-                onClick={!isLoading ? onClose : undefined} />
-            <div className="flex min-h-full items-end sm:items-center justify-center p-4">
-                <div className="relative w-full max-w-md transform">
-                    <div className="absolute -top-3 -right-3 w-full h-full bg-red-400 rounded-2xl" />
-                    <div className="relative bg-white rounded-2xl border-4 border-black p-6">
-                        <button
-                            onClick={onClose}
-                            disabled={isLoading}
-                            className="absolute top-3 right-3 p-2 hover:bg-gray-100 
-                                active:bg-gray-200 rounded-lg transition-colors
-                                disabled:opacity-50 disabled:hover:bg-white"
-                        >
-                            <X className="w-5 h-5 text-gray-900" />
-                        </button>
-                        <div className="space-y-4">
-                            <div>
-                                <h3 className="text-lg font-bold text-gray-900">Supprimer le code</h3>
-                                <p className="text-gray-600 mt-1">
-                                    Êtes-vous sûr de vouloir supprimer ce code ? Cette action est irréversible.
-                                </p>
-                            </div>
-
-                            {error && (
-                                <div className="flex items-start gap-2 bg-red-50 border-2 border-red-400 rounded-xl p-4">
-                                    <AlertTriangle className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
-                                    <span className="text-red-600 flex-1">{error}</span>
-                                </div>
-                            )}
-
-                            <div className="relative">
-                                <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-xl -z-10" />
-                                <div className="bg-white rounded-xl border-4 border-black p-3 flex justify-center">
-                                    <span className="font-mono text-xl font-bold text-gray-900">{code}</span>
-                                </div>
-                            </div>
-
-                            <div className="flex gap-3 pt-4">
-                                <button
-                                    onClick={onClose}
-                                    disabled={isLoading}
-                                    className="flex-1 px-4 py-3 border-4 border-black rounded-xl 
-                                        bg-white text-gray-900 font-bold
-                                        hover:bg-gray-50 active:bg-gray-100 
-                                        transition transform hover:-translate-y-0.5
-                                        active:transform-none
-                                        disabled:opacity-50 disabled:cursor-not-allowed 
-                                        disabled:hover:bg-white disabled:hover:transform-none"
-                                >
-                                    Annuler
-                                </button>
-                                <div className="relative flex-1">
-                                    <div className="absolute -top-2 -right-2 w-full h-full bg-red-400 rounded-xl -z-10" />
-                                    <button
-                                        onClick={handleDelete}
-                                        disabled={isLoading}
-                                        className="w-full px-4 py-3 bg-red-500 text-white rounded-xl font-bold 
-                                            hover:bg-red-600 active:bg-red-700 
-                                            transition transform hover:-translate-y-0.5
-                                            active:transform-none border-4 border-black
-                                            disabled:opacity-50 disabled:cursor-not-allowed
-                                            disabled:hover:transform-none
-                                            flex items-center justify-center gap-2"
-                                    >
-                                        {isLoading ? (
-                                            <>
-                                                <Loader2 className="w-5 h-5 animate-spin" />
-                                                <span>Suppression...</span>
-                                            </>
-                                        ) : (
-                                            'Supprimer'
-                                        )}
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
-};
-
-// CreateModal Component
-const CreateModal = ({ isOpen, onClose }) => {
-    const [url, setUrl] = useState('');
-    const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState('');
-    const [createdCode, setCreatedCode] = useState(null);
-    const [copySuccess, setCopySuccess] = useState(false);
-    
-    const validateUrl = (url) => {
-        try {
-            new URL(url);
-            return true;
-        } catch {
-            return false;
-        }
-    };
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setError('');
-        setCreatedCode(null);
-        setCopySuccess(false);
-
-        if (!url.trim()) {
-            setError('Veuillez entrer une URL');
-            return;
-        }
-
-        if (!validateUrl(url)) {
-            setError("L'URL n'est pas valide");
-            return;
-        }
-
-        setIsLoading(true);
-        try {
-            const response = await axiosService.post(`${API_URL}codes/create/`, {
-                destination_url: url
-            });
-
-            if (response.data.success) {
-                setCreatedCode(response.data.data);
-                setUrl('');
-                // Refresh codes list after creation
-                window.location.reload();
-            }
-        } catch (error) {
-            if (error.response?.data?.error) {
-                setError(error.response.data.error);
-            } else {
-                setError("Une erreur s'est produite lors de la création du code");
-            }
-        } finally {
-            setIsLoading(false);
-        }
-    };
-
-    if (!isOpen) return null;
-
-    return (
-        <div className="fixed inset-0 z-50 overflow-y-auto">
-            <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm transition-opacity"
-                onClick={onClose} />
-            <div className="flex min-h-full items-end sm:items-center justify-center p-4">
-                <div className="relative w-full max-w-lg transform">
-                    <div className="absolute -top-3 -right-3 w-full h-full bg-yellow-400 rounded-2xl" />
-                    <div className="relative bg-white rounded-2xl border-4 border-black p-6">
-                        <button
-                            onClick={onClose}
-                            className="absolute top-3 right-3 p-2 hover:bg-gray-100 
-                                active:bg-gray-200 rounded-lg transition-colors"
-                        >
-                            <X className="w-5 h-5 text-gray-900" />
-                        </button>
-
-                        <div className="space-y-6">
-                            <div>
-                                <h3 className="text-xl font-bold text-gray-900">Créer un nouveau code</h3>
-                                <p className="text-sm text-gray-500 mt-1">
-                                    Entrez l&apos;URL que vous souhaitez raccourcir
-                                </p>
-                            </div>
-
-                            <form onSubmit={handleSubmit} className="space-y-4">
-                                <div className="space-y-2">
-                                    <label className="block text-sm font-medium text-gray-900">
-                                        URL de destination
-                                    </label>
-                                    <div className="relative">
-                                        <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-xl -z-10" />
-                                        <input
-                                            type="url"
-                                            value={url}
-                                            onChange={(e) => {
-                                                setUrl(e.target.value);
-                                                setError('');
-                                            }}
-                                            className="w-full p-4 bg-white border-4 border-black rounded-xl 
-                                                focus:outline-none disabled:bg-gray-50 
-                                                text-gray-900 placeholder:text-gray-400"
-                                            placeholder="https://votre-url.com"
-                                            disabled={isLoading}
-                                        />
-                                    </div>
-                                </div>
-
-                                {error && (
-                                    <div className="flex items-start gap-2 bg-red-50 border-2 border-red-400 rounded-xl p-4">
-                                        <AlertTriangle className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
-                                        <span className="text-red-600 flex-1">{error}</span>
-                                    </div>
-                                )}
-
-                                <div className="flex gap-3 pt-4">
-                                    <button
-                                        type="button"
-                                        onClick={onClose}
-                                        className="flex-1 px-4 py-3 border-4 border-black rounded-xl 
-                                            bg-white text-gray-900 font-bold
-                                            hover:bg-gray-50 active:bg-gray-100 
-                                            transition transform hover:-translate-y-0.5
-                                            active:transform-none"
-                                    >
-                                        Annuler
-                                    </button>
-                                    <div className="relative flex-1">
-                                        <div className="absolute -top-2 -right-2 w-full h-full bg-cyan-400 rounded-xl -z-10" />
-                                        <button
-                                            type="submit"
-                                            disabled={isLoading || !validateUrl(url)}
-                                            className="w-full px-4 py-3 bg-black text-white rounded-xl font-bold
-                                                hover:bg-gray-800 active:bg-gray-900 border-4 border-black
-                                                transition transform hover:-translate-y-0.5 active:transform-none
-                                                disabled:opacity-50 disabled:cursor-not-allowed
-                                                flex items-center justify-center gap-2"
-                                        >
-                                            {isLoading ? (
-                                                <>
-                                                    <Loader2 className="w-5 h-5 animate-spin" />
-                                                    <span>Création...</span>
-                                                </>
-                                            ) : (
-                                                'Créer'
-                                            )}
-                                        </button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
-};
 
 const TrialDashboard = ({ remainingDays, codesLimit }) => {
     const router = useRouter();
@@ -319,16 +39,16 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
     const [copySuccess, setCopySuccess] = useState(null);
-    const [selectedCode, setSelectedCode] = useState(null);
-    const [updatedUrl, setUpdatedUrl] = useState('');
-    const [isUpdating, setIsUpdating] = useState(false);
-    const [updateError, setUpdateError] = useState('');
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [deleteModal, setDeleteModal] = useState({
         isOpen: false,
         codeToDelete: null
     });
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+    const [editModal, setEditModal] = useState({
+        isOpen: false,
+        code: null,
+        initialUrl: ''
+    });
 
     useEffect(() => {
         fetchCodes();
@@ -351,10 +71,19 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
 
     // Other functions remain the same...
     const handleEdit = (code) => {
-        setSelectedCode(code);
-        setUpdatedUrl(code.destination_url);
-        setUpdateError('');
-        setIsDialogOpen(true);
+        setEditModal({
+            isOpen: true,
+            code: code.code,
+            initialUrl: code.destination_url
+        });
+    };
+
+    const handleUpdateSuccess = (code, newUrl) => {
+        setCodes(codes.map(c =>
+            c.code === code
+                ? { ...c, destination_url: newUrl }
+                : c
+        ));
     };
 
     const handleCloseDialog = () => {
@@ -719,92 +448,14 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                 )}
 
                 {/* Modal de mise à jour optimisé pour mobile */}
-                <CustomDialog isOpen={isDialogOpen} onClose={handleCloseDialog}>
-                    <div className="p-6 space-y-6">
-                        <div className="flex items-start justify-between">
-                            <div>
-                                <h3 className="text-xl font-bold text-gray-900">
-                                    Modifier le code {selectedCode?.code}
-                                </h3>
-                                <p className="text-sm text-gray-500 mt-1">
-                                    Modifiez l&apos;URL de destination de votre code
-                                </p>
-                            </div>
-                            <button
-                                onClick={handleCloseDialog}
-                                className="p-2 hover:bg-gray-100 active:bg-gray-200 
-                                    rounded-lg transition-colors"
-                            >
-                                <X className="w-5 h-5 text-gray-900" />
-                            </button>
-                        </div>
-
-                        <div className="space-y-4">
-                            <div className="space-y-2">
-                                <label className="block text-sm font-medium text-gray-900">
-                                    Nouvelle URL de destination
-                                </label>
-                                <div className="relative">
-                                    <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-xl -z-10" />
-                                    <input
-                                        type="url"
-                                        value={updatedUrl}
-                                        onChange={(e) => {
-                                            setUpdatedUrl(e.target.value);
-                                            setUpdateError('');
-                                        }}
-                                        className="w-full p-4 bg-white border-4 border-black rounded-xl 
-                                            focus:outline-none disabled:bg-gray-50 
-                                            text-gray-900 placeholder:text-gray-400"
-                                        placeholder="https://votre-nouvelle-url.com"
-                                        disabled={isUpdating}
-                                    />
-                                </div>
-                            </div>
-
-                            {updateError && (
-                                <div className="flex items-start gap-2 bg-red-50 border-2 border-red-400 rounded-xl p-4">
-                                    <AlertTriangle className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
-                                    <span className="text-red-600 flex-1">{updateError}</span>
-                                </div>
-                            )}
-
-                            <div className="flex gap-3 pt-4">
-                                <button
-                                    onClick={handleCloseDialog}
-                                    className="flex-1 px-4 py-3 border-4 border-black rounded-xl 
-                                        bg-white text-gray-900 font-bold
-                                        hover:bg-gray-50 active:bg-gray-100 
-                                        transition transform hover:-translate-y-0.5
-                                        active:transform-none"
-                                >
-                                    Annuler
-                                </button>
-                                <div className="relative flex-1">
-                                    <div className="absolute -top-2 -right-2 w-full h-full bg-cyan-400 rounded-xl -z-10" />
-                                    <button
-                                        onClick={handleUpdate}
-                                        disabled={isUpdating || !validateUrl(updatedUrl)}
-                                        className="w-full px-4 py-3 bg-black text-white rounded-xl font-bold
-                                            hover:bg-gray-800 active:bg-gray-900 border-4 border-black
-                                            transition transform hover:-translate-y-0.5 active:transform-none
-                                            disabled:opacity-50 disabled:cursor-not-allowed
-                                            flex items-center justify-center gap-2"
-                                    >
-                                        {isUpdating ? (
-                                            <>
-                                                <Loader2 className="w-5 h-5 animate-spin" />
-                                                <span>Mise à jour...</span>
-                                            </>
-                                        ) : (
-                                            'Mettre à jour'
-                                        )}
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </CustomDialog>
+                {/* Remplacer le CustomDialog par : */}
+                <EditModal
+                    isOpen={editModal.isOpen}
+                    onClose={() => setEditModal({ isOpen: false, code: null, initialUrl: '' })}
+                    code={editModal.code}
+                    initialUrl={editModal.initialUrl}
+                    onUpdate={handleUpdateSuccess}
+                />
 
                 <DeleteModal
                     isOpen={deleteModal.isOpen}
