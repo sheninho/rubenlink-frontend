@@ -37,7 +37,7 @@ export function middleware(request: NextRequest) {
     )
 
     // Si c'est une route protégée et qu'il n'y a pas de token d'accès
-    if (isProtectedRoute && !accessToken) {
+    if (isProtectedRoute && !accessToken && !refreshToken) {
         // Stocker l'URL de redirection
         const searchParams = new URLSearchParams({
             callbackUrl: pathname
