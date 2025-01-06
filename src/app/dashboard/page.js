@@ -86,7 +86,7 @@ const DashboardRouter = () => {
     if (loading) {
         return (
             <div className="min-h-screen bg-gradient-to-br from-violet-600 to-violet-500 flex items-center justify-center">
-                <Loader2 className="w-8 h-8 text-white animate-spin" />
+
             </div>
         );
     }
