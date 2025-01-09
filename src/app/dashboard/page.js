@@ -30,7 +30,7 @@ const DashboardRouter = () => {
                     return;
                 }
             }
-        }
+        } 
 
         try {
             const response = await axiosService.get(`${API_URL}subscription/status/`);
