@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import axiosService from '@/app/services/axiosService';
-import { API_URL } from '@/app/services/authService';
+import { API_URL, WS_ENDPOINTS } from '@/app/services/authService';
 import TrialDashboard from './TrialDashboard';
 import ActiveDashboard from './ActiveDashboard';
 import ExpiredDashboard from './ExpiredDashboard';
@@ -15,13 +15,69 @@ const DashboardRouter = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const pollingTimeoutRef = useRef(null);
+    const websocketRef = useRef(null);
+
+    const setupWebSocket = useCallback(() => {
+        // Fermer la connexion existante si elle existe
+        if (websocketRef.current) {
+            websocketRef.current.close();
+        }
+
+        // Créer une nouvelle connexion WebSocket
+        const ws = new WebSocket(WS_ENDPOINTS.TRIAL_EXPIRATION);
+
+        ws.onopen = () => {
+            console.log('WebSocket connected');
+        };
+
+        ws.onmessage = (event) => {
+            try {
+                const data = JSON.parse(event.data);
+                if (data.type === 'trial_expired') {
+                    // Mettre à jour les données d'abonnement immédiatement
+                    setSubscriptionData(prevData => ({
+                        ...prevData,
+                        status: 'expired',
+                        trial_expired_at: data.data.trial_expired_at
+                    }));
+
+                    // Mettre à jour le cache local
+                    localStorage.setItem(SUBSCRIPTION_STATUS_KEY, JSON.stringify({
+                        ...subscriptionData,
+                        status: 'expired',
+                        trial_expired_at: data.data.trial_expired_at
+                    }));
+
+                    // Forcer un rechargement des données depuis le serveur
+                    fetchSubscriptionStatus(true);
+                }
+            } catch (error) {
+                console.error('Error parsing WebSocket message:', error);
+            }
+        };
+
+        ws.onerror = (error) => {
+            console.error('WebSocket error:', error);
+        };
+
+        ws.onclose = () => {
+            console.log('WebSocket disconnected');
+            // Tentative de reconnexion après un délai
+            setTimeout(() => {
+                if (document.hasFocus()) {
+                    setupWebSocket();
+                }
+            }, 5000);
+        };
+
+        websocketRef.current = ws;
+    }, [subscriptionData]);
 
     const fetchSubscriptionStatus = useCallback(async (force = false) => {
-        // Vérifier le cache si ce n'est pas un rechargement forcé
         if (!force) {
             const cachedData = localStorage.getItem(SUBSCRIPTION_STATUS_KEY);
             const lastFetchTime = localStorage.getItem(LAST_FETCH_TIME_KEY);
-            
+
             if (cachedData && lastFetchTime) {
                 const timeSinceLastFetch = Date.now() - parseInt(lastFetchTime);
                 if (timeSinceLastFetch < POLLING_INTERVAL) {
@@ -30,16 +86,14 @@ const DashboardRouter = () => {
                     return;
                 }
             }
-        } 
+        }
 
         try {
             const response = await axiosService.get(`${API_URL}subscription/status/`);
-            
+
             if (response.data?.success && response.data?.data?.subscription) {
                 const newSubscriptionData = response.data.data.subscription;
                 setSubscriptionData(newSubscriptionData);
-                
-                // Mettre à jour le cache
                 localStorage.setItem(SUBSCRIPTION_STATUS_KEY, JSON.stringify(newSubscriptionData));
                 localStorage.setItem(LAST_FETCH_TIME_KEY, Date.now().toString());
             } else {
@@ -55,8 +109,8 @@ const DashboardRouter = () => {
 
     useEffect(() => {
         fetchSubscriptionStatus();
+        setupWebSocket();
 
-        // Configurer le polling
         const setupPolling = () => {
             pollingTimeoutRef.current = setTimeout(() => {
                 fetchSubscriptionStatus(true);
@@ -66,21 +120,26 @@ const DashboardRouter = () => {
 
         setupPolling();
 
-        // Gestionnaire de focus pour recharger les données quand l'utilisateur revient sur l'onglet
         const handleFocus = () => {
             fetchSubscriptionStatus(true);
+            // Reconnecter le WebSocket si nécessaire
+            if (!websocketRef.current || websocketRef.current.readyState !== WebSocket.OPEN) {
+                setupWebSocket();
+            }
         };
 
         window.addEventListener('focus', handleFocus);
 
-        // Cleanup
         return () => {
             if (pollingTimeoutRef.current) {
                 clearTimeout(pollingTimeoutRef.current);
             }
+            if (websocketRef.current) {
+                websocketRef.current.close();
+            }
             window.removeEventListener('focus', handleFocus);
         };
-    }, [fetchSubscriptionStatus]);
+    }, [fetchSubscriptionStatus, setupWebSocket]);
 
     if (loading) {
         return (
@@ -102,7 +161,7 @@ const DashboardRouter = () => {
         );
     }
 
-    if (!subscriptionData.status || 
+    if (!subscriptionData.status ||
         !['trial', 'active', 'expired'].includes(subscriptionData.status)) {
         return (
             <div className="min-h-screen bg-gradient-to-br from-violet-600 to-violet-500 p-4">
@@ -117,19 +176,19 @@ const DashboardRouter = () => {
 
     const dashboardComponents = {
         trial: (
-            <TrialDashboard 
+            <TrialDashboard
                 remainingDays={subscriptionData.remaining_days || 0}
                 trialStartDate={subscriptionData.trial_start_date}
             />
         ),
         active: (
-            <ActiveDashboard 
+            <ActiveDashboard
                 remainingDays={subscriptionData.remaining_days || 0}
                 subscriptionEndDate={subscriptionData.subscription_end_date}
             />
         ),
         expired: (
-            <ExpiredDashboard 
+            <ExpiredDashboard
                 codesLimit={subscriptionData.codes_limit || 0}
                 subscriptionEndDate={subscriptionData.subscription_end_date}
             />
