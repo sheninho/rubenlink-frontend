@@ -9,7 +9,7 @@ import { API_URL } from '@/app/services/authService';
 const ExpiredDashboard = () => {
     const router = useRouter();
     const [codes, setCodes] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
@@ -36,7 +36,7 @@ const ExpiredDashboard = () => {
 
     const fetchCodes = async () => {
         try {
-            setLoading(true);
+            setIsLoading(true);
             const response = await axiosService.get(`${API_URL}codes/?page=${currentPage}`);
             if (response.data.success) {
                 setCodes(response.data.data.codes);
@@ -45,7 +45,7 @@ const ExpiredDashboard = () => {
         } catch (error) {
             setError("Erreur lors du chargement des Rubenlink");
         } finally {
-            setLoading(false);
+            setIsLoading(false);
         }
     };
 
@@ -123,7 +123,7 @@ const ExpiredDashboard = () => {
                             <h1 className="text-2xl sm:text-3xl font-bold text-white">
                                 ✨ Mes Rubenlink
                             </h1>
-                            {!loading &&
+                            {!isLoading &&
                                 <p className="text-white text-sm opacity-90">
                                     {codes.length} / 100 Rubenlink créés
                                 </p>
@@ -175,7 +175,7 @@ const ExpiredDashboard = () => {
                 )}
 
                 {/* État vide */}
-                {!loading && codes.length === 0 ? (
+                {!isLoading && codes.length === 0 ? (
                     <div className="relative mt-8">
                         <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-2xl -z-10" />
                         <div className="bg-white rounded-2xl border-4 border-black p-6 md:p-8 text-center">
@@ -291,6 +291,11 @@ const ExpiredDashboard = () => {
                             </div>
                         )}
                     </>
+                )}
+                {isLoading && (
+                    <div className="flex justify-center p-8">
+                        <Loader2 className="w-8 h-8 text-white animate-spin" />
+                    </div>
                 )}
             </main>
         </div >
