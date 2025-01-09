@@ -55,7 +55,7 @@ const CreatePage = () => {
             if (error.response?.data?.error) {
                 setError(error.response.data.error);
             } else {
-                setError("Une erreur s'est produite lors de la création du code");
+                setError("Une erreur s'est produite lors de la création du Rubenlink");
             }
         } finally {
             setIsLoading(false);
@@ -68,7 +68,7 @@ const CreatePage = () => {
             setCopySuccess(true);
             setTimeout(() => setCopySuccess(false), 2000);
         } catch (err) {
-            setError("Impossible de copier le code");
+            setError("Impossible de copier le Rubenlink");
         }
     };
 
@@ -124,11 +124,11 @@ const CreatePage = () => {
 
                     <div className="relative bg-white rounded-3xl border-4 border-black p-6 md:p-8">
                         <div className="mb-8">
-                            <h1 className="text-2xl font-bold text-gray-900">Créer un nouveau code</h1>
+                            <h1 className="text-2xl font-bold text-gray-900">Créer un nouveau Rubenlink</h1>
                             <p className="text-sm text-gray-600 mt-2">
                                 {isPremium ? 
-                                    "✨ Mode Premium - Vos codes n'expirent jamais !" :
-                                    `Vos codes expirent après ${accountLimits.codeDurationDays} jours`
+                                    "✨ Mode Premium - Vos Rubenlink n'expirent jamais !" :
+                                    `Vos Rubenlink expirent après ${accountLimits.codeDurationDays} jours`
                                 }
                             </p>
                         </div>
@@ -169,7 +169,7 @@ const CreatePage = () => {
                                             <div className="flex flex-col gap-4">
                                                 <div className="flex justify-between items-center">
                                                     <div>
-                                                        <p className="text-sm text-gray-600">Votre code</p>
+                                                        <p className="text-sm text-gray-600">Votre Rubenlink</p>
                                                         <p className="text-2xl md:text-3xl font-bold tracking-wider text-gray-900">
                                                             {createdCode.code}
                                                         </p>
@@ -180,7 +180,7 @@ const CreatePage = () => {
                                                             onClick={() => copyToClipboard(createdCode.code)}
                                                             className="p-2 hover:bg-gray-100 active:bg-gray-200 
                                                                 rounded-lg transition-colors relative"
-                                                            title="Copier le code"
+                                                            title="Copier le Rubenlink"
                                                         >
                                                             {copySuccess && (
                                                                 <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 

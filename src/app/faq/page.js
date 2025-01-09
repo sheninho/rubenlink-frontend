@@ -65,8 +65,8 @@ const FAQPage = () => {
                     answer: "Vous collez votre URL longue, nous générons un code court de 5 caractères. Partagez ce code dans vos vidéos TikTok et vos visiteurs seront automatiquement redirigés vers votre URL originale."
                 },
                 {
-                    question: "Combien de codes puis-je créer ?",
-                    answer: "Vous pouvez créer jusqu'à 100 codes actifs."
+                    question: "Combien de Rubenlink puis-je créer ?",
+                    answer: "Vous pouvez créer jusqu'à 100 Rubenlink actifs."
                 }
             ]
         },
@@ -103,8 +103,8 @@ const FAQPage = () => {
                     answer: "Vous pouvez nous contacter par email avec une réponse sous 24h."
                 },
                 {
-                    question: "Que faire si un code ne fonctionne pas ?",
-                    answer: "Vérifiez que le code est correctement saisi. En cas de problème, contactez notre support."
+                    question: "Que faire si un Rubenlink ne fonctionne pas ?",
+                    answer: "Vérifiez que le Rubenlink est correctement saisi. En cas de problème, contactez notre support."
                 }
             ]
         }

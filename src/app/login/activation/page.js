@@ -85,7 +85,7 @@ const ActivationContent = () => {
                                             </div>
                                             <div className="flex items-center gap-3">
                                                 <div className="w-2 h-2 rounded-full bg-cyan-400 border-2 border-black flex-shrink-0"></div>
-                                                <p className="text-gray-900">Création de codes magiques ✨</p>
+                                                <p className="text-gray-900">Création de Rubenlink ✨</p>
                                             </div>
                                             <div className="flex items-center gap-3">
                                                 <div className="w-2 h-2 rounded-full bg-pink-400 border-2 border-black flex-shrink-0"></div>

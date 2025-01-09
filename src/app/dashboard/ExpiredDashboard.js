@@ -43,7 +43,7 @@ const ExpiredDashboard = ({ codesLimit }) => {
                 setTotalPages(response.data.data.pagination.total_pages);
             }
         } catch (error) {
-            setError("Erreur lors du chargement des codes");
+            setError("Erreur lors du chargement des Rubenlink");
         } finally {
             setLoading(false);
         }
@@ -91,7 +91,7 @@ const ExpiredDashboard = ({ codesLimit }) => {
                                     Votre période d&apos;essai est expirée
                                 </p>
                                 <p className="text-red-600 text-sm md:text-base">
-                                    Vos codes ne sont plus actifs. Souscrivez à un abonnement pour continuer à les utiliser.
+                                    Vos Rubenlink ne sont plus actifs. Souscrivez à un abonnement pour continuer à les utiliser.
                                 </p>
 
                                 <div className="relative group inline-block mt-4">
@@ -116,11 +116,11 @@ const ExpiredDashboard = ({ codesLimit }) => {
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <div>
                             <h1 className="text-2xl sm:text-3xl font-bold text-white">
-                                ✨ Mes codes magiques
+                                ✨ Mes Rubenlink
                             </h1>
                             {!loading &&
                                 <p className="text-white text-sm opacity-90">
-                                    {codes.length} / 100 codes créés
+                                    {codes.length} / 100 Rubenlink créés
                                 </p>
                             }
                         </div>
@@ -179,10 +179,10 @@ const ExpiredDashboard = ({ codesLimit }) => {
                                     <Sparkles className="w-8 h-8 text-violet-600" />
                                 </div>
                                 <h2 className="text-2xl font-bold mb-4 text-gray-900">
-                                    Aucun code créé
+                                    Aucun Rubenlink créé
                                 </h2>
                                 <p className="text-gray-600 mb-8">
-                                    Souscrivez à un abonnement pour commencer à créer des codes courts.
+                                    Souscrivez à un abonnement pour commencer à créer des Rubenlink.
                                 </p>
                                 <div className="relative inline-block">
                                     <div className="absolute -top-2 -right-2 w-full h-full bg-red-400 rounded-xl -z-10" />

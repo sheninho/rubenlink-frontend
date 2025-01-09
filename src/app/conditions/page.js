@@ -56,7 +56,7 @@ const TermsPage = () => {
             content: [
                 {
                     subtitle: "1. Vos responsabilités",
-                    text: "Vous êtes responsable :\n- Du contenu partagé via nos codes\n- De la sécurité de votre compte\n- Du respect des conditions"
+                    text: "Vous êtes responsable :\n- Du contenu partagé via nos Rubenlink\n- De la sécurité de votre compte\n- Du respect des conditions"
                 },
                 {
                     subtitle: "2. Nos responsabilités",

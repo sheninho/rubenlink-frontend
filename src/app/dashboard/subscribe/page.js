@@ -22,7 +22,7 @@ const PremiumPage = () => {
                         Passez à la vitesse supérieure ✨
                     </h1>
                     <p className="text-lg md:text-xl">
-                        Débloquez tout le potentiel de vos codes magiques
+                        Débloquez tout le potentiel de vos Rubenlink
                     </p>
                 </div>
 
@@ -52,7 +52,7 @@ const PremiumPage = () => {
                                     <div className="p-1 bg-violet-500 rounded-full flex-shrink-0">
                                         <Clock className="w-4 h-4" />
                                     </div>
-                                    <span className="text-gray-100">Jusqu&apos;à 100 codes</span>
+                                    <span className="text-gray-100">Jusqu&apos;à 100 Rubenlink</span>
                                 </div>
                                 <div className="flex items-center gap-3">
                                     <div className="p-1 bg-violet-500 rounded-full flex-shrink-0">

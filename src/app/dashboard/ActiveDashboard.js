@@ -56,7 +56,7 @@ const DashboardPage = () => {
                 setTotalPages(response.data.data.pagination.total_pages);
             }
         } catch (error) {
-            setError("Erreur lors du chargement des codes");
+            setError("Erreur lors du chargement des Rubenlink");
         } finally {
             setIsLoading(false);
         }
@@ -126,11 +126,11 @@ const DashboardPage = () => {
                 <div className="max-w-6xl mx-auto flex flex-col gap-4">
                     <div>
                         <h1 className="text-2xl sm:text-3xl font-bold text-white">
-                            ✨ Mes codes magiques
+                            ✨ Mes Rubenlink
                         </h1>
                         {!isLoading &&
                             <p className="text-white text-sm opacity-90">
-                                {codes.length} / 100 codes créés
+                                {codes.length} / 100 Rubenlink créés
                             </p>
                         }
                     </div>
@@ -208,7 +208,7 @@ const DashboardPage = () => {
                                 </div>
 
                                 <h2 className="text-2xl font-bold mb-4 text-gray-900">
-                                    Créez votre premier code magique !
+                                    Créez votre premier Rubenlink !
                                 </h2>
 
                                 <p className="text-gray-600 mb-8">
@@ -226,7 +226,7 @@ const DashboardPage = () => {
                                             active:transform-none active:bg-gray-900"
                                     >
                                         <Plus className="w-5 h-5 flex-shrink-0" />
-                                        <span>Créer mon premier code</span>
+                                        <span>Créer mon premier Rubenlink</span>
                                     </button>
                                 </div>
                             </div>
@@ -239,7 +239,7 @@ const DashboardPage = () => {
                                 <div className="flex items-start gap-2">
                                     <AlertTriangle className="w-5 h-5 text-orange-500 flex-shrink-0 mt-0.5" />
                                     <p className="text-orange-700 flex-1">
-                                        Vous avez atteint votre limite de 100 codes.
+                                        Vous avez atteint votre limite de 100 Rubenlink.
                                     </p>
                                 </div>
                             </div>

@@ -10,7 +10,7 @@ const ErrorPage = () => {
 
                     <div className="relative bg-white rounded-3xl border-4 border-black p-6 md:p-8 text-center">
                         <h1 className="text-6xl font-bold mb-4 text-gray-900">Oops!</h1>
-                        <p className="text-xl mb-8 text-gray-900">Ce code n&apos;existe pas ou a expiré</p>
+                        <p className="text-xl mb-8 text-gray-900">Ce Rubenlink n&apos;existe pas ou a expiré</p>
 
                         <div className="space-y-4">
                             <div className="relative">

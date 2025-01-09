@@ -19,7 +19,7 @@ const LandingPage = () => {
     const getProgressMessage = () => {
         switch (code.length) {
             case 0:
-                return "Entrez votre code magique !";
+                return "Entrez votre Rubenlink !";
             case 1:
                 return "Super début ! Encore 4...";
             case 2:
@@ -162,7 +162,7 @@ const LandingPage = () => {
                                     <>
                                         <ArrowRight className={`w-6 h-6 transition-transform duration-300
                                             ${code.length === 5 ? 'group-hover:translate-x-1' : ''}`} />
-                                        {code.length === 5 ? "Go !!!" : "Entrez le code complet"}
+                                        {code.length === 5 ? "Go !!!" : "Entrez le Rubenlink complet"}
                                     </>
                                 )}
                             </button>
@@ -182,7 +182,7 @@ const LandingPage = () => {
                                     className="w-full bg-white border-4 border-black py-4 rounded-xl font-bold text-lg 
                                         hover:bg-gray-50 transform transition hover:-translate-y-1 text-gray-900"
                                 >
-                                    Créer mon propre code
+                                    Créer mon propre Rubenlink
                                 </button>
                             </div>
                         </form>
@@ -218,7 +218,7 @@ const LandingPage = () => {
                         <div className="absolute -top-2 -left-2 w-full h-full bg-pink-400 rounded-xl -z-10"></div>
                         <div className="bg-white rounded-xl p-6 border-2 border-black">
                             <h3 className="font-bold text-lg mb-6 flex items-center justify-center gap-2 text-gray-900">
-                                <span>2 façons d&apos;utiliser votre code sur TikTok</span>
+                                <span>2 façons d&apos;utiliser votre Rubenlink sur TikTok</span>
                             </h3>
 
                             <div className="space-y-4">
@@ -227,7 +227,7 @@ const LandingPage = () => {
                                         1
                                     </div>
                                     <div>
-                                        <h4 className="font-semibold mb-1 text-gray-900">Montrez le code à l&apos;écran</h4>
+                                        <h4 className="font-semibold mb-1 text-gray-900">Montrez le Rubenlink à l&apos;écran</h4>
                                         <p className="text-sm text-gray-600">
                                             Pour que vos viewers puissent facilement le voir et le retenir
                                         </p>
@@ -256,9 +256,9 @@ const LandingPage = () => {
                             <div className="space-y-3 mb-6">
                                 <p className="text-lg">Voici ce que propose notre service :</p>
                                 <ul className="text-sm space-y-2">
-                                    <li>• Créez jusqu&apos;à 100 codes</li>
+                                    <li>• Créez jusqu&apos;à 100 Rubenlink</li>
                                     <li>• Statistiques détaillées des clics</li>
-                                    <li>• Gestion avancée de vos codes</li>
+                                    <li>• Gestion avancée de vos Rubenlink</li>
                                     <li>• Support réactif</li>
                                 </ul>
                             </div>
