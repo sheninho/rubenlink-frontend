@@ -83,25 +83,29 @@ const ExpiredDashboard = ({ codesLimit }) => {
             <header className="sticky top-0 bg-violet-600 bg-opacity-95 backdrop-blur-sm border-b-4 border-black p-4 z-20">
                 <div className="max-w-6xl mx-auto flex flex-col gap-4">
                     {/* Expired Banner */}
-                    <div className="bg-red-100 border-l-4 border-red-500 p-4 rounded-lg w-full">
-                        <div className="flex items-start gap-2">
-                            <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0 mt-1" />
+                    <div className="bg-gradient-to-r from-red-50 to-red-100 border-l-4 border-red-500 p-4 rounded-lg w-full shadow-lg">
+                        <div className="flex items-start gap-3">
+                            <AlertTriangle className="w-6 h-6 text-red-500 flex-shrink-0 mt-1 animate-pulse" />
                             <div className="flex-1">
-                                <p className="text-red-700 font-semibold text-sm md:text-base">
+                                <p className="text-red-700 font-bold text-base md:text-lg">
                                     Votre période d&apos;essai est expirée
                                 </p>
-                                <p className="text-red-600 text-xs md:text-sm">
+                                <p className="text-red-600 text-sm md:text-base">
                                     Vos codes ne sont plus actifs. Souscrivez à un abonnement pour continuer à les utiliser.
                                 </p>
-                                <div className="relative inline-block mt-3">
-                                    <div className="absolute -top-2 -right-2 w-full h-full bg-red-400 rounded-xl -z-10" />
+
+                                <div className="relative group inline-block mt-4">
+                                    <div className="absolute inset-0 bg-gradient-to-r from-red-400 via-red-500 to-red-400 rounded-xl blur-md group-hover:blur-lg transition-all duration-300 opacity-75" />
                                     <button
                                         onClick={() => router.push("/dashboard/subscribe")}
-                                        className="bg-red-500 text-white px-4 py-2 rounded-xl font-bold 
-                                            hover:bg-red-600 transform transition hover:-translate-y-1 
-                                            border-4 border-black text-sm md:text-base
-                                            active:transform-none active:bg-red-700"
+                                        className="relative px-6 py-3 bg-red-500 text-white rounded-xl font-bold 
+                        transform transition-all duration-300
+                        hover:bg-red-600 hover:-translate-y-1 
+                        active:translate-y-0 active:bg-red-700
+                        flex items-center gap-2 border-2 border-red-300
+                        text-sm md:text-base"
                                     >
+                                        <Sparkles className="w-5 h-5" />
                                         Souscrire maintenant
                                     </button>
                                 </div>

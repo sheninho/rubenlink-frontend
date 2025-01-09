@@ -125,31 +125,36 @@ const TrialDashboard = ({ remainingDays, codesLimit }) => {
                 p-4 z-20">
                 <div className="max-w-6xl mx-auto flex flex-col gap-4">
                     {/* Trial Banner avec bouton de paiement */}
-                    <div className="bg-blue-100 border-l-4 border-blue-500 p-4 rounded-lg w-full">
-                        <div className="flex items-center justify-between">
-                            <div className="flex items-start gap-2">
-                                <AlertTriangle className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
+                    <div className="bg-gradient-to-r from-blue-50 to-blue-100 border-l-4 border-blue-500 p-4 rounded-lg w-full shadow-lg">
+                        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div className="flex items-start gap-3 w-full sm:w-auto">
+                                <AlertTriangle className="w-6 h-6 text-blue-500 flex-shrink-0 mt-0.5 animate-pulse" />
                                 <div>
-                                    <p className="text-blue-700 font-semibold text-sm md:text-base">
+                                    <p className="text-blue-700 font-bold text-base md:text-lg">
                                         Période d&apos;essai en cours
                                     </p>
-                                    <p className="text-blue-600 text-xs md:text-sm">
+                                    <p className="text-blue-600 text-sm md:text-base">
                                         Il vous reste {remainingDays} jour{remainingDays > 1 ? 's' : ''} d&apos;essai
                                     </p>
                                 </div>
                             </div>
-                            <div className="relative">
-                                <div className="absolute -top-2 -right-2 w-full h-full bg-green-400 rounded-xl -z-10" />
+
+                            <div className="relative group w-full sm:w-auto">
+                                <div className="absolute inset-0 bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-400 rounded-xl blur-md group-hover:blur-xl transition-all duration-300 opacity-75" />
                                 <button
                                     onClick={() => router.push('/dashboard/subscribe')}
-                                    className="px-4 py-2 bg-black text-white rounded-xl font-bold 
-                    hover:bg-gray-800 transform transition hover:-translate-y-1 
-                    flex items-center gap-2 border-4 border-black
-                    active:transform-none active:bg-gray-900"
+                                    className="relative w-full sm:w-auto px-6 py-3 bg-black text-white rounded-xl font-bold 
+                          transform transition-all duration-300
+                          hover:bg-gray-900 hover:-translate-y-1 
+                          active:translate-y-0
+                          flex items-center justify-center gap-2 border-2 border-yellow-400"
                                 >
-                                    <Sparkles className="w-5 h-5" />
-                                    <span className="hidden sm:inline">Passer Premium</span>
-                                    <span className="sm:hidden">Premium</span>
+                                    <Crown className="w-5 h-5 text-yellow-400 animate-bounce" />
+                                    <span className="text-base md:text-lg">
+                                        <span className="hidden sm:inline">Passez Premium</span>
+                                        <span className="sm:hidden">Premium</span>
+                                    </span>
+                                    <Sparkles className="w-5 h-5 text-yellow-400" />
                                 </button>
                             </div>
                         </div>
