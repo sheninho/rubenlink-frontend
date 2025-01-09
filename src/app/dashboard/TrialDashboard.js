@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from 'react';
-import { Plus, Home, Trash2, Edit, Copy, ExternalLink, AlertTriangle, Sparkles, Loader2, LogOut } from 'lucide-react';
+import { Plus, Home, Trash2, Edit, Copy, ExternalLink, AlertTriangle, Sparkles, Loader2, LogOut, Crown } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import axiosService from '@/app/services/axiosService';
 import axios from 'axios';
