@@ -246,100 +246,103 @@ const DashboardPage = () => {
                         )}
 
                         {/* Liste des codes */}
-                        {codes.map((code) => (
-                            <div key={code.code} className="relative">
-                                <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-2xl -z-10" />
-                                <div className="bg-white rounded-2xl border-4 border-black p-4">
-                                    <div className="flex items-start justify-between mb-4">
-                                        <div>
-                                            <div className="flex items-center gap-2 mb-1">
-                                                <span className="font-mono text-xl font-bold text-gray-900">
-                                                    {code.code}
-                                                </span>
-                                                <div className="flex gap-2">
-                                                    <button
-                                                        onClick={() => copyToClipboard(code.code)}
-                                                        className="p-2 hover:bg-gray-100 active:bg-gray-200 
-                                                            rounded-lg transition relative"
-                                                    >
-                                                        <Copy className="w-4 h-4 text-gray-900" />
-                                                        {copySuccess === code.code && (
-                                                            <span className="absolute -top-8 left-1/2 transform -translate-x-1/2 
-                                                                bg-black text-white text-xs py-1 px-2 rounded">
-                                                                Copié !
-                                                            </span>
-                                                        )}
-                                                    </button>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
+                            {codes.map((code) => (
+                                <div key={code.code} className="relative">
+                                    <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-2xl -z-10" />
+                                    <div className="bg-white rounded-2xl border-4 border-black p-4">
+                                        {/* Le contenu interne reste le même */}
+                                        <div className="flex items-start justify-between mb-4">
+                                            <div>
+                                                <div className="flex items-center gap-2 mb-1">
+                                                    <span className="font-mono text-lg md:text-xl font-bold text-gray-900">
+                                                        {code.code}
+                                                    </span>
+                                                    <div className="flex gap-2">
+                                                        <button
+                                                            onClick={() => copyToClipboard(code.code)}
+                                                            className="p-2 hover:bg-gray-100 active:bg-gray-200 
+                                        rounded-lg transition relative"
+                                                        >
+                                                            <Copy className="w-4 h-4 text-gray-900" />
+                                                            {copySuccess === code.code && (
+                                                                <span className="absolute -top-8 left-1/2 transform -translate-x-1/2 
+                                            bg-black text-white text-xs py-1 px-2 rounded">
+                                                                    Copié !
+                                                                </span>
+                                                            )}
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <p className="text-xs md:text-sm text-gray-500">
+                                                    Créé le {formatDate(code.created_at)}
+                                                </p>
+                                            </div>
+                                            <div className="flex gap-2">
+                                                <button
+                                                    onClick={() => openDeleteModal(code.code)}
+                                                    className="p-2 hover:bg-red-50 active:bg-red-100 
+                                text-red-500 rounded-lg transition-colors"
+                                                    aria-label="Supprimer le code"
+                                                >
+                                                    <Trash2 className="w-4 md:w-5 h-4 md:h-5" />
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <div className="relative mb-4">
+                                            <div className="absolute -top-2 -right-2 w-full h-full bg-cyan-400 rounded-lg -z-10" />
+                                            <div className="bg-white rounded-lg border-4 border-black p-3">
+                                                <div className="flex items-center justify-between gap-2">
+                                                    <p className="truncate text-xs md:text-sm flex-1 text-gray-900">
+                                                        {code.destination_url}
+                                                    </p>
+                                                    <div className="flex gap-1 flex-shrink-0">
+                                                        <button
+                                                            onClick={() => handleEdit(code)}
+                                                            className="p-1.5 md:p-2 hover:bg-gray-100 active:bg-gray-200 
+                                        rounded-lg transition-colors"
+                                                            aria-label="Modifier l'URL"
+                                                        >
+                                                            <Edit className="w-4 h-4 text-gray-900" />
+                                                        </button>
+                                                        < a
+                                                            href={code.destination_url}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="p-1.5 md:p-2 hover:bg-gray-100 active:bg-gray-200 
+                                        rounded-lg transition-colors"
+                                                            aria-label="Ouvrir le lien"
+                                                        >
+                                                            <ExternalLink className="w-4 h-4 text-gray-900" />
+                                                        </a>
+                                                    </div>
                                                 </div>
                                             </div>
-                                            <p className="text-sm text-gray-500">
-                                                Créé le {formatDate(code.created_at)}
-                                            </p>
                                         </div>
-                                        <div className="flex gap-2">
-                                            <button
-                                                onClick={() => openDeleteModal(code.code)}
-                                                className="p-2 hover:bg-red-50 active:bg-red-100 
-                                                    text-red-500 rounded-lg transition-colors"
-                                                aria-label="Supprimer le code"
-                                            >
-                                                <Trash2 className="w-5 h-5" />
-                                            </button>
-                                        </div>
-                                    </div>
 
-                                    <div className="relative mb-4">
-                                        <div className="absolute -top-2 -right-2 w-full h-full bg-cyan-400 rounded-lg -z-10" />
-                                        <div className="bg-white rounded-lg border-4 border-black p-3">
-                                            <div className="flex items-center justify-between gap-2">
-                                                <p className="truncate text-sm flex-1 text-gray-900">
-                                                    {code.destination_url}
-                                                </p>
-                                                <div className="flex gap-1 flex-shrink-0">
-                                                    <button
-                                                        onClick={() => handleEdit(code)}
-                                                        className="p-2 hover:bg-gray-100 active:bg-gray-200 
-                                                            rounded-lg transition-colors"
-                                                        aria-label="Modifier l'URL"
-                                                    >
-                                                        <Edit className="w-4 h-4 text-gray-900" />
-                                                    </button>
-                                                    <a
-                                                        href={code.destination_url}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="p-2 hover:bg-gray-100 active:bg-gray-200 
-                                                            rounded-lg transition-colors"
-                                                        aria-label="Ouvrir le lien"
-                                                    >
-                                                        <ExternalLink className="w-4 h-4 text-gray-900" />
-                                                    </a>
+                                        <div className="grid grid-cols-2 gap-3">
+                                            <div className="relative">
+                                                <div className="absolute -top-1.5 -right-1.5 w-full h-full bg-pink-400 rounded-lg -z-10" />
+                                                <div className="bg-white rounded-lg border-4 border-black p-2 md:p-3">
+                                                    <p className="text-xs text-gray-500 mb-1">Clics totaux</p>
+                                                    <p className="text-base md:text-lg font-bold text-gray-900">{code.total_clicks}</p>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-
-                                    <div className="grid grid-cols-2 gap-3">
-                                        <div className="relative">
-                                            <div className="absolute -top-1.5 -right-1.5 w-full h-full bg-pink-400 rounded-lg -z-10" />
-                                            <div className="bg-white rounded-lg border-4 border-black p-3">
-                                                <p className="text-xs text-gray-500 mb-1">Clics totaux</p>
-                                                <p className="text-lg font-bold text-gray-900">{code.total_clicks}</p>
-                                            </div>
-                                        </div>
-                                        <div className="relative">
-                                            <div className="absolute -top-1.5 -right-1.5 w-full h-full bg-yellow-400 rounded-lg -z-10" />
-                                            <div className="bg-white rounded-lg border-4 border-black p-3">
-                                                <p className="text-xs text-gray-500 mb-1">Dernier clic</p>
-                                                <p className="text-sm font-bold text-gray-900">
-                                                    {getTimeAgo(code.last_click_at)}
-                                                </p>
+                                            <div className="relative">
+                                                <div className="absolute -top-1.5 -right-1.5 w-full h-full bg-yellow-400 rounded-lg -z-10" />
+                                                <div className="bg-white rounded-lg border-4 border-black p-2 md:p-3">
+                                                    <p className="text-xs text-gray-500 mb-1">Dernier clic</p>
+                                                    <p className="text-xs md:text-sm font-bold text-gray-900">
+                                                        {getTimeAgo(code.last_click_at)}
+                                                    </p>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        ))}
+                            ))}
+                        </div>
 
                         {/* Pagination optimisée pour mobile */}
                         {totalPages > 1 && (

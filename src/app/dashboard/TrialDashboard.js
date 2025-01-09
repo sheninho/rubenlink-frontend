@@ -9,7 +9,7 @@ import DeleteModal from './DeleteModal';
 import CreateModal from './CreateModal';
 import EditModal from './EditModal';
 
-const TrialDashboard = ({ remainingDays, codesLimit }) => {
+const TrialDashboard = ({ remainingDays }) => {
     const router = useRouter();
     const accountLimits = {
         codesLimit: 100

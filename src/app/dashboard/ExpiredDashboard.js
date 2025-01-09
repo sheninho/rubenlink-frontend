@@ -6,7 +6,7 @@ import axiosService from '@/app/services/axiosService';
 import axios from 'axios';
 import { API_URL } from '@/app/services/authService';
 
-const ExpiredDashboard = ({ codesLimit }) => {
+const ExpiredDashboard = () => {
     const router = useRouter();
     const [codes, setCodes] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -202,19 +202,19 @@ const ExpiredDashboard = ({ codesLimit }) => {
                 ) : (
                     <>
                         {/* Liste des codes */}
-                        <div className="opacity-50">
+                        <div className="opacity-50 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {codes.map((code) => (
-                                <div key={code.code} className="relative mb-4">
+                                <div key={code.code} className="relative">
                                     <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-2xl -z-10" />
                                     <div className="bg-white rounded-2xl border-4 border-black p-4">
                                         <div className="flex items-start justify-between mb-4">
                                             <div>
                                                 <div className="flex items-center gap-2 mb-1">
-                                                    <span className="font-mono text-xl font-bold text-gray-900">
+                                                    <span className="font-mono text-lg md:text-xl font-bold text-gray-900">
                                                         {code.code}
                                                     </span>
                                                 </div>
-                                                <p className="text-sm text-gray-500">
+                                                <p className="text-xs md:text-sm text-gray-500">
                                                     Créé le {formatDate(code.created_at)}
                                                 </p>
                                             </div>
@@ -224,15 +224,15 @@ const ExpiredDashboard = ({ codesLimit }) => {
                                             <div className="absolute -top-2 -right-2 w-full h-full bg-cyan-400 rounded-lg -z-10" />
                                             <div className="bg-white rounded-lg border-4 border-black p-3">
                                                 <div className="flex items-center justify-between gap-2">
-                                                    <p className="truncate text-sm flex-1 text-gray-900">
+                                                    <p className="truncate text-xs md:text-sm flex-1 text-gray-900">
                                                         {code.destination_url}
                                                     </p>
                                                     <a
                                                         href={code.destination_url}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="p-1.5 hover:bg-gray-100 active:bg-gray-200 
-                                                            rounded-lg transition-colors"
+                                                        className="p-1.5 hover:bg-gray-100 active:bg-gray-200
+                                                        rounded-lg transition-colors flex-shrink-0"
                                                         aria-label="Ouvrir le lien"
                                                     >
                                                         <ExternalLink className="w-4 h-4 text-gray-900" />
@@ -244,18 +244,18 @@ const ExpiredDashboard = ({ codesLimit }) => {
                                         <div className="grid grid-cols-2 gap-3">
                                             <div className="relative">
                                                 <div className="absolute -top-1.5 -right-1.5 w-full h-full bg-pink-400 rounded-lg -z-10" />
-                                                <div className="bg-white rounded-lg border-4 border-black p-3">
+                                                <div className="bg-white rounded-lg border-4 border-black p-2 md:p-3">
                                                     <p className="text-xs text-gray-500 mb-1">Clics totaux</p>
-                                                    <p className="text-lg font-bold text-gray-900">
+                                                    <p className="text-base md:text-lg font-bold text-gray-900">
                                                         {code.total_clicks}
                                                     </p>
                                                 </div>
                                             </div>
                                             <div className="relative">
                                                 <div className="absolute -top-1.5 -right-1.5 w-full h-full bg-yellow-400 rounded-lg -z-10" />
-                                                <div className="bg-white rounded-lg border-4 border-black p-3">
+                                                <div className="bg-white rounded-lg border-4 border-black p-2 md:p-3">
                                                     <p className="text-xs text-gray-500 mb-1">Dernier clic</p>
-                                                    <p className="text-sm font-bold text-gray-900">
+                                                    <p className="text-xs md:text-sm font-bold text-gray-900">
                                                         {getTimeAgo(code.last_click_at)}
                                                     </p>
                                                 </div>
@@ -288,7 +288,7 @@ const ExpiredDashboard = ({ codesLimit }) => {
                     </>
                 )}
             </main>
-        </div>
+        </div >
     );
 };
 
