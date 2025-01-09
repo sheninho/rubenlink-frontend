@@ -120,14 +120,12 @@ const DashboardRouter = () => {
         trial: (
             <TrialDashboard 
                 remainingDays={subscriptionData.remaining_days || 0}
-                codesLimit={subscriptionData.codes_limit || 0}
                 trialStartDate={subscriptionData.trial_start_date}
             />
         ),
         active: (
             <ActiveDashboard 
                 remainingDays={subscriptionData.remaining_days || 0}
-                codesLimit={subscriptionData.codes_limit || 0}
                 subscriptionEndDate={subscriptionData.subscription_end_date}
             />
         ),

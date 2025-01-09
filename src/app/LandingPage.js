@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Instagram, Mic, Loader2, AlertTriangle, CheckCircle2, FileText } from 'lucide-react';
+import { ArrowRight, Mic, Loader2, AlertTriangle, CheckCircle2, FileText } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { FaSnapchatGhost, FaTiktok, FaWhatsapp } from 'react-icons/fa';
 import axiosService from '@/app/services/axiosService';
 import { API_URL } from '@/app/services/authService';
 
