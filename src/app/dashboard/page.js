@@ -1,6 +1,5 @@
 "use client";
 import React, { useEffect, useState, useCallback, useRef } from 'react';
-import { Loader2 } from 'lucide-react';
 import axiosService from '@/app/services/axiosService';
 import { API_URL } from '@/app/services/authService';
 import TrialDashboard from './TrialDashboard';
