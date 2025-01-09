@@ -95,8 +95,8 @@ const ExpiredDashboard = () => {
                                 </p>
 
                                 <div className="relative group inline-block mt-4">
-                                    <div className="absolute inset-0 bg-gradient-to-r from-red-400 via-red-500 to-red-400 rounded-xl blur-md group-hover:blur-lg transition-all duration-300 opacity-75" />
-                                    {/* <button
+
+                                    <div className="absolute inset-0 bg-gradient-to-r from-blue-400 via-blue-500 to-blue-400 rounded-xl blur-md group-hover:blur-lg transition-all duration-300 opacity-75" />                                    {/* <button
                                         onClick={() => router.push("/dashboard/subscribe")}
                                         className="relative px-6 py-3 bg-red-500 text-white rounded-xl font-bold 
                         transform transition-all duration-300
