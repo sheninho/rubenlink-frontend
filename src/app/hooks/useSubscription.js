@@ -36,7 +36,7 @@ export const useSubscription = () => {
         try {
             setLoading(true);
             setError(null);
-            const response = await axiosService.get(`${API_URL}/subscription/status/`); // Ajout du slash manquant
+            const response = await axiosService.get(`${API_URL}subscription/status/`); // Ajout du slash manquant
 
             if (response?.data?.success && response?.data?.data?.subscription) {
                 const newSubscriptionData = response.data.data.subscription;
