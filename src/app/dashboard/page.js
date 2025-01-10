@@ -1,7 +1,7 @@
 // components/DashboardRouter.js
 "use client";
 import React from 'react';
-import { useSubscription } from '@/hooks/useSubscription';
+import { useSubscription } from '../hooks/useSubscription';
 import TrialDashboard from './TrialDashboard';
 import ActiveDashboard from './ActiveDashboard';
 import ExpiredDashboard from './ExpiredDashboard';
