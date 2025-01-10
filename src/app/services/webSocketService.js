@@ -3,8 +3,10 @@ import { API_URL, WS_URL } from '@/app/services/authService';
 
 class WebSocketService {
     constructor() {
-        this.connections = new Map(); // Stocker plusieurs connexions
+        this.connections = new Map();
         this.maxReconnectAttempts = 5;
+        this.reconnectDelay = 5000; // 5 secondes
+        this.maxReconnectDelay = 60000; // 1 minute
     }
 
     connect(endpoint) {
@@ -14,74 +16,104 @@ class WebSocketService {
             return;
         }
 
-        // Créer ou récupérer l'état de la connexion
+        // Vérifier si une connexion existe déjà
         if (!this.connections.has(endpoint)) {
             this.connections.set(endpoint, {
                 ws: null,
                 reconnectAttempts: 0,
-                listeners: new Set()
+                listeners: new Set(),
+                reconnectTimeout: null
             });
         }
 
         const connection = this.connections.get(endpoint);
-        
-        // Si une connexion existe déjà, la fermer
+
+        // Ne pas tenter de reconnecter si on a dépassé le nombre maximum de tentatives
+        if (connection.reconnectAttempts >= this.maxReconnectAttempts) {
+            console.warn(`Maximum reconnection attempts reached for ${endpoint}`);
+            return;
+        }
+
+        // Nettoyer toute connexion existante
         if (connection.ws) {
             connection.ws.close();
         }
 
-        connection.ws = new WebSocket(`${WS_URL}${endpoint}?token=${accessToken}`);
+        if (connection.reconnectTimeout) {
+            clearTimeout(connection.reconnectTimeout);
+        }
 
-        connection.ws.onopen = () => {
-            console.log(`WebSocket Connected to ${endpoint}`);
-            connection.reconnectAttempts = 0;
-        };
+        try {
+            // Construire l'URL avec le bon préfixe wss://
+            const wsUrl = `${WS_URL}${endpoint}?token=${accessToken}`;
+            connection.ws = new WebSocket(wsUrl);
 
-        connection.ws.onmessage = (event) => {
-            const data = JSON.parse(event.data);
-            this.notifyListeners(endpoint, data);
-        };
+            connection.ws.onopen = () => {
+                console.log(`WebSocket Connected to ${endpoint}`);
+                connection.reconnectAttempts = 0;
+            };
 
-        connection.ws.onclose = async (event) => {
-            console.log(`WebSocket Disconnected from ${endpoint}`);
-
-            // Si la connexion a été fermée à cause d'un token invalide (code 4001)
-            if (event.code === 4001) {
+            connection.ws.onmessage = (event) => {
                 try {
-                    // Tenter de rafraîchir le token
-                    const refreshToken = localStorage.getItem('refreshToken');
-                    const response = await fetch(`${API_URL}token-refresh/`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify({ refresh: refreshToken }),
-                    });
+                    const data = JSON.parse(event.data);
+                    this.notifyListeners(endpoint, data);
+                } catch (error) {
+                    console.error('Error parsing WebSocket message:', error);
+                }
+            };
 
-                    if (response.ok) {
-                        const { access } = await response.json();
-                        localStorage.setItem('accessToken', access);
-                        // Reconnecter avec le nouveau token
-                        this.connect(endpoint);
-                    } else {
-                        // Si le refresh échoue, déconnecter l'utilisateur
+            connection.ws.onclose = async (event) => {
+                console.log(`WebSocket Disconnected from ${endpoint}`, event.code);
+
+                // Si la connexion a été fermée à cause d'un token invalide
+                if (event.code === 4001) {
+                    try {
+                        const refreshToken = localStorage.getItem('refreshToken');
+                        const response = await fetch(`${API_URL}token-refresh/`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({ refresh: refreshToken }),
+                        });
+
+                        if (response.ok) {
+                            const { access } = await response.json();
+                            localStorage.setItem('accessToken', access);
+                            // Reset des tentatives après un refresh réussi
+                            connection.reconnectAttempts = 0;
+                            this.connect(endpoint);
+                        } else {
+                            window.location.href = '/login';
+                        }
+                    } catch (error) {
+                        console.error('Error refreshing token:', error);
                         window.location.href = '/login';
                     }
-                } catch (error) {
-                    console.error('Error refreshing token:', error);
-                    window.location.href = '/login';
+                } else if (connection.reconnectAttempts < this.maxReconnectAttempts) {
+                    // Délai exponentiel pour les reconnexions
+                    const delay = Math.min(
+                        this.reconnectDelay * Math.pow(2, connection.reconnectAttempts),
+                        this.maxReconnectDelay
+                    );
+                    connection.reconnectAttempts++;
+                    
+                    console.log(`Attempting reconnect ${connection.reconnectAttempts} of ${this.maxReconnectAttempts} in ${delay}ms`);
+                    
+                    connection.reconnectTimeout = setTimeout(() => {
+                        this.connect(endpoint);
+                    }, delay);
                 }
-            } 
-            // Sinon, tenter une reconnexion normale
-            else if (connection.reconnectAttempts < this.maxReconnectAttempts) {
-                connection.reconnectAttempts++;
-                setTimeout(() => this.connect(endpoint), 3000);
-            }
-        };
+            };
 
-        connection.ws.onerror = (error) => {
-            console.error(`WebSocket Error for ${endpoint}:`, error);
-        };
+            connection.ws.onerror = (error) => {
+                console.error(`WebSocket Error for ${endpoint}:`, error);
+                // Laisser onclose gérer la reconnexion
+            };
+
+        } catch (error) {
+            console.error('Error creating WebSocket connection:', error);
+        }
     }
 
     addListener(endpoint, callback) {
@@ -89,13 +121,13 @@ class WebSocketService {
             this.connections.set(endpoint, {
                 ws: null,
                 reconnectAttempts: 0,
-                listeners: new Set()
+                listeners: new Set(),
+                reconnectTimeout: null
             });
         }
 
         const connection = this.connections.get(endpoint);
         connection.listeners.add(callback);
-        
         return () => connection.listeners.delete(callback);
     }
 
@@ -107,22 +139,22 @@ class WebSocketService {
     }
 
     disconnect(endpoint) {
-        if (endpoint) {
-            // Déconnecter un endpoint spécifique
-            const connection = this.connections.get(endpoint);
-            if (connection && connection.ws) {
-                connection.ws.close();
-                this.connections.delete(endpoint);
+        const connection = this.connections.get(endpoint);
+        if (connection) {
+            if (connection.reconnectTimeout) {
+                clearTimeout(connection.reconnectTimeout);
             }
-        } else {
-            // Déconnecter tous les endpoints
-            this.connections.forEach((connection, endpoint) => {
-                if (connection.ws) {
-                    connection.ws.close();
-                }
-            });
-            this.connections.clear();
+            if (connection.ws) {
+                connection.ws.close();
+            }
+            this.connections.delete(endpoint);
         }
+    }
+
+    disconnectAll() {
+        this.connections.forEach((connection, endpoint) => {
+            this.disconnect(endpoint);
+        });
     }
 }
 
