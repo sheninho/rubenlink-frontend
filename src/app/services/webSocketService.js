@@ -63,7 +63,7 @@ class WebSocketService {
             };
 
             connection.ws.onclose = async (event) => {
-                console.log(`WebSocket Disconnected from ${endpoint}`, event.code);
+                console.log(`WebSocket Disconnected from ${endpoint}`, event);
 
                 // Si la connexion a été fermée à cause d'un token invalide
                 if (event.code === 4001) {
@@ -108,7 +108,6 @@ class WebSocketService {
 
             connection.ws.onerror = (error) => {
                 console.error(`WebSocket Error for ${endpoint}:`, error);
-                // Laisser onclose gérer la reconnexion
             };
 
         } catch (error) {
