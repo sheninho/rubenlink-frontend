@@ -2,7 +2,7 @@
 "use client";
 import { useState, useEffect, useCallback, useRef } from 'react';
 import axiosService from '@/app/services/axiosService';
-import { API_URL } from '@/app/services/authService';
+import { API_URL, WS_URL } from '@/app/services/authService';
 
 const POLLING_INTERVAL = 30 * 60 * 1000; // 30 minutes
 const SUBSCRIPTION_STATUS_KEY = 'subscription_status';
@@ -16,6 +16,7 @@ export const useSubscription = () => {
     const pollingTimeoutRef = useRef(null);
     const wsRef = useRef(null);
     const reconnectTimeoutRef = useRef(null);
+    const isComponentMountedRef = useRef(true); // Pour éviter les mises à jour sur un composant démonté
 
     const fetchSubscriptionStatus = useCallback(async (force = false) => {
         if (!force) {
@@ -33,95 +34,117 @@ export const useSubscription = () => {
         }
 
         try {
-            const response = await axiosService.get(`${API_URL}subscription/status/`);
+            setLoading(true);
+            setError(null);
+            const response = await axiosService.get(`${API_URL}/subscription/status/`); // Ajout du slash manquant
 
-            if (response.data?.success && response.data?.data?.subscription) {
+            if (response?.data?.success && response?.data?.data?.subscription) {
                 const newSubscriptionData = response.data.data.subscription;
-                setSubscriptionData(newSubscriptionData);
-
-                localStorage.setItem(SUBSCRIPTION_STATUS_KEY, JSON.stringify(newSubscriptionData));
-                localStorage.setItem(LAST_FETCH_TIME_KEY, Date.now().toString());
+                
+                if (isComponentMountedRef.current) {
+                    setSubscriptionData(newSubscriptionData);
+                    localStorage.setItem(SUBSCRIPTION_STATUS_KEY, JSON.stringify(newSubscriptionData));
+                    localStorage.setItem(LAST_FETCH_TIME_KEY, Date.now().toString());
+                }
             } else {
                 throw new Error('Invalid subscription data format');
             }
         } catch (error) {
             console.error('Subscription loading error:', error);
-            setError("Erreur lors du chargement du statut de l'abonnement");
+            if (isComponentMountedRef.current) {
+                setError("Erreur lors du chargement du statut de l'abonnement");
+            }
         } finally {
-            setLoading(false);
+            if (isComponentMountedRef.current) {
+                setLoading(false);
+            }
         }
     }, []);
 
     const connectWebSocket = useCallback(() => {
-        if (wsRef.current) {
+        if (!WS_URL) {
+            console.error('WebSocket URL is not configured');
+            return;
+        }
+
+        if (wsRef.current?.readyState === WebSocket.OPEN) {
             wsRef.current.close();
         }
 
-        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-        const wsUrl = `${protocol}//${window.location.host}/ws/trial/expiration/`;
+        const authToken = localStorage.getItem('accesToken');
+        if (!authToken) {
+            console.error('No auth token available for WebSocket connection');
+            return;
+        }
 
-        const ws = new WebSocket(wsUrl);
-        wsRef.current = ws;
+        try {
+            const wsUrl = `${WS_URL}/subscription/status/?token=${authToken}`; // URL corrigée selon le routing Django
 
-        ws.onopen = () => {
-            console.log('WebSocket connected');
-            if (reconnectTimeoutRef.current) {
-                clearTimeout(reconnectTimeoutRef.current);
-                reconnectTimeoutRef.current = null;
-            }
-        };
+            const ws = new WebSocket(wsUrl);
+            wsRef.current = ws;
 
-        ws.onclose = () => {
-            console.log('WebSocket disconnected');
-            reconnectTimeoutRef.current = setTimeout(() => {
-                connectWebSocket();
-            }, WS_RECONNECT_TIMEOUT);
-        };
-
-        ws.onerror = (error) => {
-            console.error('WebSocket error:', error);
-            ws.close();
-        };
-
-        ws.onmessage = (event) => {
-            try {
-                const data = JSON.parse(event.data);
-                if (data.type === 'trial_expired') {
-                    fetchSubscriptionStatus(true);
-
-                    if (data.data?.subscription_status) {
-                        setSubscriptionData(prevData => ({
-                            ...prevData,
-                            ...data.data
-                        }));
-                    }
+            ws.onopen = () => {
+                console.log('WebSocket connected');
+                if (reconnectTimeoutRef.current) {
+                    clearTimeout(reconnectTimeoutRef.current);
+                    reconnectTimeoutRef.current = null;
                 }
-            } catch (error) {
-                console.error('Error parsing WebSocket message:', error);
-            }
-        };
+            };
+
+            ws.onclose = (event) => {
+                console.log('WebSocket disconnected:', event.code, event.reason);
+                if (localStorage.getItem('accesToken') && isComponentMountedRef.current) {
+                    reconnectTimeoutRef.current = setTimeout(() => {
+                        connectWebSocket();
+                    }, WS_RECONNECT_TIMEOUT);
+                }
+            };
+
+            ws.onerror = (error) => {
+                console.error('WebSocket error:', error);
+            };
+
+            ws.onmessage = (event) => {
+                try {
+                    const data = JSON.parse(event.data);
+                    if (data.type === 'subscription_status_change' && isComponentMountedRef.current) {
+                        fetchSubscriptionStatus(true);
+                    }
+                } catch (error) {
+                    console.error('Error parsing WebSocket message:', error);
+                }
+            };
+        } catch (error) {
+            console.error('Error creating WebSocket connection:', error);
+        }
     }, [fetchSubscriptionStatus]);
 
     useEffect(() => {
+        isComponentMountedRef.current = true;
         fetchSubscriptionStatus();
 
         const setupPolling = () => {
-            pollingTimeoutRef.current = setTimeout(() => {
-                fetchSubscriptionStatus(true);
-                setupPolling();
-            }, POLLING_INTERVAL);
+            if (isComponentMountedRef.current) {
+                pollingTimeoutRef.current = setTimeout(() => {
+                    fetchSubscriptionStatus(true);
+                    setupPolling();
+                }, POLLING_INTERVAL);
+            }
         };
 
         setupPolling();
         connectWebSocket();
 
         const handleFocus = () => {
-            fetchSubscriptionStatus(true);
+            if (isComponentMountedRef.current) {
+                fetchSubscriptionStatus(true);
+            }
         };
 
         window.addEventListener('focus', handleFocus);
 
         return () => {
+            isComponentMountedRef.current = false;
             if (pollingTimeoutRef.current) {
                 clearTimeout(pollingTimeoutRef.current);
             }
