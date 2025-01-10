@@ -2,21 +2,19 @@
 "use client";
 import { useState, useEffect, useCallback, useRef } from 'react';
 import axiosService from '@/app/services/axiosService';
-import { API_URL, WS_URL } from '@/app/services/authService';
+import { API_URL } from '@/app/services/authService';
+import { webSocketService } from '@/app/services/webSocketService';
 
 const POLLING_INTERVAL = 30 * 60 * 1000; // 30 minutes
 const SUBSCRIPTION_STATUS_KEY = 'subscription_status';
 const LAST_FETCH_TIME_KEY = 'last_fetch_time';
-const WS_RECONNECT_TIMEOUT = 5000; // 5 secondes
 
 export const useSubscription = () => {
     const [subscriptionData, setSubscriptionData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const pollingTimeoutRef = useRef(null);
-    const wsRef = useRef(null);
-    const reconnectTimeoutRef = useRef(null);
-    const isComponentMountedRef = useRef(true); // Pour éviter les mises à jour sur un composant démonté
+    const isComponentMountedRef = useRef(true);
 
     const fetchSubscriptionStatus = useCallback(async (force = false) => {
         if (!force) {
@@ -36,7 +34,7 @@ export const useSubscription = () => {
         try {
             setLoading(true);
             setError(null);
-            const response = await axiosService.get(`${API_URL}subscription/status/`); // Ajout du slash manquant
+            const response = await axiosService.get(`${API_URL}subscription/status/`);
 
             if (response?.data?.success && response?.data?.data?.subscription) {
                 const newSubscriptionData = response.data.data.subscription;
@@ -61,68 +59,11 @@ export const useSubscription = () => {
         }
     }, []);
 
-    const connectWebSocket = useCallback(() => {
-        if (!WS_URL) {
-            console.error('WebSocket URL is not configured');
-            return;
-        }
-
-        if (wsRef.current?.readyState === WebSocket.OPEN) {
-            wsRef.current.close();
-        }
-
-        const authToken = localStorage.getItem('accesToken');
-        if (!authToken) {
-            console.error('No auth token available for WebSocket connection');
-            return;
-        }
-
-        try {
-            const wsUrl = `${WS_URL}/subscription/status/?token=${authToken}`; // URL corrigée selon le routing Django
-
-            const ws = new WebSocket(wsUrl);
-            wsRef.current = ws;
-
-            ws.onopen = () => {
-                console.log('WebSocket connected');
-                if (reconnectTimeoutRef.current) {
-                    clearTimeout(reconnectTimeoutRef.current);
-                    reconnectTimeoutRef.current = null;
-                }
-            };
-
-            ws.onclose = (event) => {
-                console.log('WebSocket disconnected:', event.code, event.reason);
-                if (localStorage.getItem('accesToken') && isComponentMountedRef.current) {
-                    reconnectTimeoutRef.current = setTimeout(() => {
-                        connectWebSocket();
-                    }, WS_RECONNECT_TIMEOUT);
-                }
-            };
-
-            ws.onerror = (error) => {
-                console.error('WebSocket error:', error);
-            };
-
-            ws.onmessage = (event) => {
-                try {
-                    const data = JSON.parse(event.data);
-                    if (data.type === 'subscription_status_change' && isComponentMountedRef.current) {
-                        fetchSubscriptionStatus(true);
-                    }
-                } catch (error) {
-                    console.error('Error parsing WebSocket message:', error);
-                }
-            };
-        } catch (error) {
-            console.error('Error creating WebSocket connection:', error);
-        }
-    }, [fetchSubscriptionStatus]);
-
     useEffect(() => {
         isComponentMountedRef.current = true;
         fetchSubscriptionStatus();
 
+        // Configuration du polling
         const setupPolling = () => {
             if (isComponentMountedRef.current) {
                 pollingTimeoutRef.current = setTimeout(() => {
@@ -133,8 +74,18 @@ export const useSubscription = () => {
         };
 
         setupPolling();
-        connectWebSocket();
 
+        // Configuration du WebSocket
+        webSocketService.connect('subscription/status/');
+        
+        // Écoute des mises à jour WebSocket
+        const removeListener = webSocketService.addListener('subscription/status/', (data) => {
+            if (data.type === 'subscription_status_change' && isComponentMountedRef.current) {
+                fetchSubscriptionStatus(true);
+            }
+        });
+
+        // Rafraîchir les données quand l'onglet reprend le focus
         const handleFocus = () => {
             if (isComponentMountedRef.current) {
                 fetchSubscriptionStatus(true);
@@ -143,20 +94,17 @@ export const useSubscription = () => {
 
         window.addEventListener('focus', handleFocus);
 
+        // Cleanup
         return () => {
             isComponentMountedRef.current = false;
             if (pollingTimeoutRef.current) {
                 clearTimeout(pollingTimeoutRef.current);
             }
-            if (reconnectTimeoutRef.current) {
-                clearTimeout(reconnectTimeoutRef.current);
-            }
-            if (wsRef.current) {
-                wsRef.current.close();
-            }
+            removeListener();
+            webSocketService.disconnect('subscription/status/');
             window.removeEventListener('focus', handleFocus);
         };
-    }, [fetchSubscriptionStatus, connectWebSocket]);
+    }, [fetchSubscriptionStatus]);
 
     return {
         subscriptionData,
