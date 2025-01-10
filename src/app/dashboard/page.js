@@ -6,11 +6,11 @@ import TrialDashboard from './TrialDashboard';
 import ActiveDashboard from './ActiveDashboard';
 import ExpiredDashboard from './ExpiredDashboard';
 
-const POLLING_INTERVAL = 30 * 60 * 1000; // 30 minutes
+const POLLING_INTERVAL = 30 * 60 * 1000;
 const SUBSCRIPTION_STATUS_KEY = 'subscription_status';
 const LAST_FETCH_TIME_KEY = 'last_fetch_time';
 const MAX_RECONNECTION_ATTEMPTS = 5;
-const INITIAL_RETRY_DELAY = 1000; // 1 second
+const INITIAL_RETRY_DELAY = 1000;
 
 const DashboardRouter = () => {
     const [subscriptionData, setSubscriptionData] = useState(null);
@@ -22,23 +22,70 @@ const DashboardRouter = () => {
     const reconnectionTimeoutRef = useRef(null);
     const isConnectingRef = useRef(false);
 
+    // Fonction pour obtenir le token d'authentification
+    const getAuthToken = useCallback(() => {
+        try {
+            const token = localStorage.getItem('auth_token');
+            if (!token) {
+                throw new Error('No authentication token found');
+            }
+            return token;
+        } catch (error) {
+            console.error('Error getting auth token:', error);
+            return null;
+        }
+    }, []);
+
     const fetchSubscriptionStatus = useCallback(async (force = false) => {
-        // ... (le code fetchSubscriptionStatus reste inchangé)
+        if (!force) {
+            const cachedData = localStorage.getItem(SUBSCRIPTION_STATUS_KEY);
+            const lastFetchTime = localStorage.getItem(LAST_FETCH_TIME_KEY);
+
+            if (cachedData && lastFetchTime) {
+                const timeSinceLastFetch = Date.now() - parseInt(lastFetchTime);
+                if (timeSinceLastFetch < POLLING_INTERVAL) {
+                    setSubscriptionData(JSON.parse(cachedData));
+                    setLoading(false);
+                    return;
+                }
+            }
+        }
+
+        try {
+            const response = await axiosService.get(`${API_URL}subscription/status/`);
+            if (response.data?.success && response.data?.data?.subscription) {
+                const newSubscriptionData = response.data.data.subscription;
+                setSubscriptionData(newSubscriptionData);
+                localStorage.setItem(SUBSCRIPTION_STATUS_KEY, JSON.stringify(newSubscriptionData));
+                localStorage.setItem(LAST_FETCH_TIME_KEY, Date.now().toString());
+            } else {
+                throw new Error('Invalid subscription data format');
+            }
+        } catch (error) {
+            console.error('Subscription loading error:', error);
+            setError("Erreur lors du chargement du statut de l'abonnement");
+        } finally {
+            setLoading(false);
+        }
     }, []);
 
     const setupWebSocket = useCallback(() => {
-        // Ne pas tenter de se reconnecter si une connexion est déjà en cours
         if (isConnectingRef.current) {
             return;
         }
 
-        // Nettoyer les timeouts existants
+        const token = getAuthToken();
+        if (!token) {
+            console.error('Cannot establish WebSocket connection: No authentication token');
+            return;
+        }
+
+        // Nettoyer la connexion existante
         if (reconnectionTimeoutRef.current) {
             clearTimeout(reconnectionTimeoutRef.current);
             reconnectionTimeoutRef.current = null;
         }
 
-        // Fermer la connexion existante si elle existe
         if (websocketRef.current) {
             websocketRef.current.close();
             websocketRef.current = null;
@@ -47,7 +94,11 @@ const DashboardRouter = () => {
         isConnectingRef.current = true;
 
         try {
-            const ws = new WebSocket(WS_ENDPOINTS.TRIAL_EXPIRATION);
+            // Ajouter le token dans l'URL comme paramètre de requête
+            const wsUrl = new URL(WS_ENDPOINTS.TRIAL_EXPIRATION);
+            wsUrl.searchParams.append('token', token);
+            
+            const ws = new WebSocket(wsUrl.toString());
             
             ws.onopen = () => {
                 console.log('WebSocket connected successfully');
@@ -60,7 +111,6 @@ const DashboardRouter = () => {
                 isConnectingRef.current = false;
                 websocketRef.current = null;
 
-                // Ne pas tenter de reconnexion si la fermeture était intentionnelle
                 if (!event.wasClean && document.hasFocus()) {
                     handleReconnection();
                 }
@@ -70,7 +120,6 @@ const DashboardRouter = () => {
                 console.error('WebSocket error:', error);
                 isConnectingRef.current = false;
                 
-                // Fermer explicitement la connexion en cas d'erreur
                 if (ws.readyState !== WebSocket.CLOSED) {
                     ws.close();
                 }
@@ -105,7 +154,7 @@ const DashboardRouter = () => {
             isConnectingRef.current = false;
             handleReconnection();
         }
-    }, [subscriptionData, fetchSubscriptionStatus]);
+    }, [subscriptionData, fetchSubscriptionStatus, getAuthToken]);
 
     const handleReconnection = useCallback(() => {
         if (reconnectionAttemptsRef.current >= MAX_RECONNECTION_ATTEMPTS) {
@@ -141,7 +190,7 @@ const DashboardRouter = () => {
             if (document.hidden) {
                 cleanupWebSocket();
             } else if (document.hasFocus()) {
-                reconnectionAttemptsRef.current = 0; // Réinitialiser le compteur
+                reconnectionAttemptsRef.current = 0;
                 setupWebSocket();
             }
         };
