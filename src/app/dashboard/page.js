@@ -63,11 +63,11 @@ const DashboardRouter = () => {
         ws.onclose = () => {
             console.log('WebSocket disconnected');
             // Tentative de reconnexion après un délai
-            setTimeout(() => {
-                if (document.hasFocus()) {
-                    setupWebSocket();
-                }
-            }, 5000);
+            // setTimeout(() => {
+            //     if (document.hasFocus()) {
+            //         setupWebSocket();
+            //     }
+            // }, 5000);
         };
 
         websocketRef.current = ws;
