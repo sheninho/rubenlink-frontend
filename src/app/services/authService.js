@@ -4,8 +4,7 @@ export const API_URL = process.env.NEXT_PUBLIC_API_URL;
 export const WS_BASE_URL = process.env.NEXT_PUBLIC_WS_URL
 
 export const WS_ENDPOINTS = {
-    TRIAL_EXPIRATION: `${WS_BASE_URL}/trial/expiration/`,
-    USER_NOTIFICATIONS: `${WS_BASE_URL}/notifications/`
+    TRIAL_EXPIRATION: `${process.env.NEXT_PUBLIC_WS_URL}/ws/trial/expiration/`,
 };
 
 if (!API_URL) {
