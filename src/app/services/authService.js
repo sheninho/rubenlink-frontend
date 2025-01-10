@@ -6,6 +6,6 @@ export const WS_URL = process.env.NEXT_PUBLIC_WS_URL;
 if (!API_URL) {
     throw new Error('API_URL environment variable is not defined');
 }
-if (!WS_BASE_URL) {
-    throw new Error('WS_BASE_URL environment variable is not defined');
+if (!WS_URL) {
+    throw new Error('WS_URL environment variable is not defined');
 }
