@@ -28,16 +28,18 @@ const PremiumPage = () => {
                 console.error('Error fetching current user:', error);
             }
         };
-        
+
         const initializeLemonSqueezy = () => {
             console.log("Initialisation de LemonSqueezy...");
             if (typeof window !== 'undefined' && window.createLemonSqueezy) {
                 try {
                     console.log("Création de l'instance LemonSqueezy");
-                    const lemonSqueezy = window.createLemonSqueezy();
-                    if (lemonSqueezy && typeof lemonSqueezy.Setup === 'function') {
+                    window.createLemonSqueezy(); // Création de l'instance
+
+                    // Configurer après la création
+                    if (window.LemonSqueezy) {
                         console.log("Configuration de LemonSqueezy");
-                        lemonSqueezy.Setup({
+                        window.LemonSqueezy.Setup({
                             eventHandler: async (event) => {
                                 console.log("Événement reçu:", event);
                                 switch (event) {
@@ -66,12 +68,12 @@ const PremiumPage = () => {
             scriptElement = document.createElement('script');
             scriptElement.src = 'https://app.lemonsqueezy.com/js/lemon.js';
             scriptElement.defer = true;
-            
+
             scriptElement.onload = () => {
                 setIsScriptLoaded(true);
                 initializeLemonSqueezy();
             };
-            
+
             scriptElement.onerror = (error) => {
                 console.error('Error loading LemonSqueezy script:', error);
                 setIsScriptLoaded(false);
@@ -147,6 +149,17 @@ const PremiumPage = () => {
                                 <div className="absolute -top-2 -right-2 w-full h-full bg-gradient-to-r 
                                     from-yellow-400 to-yellow-300 rounded-xl -z-10 animate-pulse"></div>
                                 <button
+                                    onClick={() => {
+                                        console.log("Clic sur le bouton");
+                                        if (window.LemonSqueezy && typeof window.LemonSqueezy.Url.Open === 'function') {
+                                            console.log("LemonSqueezy est disponible, tentative d'ouverture...");
+                                            // Forcer l'ouverture du checkout
+                                            const checkoutUrl = `https://mystore.lemonsqueezy.com/checkout/buy/427639?data=${encodeURIComponent(JSON.stringify({ user_id: userId }))}`;
+                                            window.LemonSqueezy.Url.Open(checkoutUrl);
+                                        } else {
+                                            console.error("LemonSqueezy n'est pas correctement initialisé");
+                                        }
+                                    }}
                                     data-lemon-checkout="427639"
                                     data-custom-data={JSON.stringify({ user_id: userId })}
                                     className="w-full bg-white text-gray-900 py-4 rounded-xl 
