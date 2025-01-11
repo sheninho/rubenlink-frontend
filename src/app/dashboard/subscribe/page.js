@@ -16,6 +16,16 @@ const PremiumPage = () => {
         console.log("userId:", userId);
     }, [isScriptLoaded, userId]);
 
+    const handleCheckout = () => {
+        console.log("Clic sur le bouton");
+        if (window.LemonSqueezy && userId) {
+            console.log("Ouverture du checkout avec ID:", CHECKOUT_ID);
+            window.LemonSqueezy.Url.Open(`https://app.lemonsqueezy.com/checkout/${CHECKOUT_ID}?data=${encodeURIComponent(JSON.stringify({ user_id: userId }))}`);
+        } else {
+            console.error("LemonSqueezy n'est pas initialisé ou userId manquant");
+        }
+    };
+
     // Deuxième useEffect pour le chargement du script et l'initialisation
     useEffect(() => {
         let scriptElement = null;
@@ -62,16 +72,6 @@ const PremiumPage = () => {
                 }
             } else {
                 console.error("createLemonSqueezy n'est pas disponible");
-            }
-        };
-
-        const handleCheckout = () => {
-            console.log("Clic sur le bouton");
-            if (window.LemonSqueezy && userId) {
-                console.log("Ouverture du checkout avec ID:", CHECKOUT_ID);
-                window.LemonSqueezy.Url.Open(`https://app.lemonsqueezy.com/checkout/${CHECKOUT_ID}?data=${encodeURIComponent(JSON.stringify({ user_id: userId }))}`);
-            } else {
-                console.error("LemonSqueezy n'est pas initialisé ou userId manquant");
             }
         };
 
