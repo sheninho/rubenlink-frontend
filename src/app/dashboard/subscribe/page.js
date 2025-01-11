@@ -64,6 +64,17 @@ const PremiumPage = () => {
             }
         };
 
+        const handleCheckout = () => {
+            console.log("Clic sur le bouton");
+            if (window.LemonSqueezy) {
+                console.log("LemonSqueezy est disponible, tentative d'ouverture du checkout:", checkoutId);
+                // On laisse LemonSqueezy gérer l'URL
+                window.LemonSqueezy.Url.Open(`https://app.lemonsqueezy.com/checkout/${checkoutId}`);
+            } else {
+                console.error("LemonSqueezy n'est pas correctement initialisé");
+            }
+        };
+
         const loadLemonSqueezyScript = () => {
             scriptElement = document.createElement('script');
             scriptElement.src = 'https://app.lemonsqueezy.com/js/lemon.js';
@@ -148,26 +159,17 @@ const PremiumPage = () => {
                             <div className="relative">
                                 <div className="absolute -top-2 -right-2 w-full h-full bg-gradient-to-r 
                                     from-yellow-400 to-yellow-300 rounded-xl -z-10 animate-pulse"></div>
+
                                 <button
-                                    onClick={() => {
-                                        console.log("Clic sur le bouton");
-                                        if (window.LemonSqueezy && typeof window.LemonSqueezy.Url.Open === 'function') {
-                                            console.log("LemonSqueezy est disponible, tentative d'ouverture...");
-                                            // Forcer l'ouverture du checkout
-                                            const checkoutUrl = `https://mystore.lemonsqueezy.com/checkout/buy/427639?data=${encodeURIComponent(JSON.stringify({ user_id: userId }))}`;
-                                            window.LemonSqueezy.Url.Open(checkoutUrl);
-                                        } else {
-                                            console.error("LemonSqueezy n'est pas correctement initialisé");
-                                        }
-                                    }}
+                                    onClick={handleCheckout}
                                     data-lemon-checkout="427639"
                                     data-custom-data={JSON.stringify({ user_id: userId })}
                                     className="w-full bg-white text-gray-900 py-4 rounded-xl 
-        font-bold hover:bg-gray-50 transform transition duration-300 
-        hover:-translate-y-1 hover:shadow-xl border-4 border-black 
-        disabled:opacity-50 disabled:cursor-not-allowed 
-        flex items-center justify-center gap-2 text-lg
-        active:transform-none active:bg-gray-100"
+            font-bold hover:bg-gray-50 transform transition duration-300 
+            hover:-translate-y-1 hover:shadow-xl border-4 border-black 
+            disabled:opacity-50 disabled:cursor-not-allowed 
+            flex items-center justify-center gap-2 text-lg
+            active:transform-none active:bg-gray-100"
                                     disabled={!userId || !isScriptLoaded}
                                 >
                                     {!isScriptLoaded ? 'Chargement...' : 'Commencer maintenant'}
