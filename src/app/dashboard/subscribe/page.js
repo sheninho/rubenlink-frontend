@@ -1,9 +1,24 @@
 "use client";
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Infinity, Zap, BarChart3, Clock, Sparkles } from 'lucide-react';
+import axiosService from '@/app/services/axiosService';
 
 const PremiumPage = () => {
+    const [userId, setUserId] = useState(null);
+
     useEffect(() => {
+        // Récupérer l'utilisateur courant
+        const getCurrentUser = async () => {
+            try {
+                const response = await axiosService.get(`${API_URL}get-current-user/`);
+                setUserId(response.data.id);
+            } catch (error) {
+                console.error('Erreur lors de la récupération de l\'utilisateur:', error);
+            }
+        };
+
+        getCurrentUser();
+
         // Charger le script LemonSqueezy
         const script = document.createElement('script');
         script.src = 'https://app.lemonsqueezy.com/js/lemon.js';
@@ -12,7 +27,7 @@ const PremiumPage = () => {
 
         script.onload = () => {
             window.createLemonSqueezy().Setup({
-                eventHandler: (event) => {
+                eventHandler: async (event) => {
                     switch (event) {
                         case 'CHECKOUT_OPENED':
                             console.log('Checkout ouvert');
@@ -22,7 +37,6 @@ const PremiumPage = () => {
                             break;
                         case 'CHECKOUT_COMPLETED':
                             console.log('Achat effectué !');
-                            // Vous pouvez rediriger l'utilisateur ou mettre à jour l'interface
                             break;
                     }
                 }
@@ -32,7 +46,7 @@ const PremiumPage = () => {
         return () => {
             document.body.removeChild(script);
         };
-    }, []);
+    }, [userId]);
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-violet-600 to-violet-500 p-4 md:p-8">
@@ -92,13 +106,15 @@ const PremiumPage = () => {
                                 <div className="absolute -top-2 -right-2 w-full h-full bg-gradient-to-r 
                                     from-yellow-400 to-yellow-300 rounded-xl -z-10 animate-pulse"></div>
                                 <button
-                                    data-lemon-checkout="votre_variant_id"
+                                    data-lemon-checkout="656828"
+                                    data-custom-data={JSON.stringify({ user_id: userId })}
                                     className="w-full bg-white text-gray-900 py-4 rounded-xl 
                                         font-bold hover:bg-gray-50 transform transition duration-300 
                                         hover:-translate-y-1 hover:shadow-xl border-4 border-black 
                                         disabled:opacity-50 disabled:cursor-not-allowed 
                                         flex items-center justify-center gap-2 text-lg
                                         active:transform-none active:bg-gray-100"
+                                    disabled={!userId}
                                 >
                                     Commencer maintenant
                                 </button>
