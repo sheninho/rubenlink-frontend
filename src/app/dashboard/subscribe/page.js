@@ -14,6 +14,7 @@ const PremiumPage = () => {
         const getCurrentUser = async () => {
             try {
                 const response = await axiosService.get(`${API_URL}get-current-user/`);
+                console.log(response.data)
                 setUserId(response.data.id);
             } catch (error) {
                 console.error('Error fetching current user:', error);
@@ -37,8 +38,6 @@ const PremiumPage = () => {
                                         break;
                                     case 'CHECKOUT_COMPLETED':
                                         console.log('Purchase completed!');
-                                        // You might want to refresh user data here
-                                        await getCurrentUser();
                                         break;
                                 }
                             }
