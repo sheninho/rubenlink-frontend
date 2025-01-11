@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { Infinity, Zap, BarChart3, Clock, Sparkles } from 'lucide-react';
 import axiosService from '@/app/services/axiosService';
+import { API_URL } from '@/app/services/authService';
 
 const PremiumPage = () => {
     const [userId, setUserId] = useState(null);
