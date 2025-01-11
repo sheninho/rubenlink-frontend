@@ -15,8 +15,6 @@ const PremiumPage = () => {
             try {
                 const response = await axiosService.get(`${API_URL}get-current-user/`);
                 console.log(response.data.id)
-                console.log(response.data.data.id)
-
                 setUserId(response.data.id);
             } catch (error) {
                 console.error('Error fetching current user:', error);
