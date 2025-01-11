@@ -8,21 +8,13 @@ const PremiumPage = () => {
     const [userId, setUserId] = useState(null);
     const [isScriptLoaded, setIsScriptLoaded] = useState(false);
 
-    // Premier useEffect pour les logs
-    useEffect(() => {
-        console.log("LemonSqueezy disponible:", window.createLemonSqueezy);
-        console.log("Script chargé:", isScriptLoaded);
-        console.log("userId:", userId);
-    }, [isScriptLoaded, userId]);
-
-    // Deuxième useEffect pour le chargement du script et l'initialisation
     useEffect(() => {
         let scriptElement = null;
 
         const getCurrentUser = async () => {
             try {
                 const response = await axiosService.get(`${API_URL}get-current-user/`);
-                console.log(response.data.id);
+                console.log(response.data.id)
                 setUserId(response.data.id);
             } catch (error) {
                 console.error('Error fetching current user:', error);
@@ -30,35 +22,30 @@ const PremiumPage = () => {
         };
 
         const initializeLemonSqueezy = () => {
-            console.log("Initialisation de LemonSqueezy...");
+            // Check if LemonSqueezy is available in window
             if (typeof window !== 'undefined' && window.createLemonSqueezy) {
                 try {
-                    console.log("Création de l'instance LemonSqueezy");
                     const lemonSqueezy = window.createLemonSqueezy();
                     if (lemonSqueezy && typeof lemonSqueezy.Setup === 'function') {
-                        console.log("Configuration de LemonSqueezy");
                         lemonSqueezy.Setup({
                             eventHandler: async (event) => {
-                                console.log("Événement reçu:", event);
                                 switch (event) {
                                     case 'CHECKOUT_OPENED':
-                                        console.log('Checkout ouvert');
+                                        console.log('Checkout opened');
                                         break;
                                     case 'CHECKOUT_CLOSED':
-                                        console.log('Checkout fermé');
+                                        console.log('Checkout closed');
                                         break;
                                     case 'CHECKOUT_COMPLETED':
-                                        console.log('Achat terminé !');
+                                        console.log('Purchase completed!');
                                         break;
                                 }
                             }
                         });
                     }
                 } catch (error) {
-                    console.error('Erreur lors de l\'initialisation de LemonSqueezy:', error);
+                    console.error('Error initializing LemonSqueezy:', error);
                 }
-            } else {
-                console.error("createLemonSqueezy n'est pas disponible");
             }
         };
 
@@ -83,6 +70,7 @@ const PremiumPage = () => {
         getCurrentUser();
         loadLemonSqueezyScript();
 
+        // Cleanup function
         return () => {
             if (scriptElement && document.body.contains(scriptElement)) {
                 document.body.removeChild(scriptElement);
@@ -150,11 +138,11 @@ const PremiumPage = () => {
                                     data-lemon-checkout="427639"
                                     data-custom-data={JSON.stringify({ user_id: userId })}
                                     className="w-full bg-white text-gray-900 py-4 rounded-xl 
-                                        font-bold hover:bg-gray-50 transform transition duration-300 
-                                        hover:-translate-y-1 hover:shadow-xl border-4 border-black 
-                                        disabled:opacity-50 disabled:cursor-not-allowed 
-                                        flex items-center justify-center gap-2 text-lg
-                                        active:transform-none active:bg-gray-100"
+        font-bold hover:bg-gray-50 transform transition duration-300 
+        hover:-translate-y-1 hover:shadow-xl border-4 border-black 
+        disabled:opacity-50 disabled:cursor-not-allowed 
+        flex items-center justify-center gap-2 text-lg
+        active:transform-none active:bg-gray-100"
                                     disabled={!userId || !isScriptLoaded}
                                 >
                                     {!isScriptLoaded ? 'Chargement...' : 'Commencer maintenant'}
