@@ -17,9 +17,7 @@ const PremiumPage = () => {
                 setUserId(response.data.id);
             } catch (error) {
                 console.error('Erreur lors de la récupération de l\'utilisateur:', error);
-                console.log('Error details:', {  // Pour le debug
-                    url: `${API_URL}shop/get-current-user`,
-                    status: error.response?.status,
+                console.log('Error details:', {
                     data: error.response?.data
                 });
             }
