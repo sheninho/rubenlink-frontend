@@ -20,7 +20,9 @@ const PremiumPage = () => {
         console.log("Clic sur le bouton");
         if (window.LemonSqueezy && userId) {
             console.log("Ouverture du checkout avec ID:", CHECKOUT_ID);
-            window.LemonSqueezy.Url.Open(`https://app.lemonsqueezy.com/checkout/${CHECKOUT_ID}?data=${encodeURIComponent(JSON.stringify({ user_id: userId }))}`);
+            // Utiliser le format correct pour l'URL du checkout
+            const checkoutUrl = `https://rubenlink.lemonsqueezy.com/checkout/buy/${CHECKOUT_ID}`;
+            window.LemonSqueezy.Url.Open(checkoutUrl);
         } else {
             console.error("LemonSqueezy n'est pas initialisé ou userId manquant");
         }
@@ -42,36 +44,31 @@ const PremiumPage = () => {
 
         const initializeLemonSqueezy = () => {
             console.log("Initialisation de LemonSqueezy...");
-            if (typeof window !== 'undefined' && window.createLemonSqueezy) {
+            if (typeof window !== 'undefined') {
                 try {
                     console.log("Création de l'instance LemonSqueezy");
-                    window.createLemonSqueezy(); // Création de l'instance
-
-                    // Configurer après la création
-                    if (window.LemonSqueezy) {
-                        console.log("Configuration de LemonSqueezy");
-                        window.LemonSqueezy.Setup({
-                            eventHandler: async (event) => {
-                                console.log("Événement reçu:", event);
-                                switch (event) {
-                                    case 'CHECKOUT_OPENED':
-                                        console.log('Checkout ouvert');
-                                        break;
-                                    case 'CHECKOUT_CLOSED':
-                                        console.log('Checkout fermé');
-                                        break;
-                                    case 'CHECKOUT_COMPLETED':
-                                        console.log('Achat terminé !');
-                                        break;
-                                }
+                    window.createLemonSqueezy();
+                    console.log("Configuration de LemonSqueezy");
+                    window.LemonSqueezy.Setup({
+                        eventHandler: (event) => {
+                            console.log("Événement reçu:", event);
+                            switch (event) {
+                                case 'CHECKOUT_OPENED':
+                                    console.log('Checkout ouvert');
+                                    break;
+                                case 'CHECKOUT_CLOSED':
+                                    console.log('Checkout fermé');
+                                    break;
+                                case 'CHECKOUT_COMPLETED':
+                                    console.log('Achat terminé !');
+                                    // Ici vous pouvez rediriger l'utilisateur ou mettre à jour son statut
+                                    break;
                             }
-                        });
-                    }
+                        }
+                    });
                 } catch (error) {
                     console.error('Erreur lors de l\'initialisation de LemonSqueezy:', error);
                 }
-            } else {
-                console.error("createLemonSqueezy n'est pas disponible");
             }
         };
 
