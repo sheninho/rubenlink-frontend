@@ -21,31 +21,42 @@ const PremiumPage = () => {
             }
         };
 
+        useEffect(() => {
+            console.log("LemonSqueezy disponible:", window.createLemonSqueezy);
+            console.log("Script chargé:", isScriptLoaded);
+            console.log("userId:", userId);
+        }, [isScriptLoaded, userId]);
+        
         const initializeLemonSqueezy = () => {
-            // Check if LemonSqueezy is available in window
+            console.log("Initialisation de LemonSqueezy...");
             if (typeof window !== 'undefined' && window.createLemonSqueezy) {
                 try {
+                    console.log("Création de l'instance LemonSqueezy");
                     const lemonSqueezy = window.createLemonSqueezy();
                     if (lemonSqueezy && typeof lemonSqueezy.Setup === 'function') {
+                        console.log("Configuration de LemonSqueezy");
                         lemonSqueezy.Setup({
                             eventHandler: async (event) => {
+                                console.log("Événement reçu:", event);
                                 switch (event) {
                                     case 'CHECKOUT_OPENED':
-                                        console.log('Checkout opened');
+                                        console.log('Checkout ouvert');
                                         break;
                                     case 'CHECKOUT_CLOSED':
-                                        console.log('Checkout closed');
+                                        console.log('Checkout fermé');
                                         break;
                                     case 'CHECKOUT_COMPLETED':
-                                        console.log('Purchase completed!');
+                                        console.log('Achat terminé !');
                                         break;
                                 }
                             }
                         });
                     }
                 } catch (error) {
-                    console.error('Error initializing LemonSqueezy:', error);
+                    console.error('Erreur lors de l\'initialisation de LemonSqueezy:', error);
                 }
+            } else {
+                console.error("createLemonSqueezy n'est pas disponible");
             }
         };
 
@@ -135,7 +146,7 @@ const PremiumPage = () => {
                                 <div className="absolute -top-2 -right-2 w-full h-full bg-gradient-to-r 
                                     from-yellow-400 to-yellow-300 rounded-xl -z-10 animate-pulse"></div>
                                 <button
-                                    data-lemon-checkout="656828"
+                                    data-lemon-checkout="427639"
                                     data-custom-data={JSON.stringify({ user_id: userId })}
                                     className="w-full bg-white text-gray-900 py-4 rounded-xl 
                                         font-bold hover:bg-gray-50 transform transition duration-300 
