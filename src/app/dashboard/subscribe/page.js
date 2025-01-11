@@ -54,15 +54,21 @@ const PremiumPage = () => {
     // Gérer le clic sur le bouton
     const handleCheckout = () => {
         if (window.LemonSqueezy && userId) {
-            const checkoutUrl = `https://${STORE_URL}/checkout/buy/${VARIANT_ID}`;
-            window.LemonSqueezy.Url.Open(checkoutUrl);
+            // Utilisation de l'URL complète de checkout
+            const checkoutUrl = `https://rubenlink.lemonsqueezy.com/buy/d86407f9-44bb-405a-a455-b9636d502566`;
+
+            // Ajout des données utilisateur
+            const urlWithData = `${checkoutUrl}?data=${encodeURIComponent(JSON.stringify({ user_id: userId }))}`;
+
+            console.log("Opening checkout URL:", urlWithData);
+            window.LemonSqueezy.Url.Open(urlWithData);
         }
     };
 
     return (
         <>
-            <Script 
-                src="https://app.lemonsqueezy.com/js/lemon.js" 
+            <Script
+                src="https://app.lemonsqueezy.com/js/lemon.js"
                 onLoad={handleScriptLoad}
             />
 
