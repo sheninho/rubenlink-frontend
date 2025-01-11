@@ -1,58 +1,82 @@
-"use client";
 import React, { useEffect, useState } from 'react';
-import { Infinity, Zap, BarChart3, Clock, Sparkles } from 'lucide-react';
+import { Clock, BarChart3, Zap } from 'lucide-react';
 import axiosService from '@/app/services/axiosService';
 import { API_URL } from '@/app/services/authService';
 
 const PremiumPage = () => {
     const [userId, setUserId] = useState(null);
+    const [isScriptLoaded, setIsScriptLoaded] = useState(false);
 
     useEffect(() => {
-        // Récupérer l'utilisateur courant
+        let scriptElement = null;
+
         const getCurrentUser = async () => {
             try {
                 const response = await axiosService.get(`${API_URL}get-current-user/`);
-                console.log('Response:', response.data); // Pour le debug
-
                 setUserId(response.data.id);
             } catch (error) {
-                console.error('Erreur lors de la récupération de l\'utilisateur:', error);
-                console.log('Error details:', {
-                    data: error.response?.data
-                });
+                console.error('Error fetching current user:', error);
             }
         };
 
-        getCurrentUser();
-
-        // Charger le script LemonSqueezy
-        const script = document.createElement('script');
-        script.src = 'https://app.lemonsqueezy.com/js/lemon.js';
-        script.defer = true;
-        document.body.appendChild(script);
-
-        script.onload = () => {
-            window.createLemonSqueezy().Setup({
-                eventHandler: async (event) => {
-                    switch (event) {
-                        case 'CHECKOUT_OPENED':
-                            console.log('Checkout ouvert');
-                            break;
-                        case 'CHECKOUT_CLOSED':
-                            console.log('Checkout fermé');
-                            break;
-                        case 'CHECKOUT_COMPLETED':
-                            console.log('Achat effectué !');
-                            break;
+        const initializeLemonSqueezy = () => {
+            // Check if LemonSqueezy is available in window
+            if (typeof window !== 'undefined' && window.createLemonSqueezy) {
+                try {
+                    const lemonSqueezy = window.createLemonSqueezy();
+                    if (lemonSqueezy && typeof lemonSqueezy.Setup === 'function') {
+                        lemonSqueezy.Setup({
+                            eventHandler: async (event) => {
+                                switch (event) {
+                                    case 'CHECKOUT_OPENED':
+                                        console.log('Checkout opened');
+                                        break;
+                                    case 'CHECKOUT_CLOSED':
+                                        console.log('Checkout closed');
+                                        break;
+                                    case 'CHECKOUT_COMPLETED':
+                                        console.log('Purchase completed!');
+                                        // You might want to refresh user data here
+                                        await getCurrentUser();
+                                        break;
+                                }
+                            }
+                        });
                     }
+                } catch (error) {
+                    console.error('Error initializing LemonSqueezy:', error);
                 }
-            });
+            }
         };
 
-        return () => {
-            document.body.removeChild(script);
+        const loadLemonSqueezyScript = () => {
+            scriptElement = document.createElement('script');
+            scriptElement.src = 'https://app.lemonsqueezy.com/js/lemon.js';
+            scriptElement.defer = true;
+            
+            scriptElement.onload = () => {
+                setIsScriptLoaded(true);
+                initializeLemonSqueezy();
+            };
+            
+            scriptElement.onerror = (error) => {
+                console.error('Error loading LemonSqueezy script:', error);
+                setIsScriptLoaded(false);
+            };
+
+            document.body.appendChild(scriptElement);
         };
-    }, [userId]);
+
+        getCurrentUser();
+        loadLemonSqueezyScript();
+
+        // Cleanup function
+        return () => {
+            if (scriptElement && document.body.contains(scriptElement)) {
+                document.body.removeChild(scriptElement);
+            }
+        };
+    }, []);
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-violet-600 to-violet-500 p-4 md:p-8">
@@ -70,7 +94,6 @@ const PremiumPage = () => {
                     <div className="relative">
                         <div className="absolute -top-3 -right-3 w-full h-full bg-pink-400 rounded-3xl -z-10"></div>
                         <div className="relative bg-black text-white rounded-3xl border-4 border-black p-6 md:p-8">
-                            {/* Badge "Offre limitée" */}
                             <div className="absolute -top-4 -right-4 bg-yellow-400 text-black px-4 py-1 
                                 rounded-full font-bold transform rotate-12 border-2 border-black 
                                 text-sm md:text-base">
@@ -120,9 +143,9 @@ const PremiumPage = () => {
                                         disabled:opacity-50 disabled:cursor-not-allowed 
                                         flex items-center justify-center gap-2 text-lg
                                         active:transform-none active:bg-gray-100"
-                                    disabled={!userId}
+                                    disabled={!userId || !isScriptLoaded}
                                 >
-                                    Commencer maintenant
+                                    {!isScriptLoaded ? 'Chargement...' : 'Commencer maintenant'}
                                 </button>
                                 <p className="text-center text-sm text-gray-400 mt-3">
                                     Satisfait ou remboursé pendant 30 jours
