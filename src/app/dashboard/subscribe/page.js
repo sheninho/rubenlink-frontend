@@ -1,3 +1,4 @@
+"use client";
 import React, { useEffect, useState } from 'react';
 import { Clock, BarChart3, Zap } from 'lucide-react';
 import axiosService from '@/app/services/axiosService';
