@@ -4,10 +4,30 @@ import { Infinity, Zap, BarChart3, Clock, Sparkles } from 'lucide-react';
 
 const PremiumPage = () => {
     useEffect(() => {
+        // Charger le script LemonSqueezy
         const script = document.createElement('script');
-        script.src = 'https://gumroad.com/js/gumroad.js';
+        script.src = 'https://app.lemonsqueezy.com/js/lemon.js';
         script.defer = true;
         document.body.appendChild(script);
+
+        script.onload = () => {
+            window.createLemonSqueezy().Setup({
+                eventHandler: (event) => {
+                    switch (event) {
+                        case 'CHECKOUT_OPENED':
+                            console.log('Checkout ouvert');
+                            break;
+                        case 'CHECKOUT_CLOSED':
+                            console.log('Checkout fermé');
+                            break;
+                        case 'CHECKOUT_COMPLETED':
+                            console.log('Achat effectué !');
+                            // Vous pouvez rediriger l'utilisateur ou mettre à jour l'interface
+                            break;
+                    }
+                }
+            });
+        };
 
         return () => {
             document.body.removeChild(script);
@@ -71,18 +91,17 @@ const PremiumPage = () => {
                             <div className="relative">
                                 <div className="absolute -top-2 -right-2 w-full h-full bg-gradient-to-r 
                                     from-yellow-400 to-yellow-300 rounded-xl -z-10 animate-pulse"></div>
-                                <a
-                                    className="gumroad-button w-full bg-white text-gray-900 py-4 rounded-xl 
+                                <button
+                                    data-lemon-checkout="votre_variant_id"
+                                    className="w-full bg-white text-gray-900 py-4 rounded-xl 
                                         font-bold hover:bg-gray-50 transform transition duration-300 
                                         hover:-translate-y-1 hover:shadow-xl border-4 border-black 
                                         disabled:opacity-50 disabled:cursor-not-allowed 
                                         flex items-center justify-center gap-2 text-lg
                                         active:transform-none active:bg-gray-100"
-                                    href="https://shunikiem.gumroad.com/l/kosasq"
-                                    data-gumroad-single-product="true"
-                                    data-gumroad-overlay="true"
                                 >
-                                </a>
+                                    Commencer maintenant
+                                </button>
                                 <p className="text-center text-sm text-gray-400 mt-3">
                                     Satisfait ou remboursé pendant 30 jours
                                 </p>
