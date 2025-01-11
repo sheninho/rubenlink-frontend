@@ -8,25 +8,27 @@ const PremiumPage = () => {
     const [userId, setUserId] = useState(null);
     const [isScriptLoaded, setIsScriptLoaded] = useState(false);
 
+    // Premier useEffect pour les logs
+    useEffect(() => {
+        console.log("LemonSqueezy disponible:", window.createLemonSqueezy);
+        console.log("Script chargé:", isScriptLoaded);
+        console.log("userId:", userId);
+    }, [isScriptLoaded, userId]);
+
+    // Deuxième useEffect pour le chargement du script et l'initialisation
     useEffect(() => {
         let scriptElement = null;
 
         const getCurrentUser = async () => {
             try {
                 const response = await axiosService.get(`${API_URL}get-current-user/`);
-                console.log(response.data.id)
+                console.log(response.data.id);
                 setUserId(response.data.id);
             } catch (error) {
                 console.error('Error fetching current user:', error);
             }
         };
 
-        useEffect(() => {
-            console.log("LemonSqueezy disponible:", window.createLemonSqueezy);
-            console.log("Script chargé:", isScriptLoaded);
-            console.log("userId:", userId);
-        }, [isScriptLoaded, userId]);
-        
         const initializeLemonSqueezy = () => {
             console.log("Initialisation de LemonSqueezy...");
             if (typeof window !== 'undefined' && window.createLemonSqueezy) {
@@ -64,12 +66,12 @@ const PremiumPage = () => {
             scriptElement = document.createElement('script');
             scriptElement.src = 'https://app.lemonsqueezy.com/js/lemon.js';
             scriptElement.defer = true;
-            
+
             scriptElement.onload = () => {
                 setIsScriptLoaded(true);
                 initializeLemonSqueezy();
             };
-            
+
             scriptElement.onerror = (error) => {
                 console.error('Error loading LemonSqueezy script:', error);
                 setIsScriptLoaded(false);
@@ -81,7 +83,6 @@ const PremiumPage = () => {
         getCurrentUser();
         loadLemonSqueezyScript();
 
-        // Cleanup function
         return () => {
             if (scriptElement && document.body.contains(scriptElement)) {
                 document.body.removeChild(scriptElement);
