@@ -9,11 +9,9 @@ import DeleteModal from './DeleteModal';
 import CreateModal from './CreateModal';
 import EditModal from './EditModal';
 
-const DashboardPage = () => {
+const DashboardPage = ({accountCodesLimit}) => {
     const router = useRouter();
-    const accountLimits = {
-        codesLimit: 100
-    };
+    const accountLimits = accountCodesLimit
 
     const [codes, setCodes] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -116,7 +114,7 @@ const DashboardPage = () => {
         return "À l'instant";
     };
 
-    const canCreateNewCode = codes.length < accountLimits.codesLimit;
+    const canCreateNewCode = codes.length < accountLimits;
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-violet-600 to-violet-500">

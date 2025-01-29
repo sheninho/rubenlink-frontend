@@ -8,7 +8,6 @@ import ExpiredDashboard from './ExpiredDashboard';
 
 const DashboardRouter = () => {
     const { subscriptionData, loading, error } = useSubscription();
-    console.log('subscriptionData:', subscriptionData);
 
     if (loading) {
         return (
@@ -46,13 +45,18 @@ const DashboardRouter = () => {
         trial: (
             <TrialDashboard
                 remainingDays={subscriptionData.remaining_days || 0}
+                codesLimit={subscriptionData.codes_limit || 0}
             />
         ),
         active: (
-            <ActiveDashboard />
+            <ActiveDashboard
+                codesLimit={subscriptionData.codes_limit || 0}
+            />
         ),
         expired: (
-            <ExpiredDashboard />
+            <ExpiredDashboard
+                codesLimit={subscriptionData.codes_limit || 0}
+            />
         )
     };
 
