@@ -1,3 +1,4 @@
+// components/DashboardRouter.js
 "use client";
 import React from 'react';
 import { useSubscription } from '../hooks/useSubscription';
@@ -27,7 +28,7 @@ const DashboardRouter = () => {
         );
     }
 
-    if (!subscriptionData.status || 
+    if (!subscriptionData.status ||
         !['trial', 'active', 'expired'].includes(subscriptionData.status)) {
         return (
             <div className="min-h-screen bg-gradient-to-br from-violet-600 to-violet-500 p-4">
@@ -40,31 +41,21 @@ const DashboardRouter = () => {
         );
     }
 
-    switch (subscriptionData.status) {
-        case 'trial':
-            return (
-                <TrialDashboard 
-                    remainingDays={subscriptionData.remaining_days || 0}
-                    trialStartDate={subscriptionData.trial_start_date}
-                />
-            );
-        case 'active':
-            return (
-                <ActiveDashboard 
-                    remainingDays={subscriptionData.remaining_days || 0}
-                    subscriptionEndDate={subscriptionData.subscription_end_date}
-                />
-            );
-        case 'expired':
-            return (
-                <ExpiredDashboard 
-                    codesLimit={subscriptionData.codes_limit || 0}
-                    subscriptionEndDate={subscriptionData.subscription_end_date}
-                />
-            );
-        default:
-            return null;
-    }
+    const dashboardComponents = {
+        trial: (
+            <TrialDashboard
+                remainingDays={subscriptionData.remaining_days || 0}
+            />
+        ),
+        active: (
+            <ActiveDashboard />
+        ),
+        expired: (
+            <ExpiredDashboard />
+        )
+    };
+
+    return dashboardComponents[subscriptionData.status] || null;
 };
 
 export default DashboardRouter;

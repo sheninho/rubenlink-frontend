@@ -6,7 +6,7 @@ import axiosService from '@/app/services/axiosService';
 import axios from 'axios';
 import { API_URL } from '@/app/services/authService';
 
-const ExpiredDashboard = ({ codesLimit = 100, subscriptionEndDate }) => {
+const ExpiredDashboard = () => {
     const router = useRouter();
     const [codes, setCodes] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
