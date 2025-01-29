@@ -8,6 +8,9 @@ import { API_URL } from '@/app/services/authService';
 
 const ExpiredDashboard = () => {
     const router = useRouter();
+    const accountLimits = {
+        codesLimit: 100
+    };
     const [codes, setCodes] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);

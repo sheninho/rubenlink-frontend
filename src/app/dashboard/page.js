@@ -8,6 +8,7 @@ import ExpiredDashboard from './ExpiredDashboard';
 
 const DashboardRouter = () => {
     const { subscriptionData, loading, error } = useSubscription();
+    console.log('subscriptionData:', subscriptionData);
 
     if (loading) {
         return (
