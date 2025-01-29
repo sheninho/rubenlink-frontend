@@ -9,7 +9,7 @@ import DeleteModal from './DeleteModal';
 import CreateModal from './CreateModal';
 import EditModal from './EditModal';
 
-const DashboardPage = () => {
+const DashboardPage = ({ codesLimit }) => {
     const router = useRouter();
     const accountLimits = codesLimit
 
