@@ -55,10 +55,7 @@ const DashboardRouter = () => {
             />
         ),
         expired: (
-            <ExpiredDashboard 
-                // codesLimit={subscriptionData.codes_limit || 0}
-                subscriptionEndDate={subscriptionData.subscription_end_date}
-            />
+            <ExpiredDashboard/>
         )
     };
 
