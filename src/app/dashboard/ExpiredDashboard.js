@@ -88,18 +88,7 @@ const ExpiredDashboard = () => {
 
                                 <div className="relative group inline-block mt-4">
 
-                                    <div className="absolute inset-0 bg-gradient-to-r from-blue-400 via-blue-500 to-blue-400 rounded-xl blur-md group-hover:blur-lg transition-all duration-300 opacity-75" />                                    {/* <button
-                                        onClick={() => router.push("/dashboard/subscribe")}
-                                        className="relative px-6 py-3 bg-red-500 text-white rounded-xl font-bold 
-                        transform transition-all duration-300
-                        hover:bg-red-600 hover:-translate-y-1 
-                        active:translate-y-0 active:bg-red-700
-                        flex items-center gap-2 border-2 border-red-300
-                        text-sm md:text-base"
-                                    >
-                                        <Sparkles className="w-5 h-5" />
-                                        Souscrire maintenant
-                                    </button> */}
+                                    <div className="absolute inset-0 bg-gradient-to-r from-blue-400 via-blue-500 to-blue-400 rounded-xl blur-md group-hover:blur-lg transition-all duration-300 opacity-75" />
                                     <button
                                         onClick={() => router.push("/dashboard/subscribe")}
                                         className="relative px-6 py-3 bg-blue-500 text-white rounded-xl font-bold 
