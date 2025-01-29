@@ -9,9 +9,9 @@ import DeleteModal from './DeleteModal';
 import CreateModal from './CreateModal';
 import EditModal from './EditModal';
 
-const DashboardPage = ({accountCodesLimit}) => {
+const DashboardPage = () => {
     const router = useRouter();
-    const accountLimits = accountCodesLimit
+    const accountLimits = codesLimit
 
     const [codes, setCodes] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -139,7 +139,7 @@ const DashboardPage = ({accountCodesLimit}) => {
                             <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-xl -z-10" />
                             <button
                                 onClick={() => setIsCreateModalOpen(true)}
-                                disabled={codes.length >= 100}
+                                disabled={codes.length >= accountLimits}
                                 className="h-full px-4 py-2 md:py-3 bg-black text-white rounded-xl font-bold 
                                     hover:bg-gray-800 transform transition hover:-translate-y-1 
                                     flex items-center gap-2 border-4 border-black min-w-[90px]

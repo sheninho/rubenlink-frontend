@@ -9,11 +9,9 @@ import DeleteModal from './DeleteModal';
 import CreateModal from './CreateModal';
 import EditModal from './EditModal';
 
-const TrialDashboard = ({ remainingDays }) => {
+const TrialDashboard = ({ remainingDays, codesLimit }) => {
     const router = useRouter();
-    const accountLimits = {
-        codesLimit: 100
-    };
+    const accountLimits = codesLimit
 
     const [codes, setCodes] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -116,7 +114,7 @@ const TrialDashboard = ({ remainingDays }) => {
         return "À l'instant";
     };
 
-    const canCreateNewCode = codes.length < accountLimits.codesLimit;
+    const canCreateNewCode = codes.length < accountLimits;
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-violet-600 to-violet-500">
@@ -178,7 +176,7 @@ const TrialDashboard = ({ remainingDays }) => {
                                 <div className="absolute -top-2 -right-2 w-full h-full bg-yellow-400 rounded-xl -z-10" />
                                 <button
                                     onClick={() => setIsCreateModalOpen(true)}
-                                    disabled={codes.length >= 100}
+                                    disabled={codes.length >= accountLimits}
                                     className="h-full px-4 py-2 md:py-3 bg-black text-white rounded-xl font-bold 
                                         hover:bg-gray-800 transform transition hover:-translate-y-1 
                                         flex items-center gap-2 border-4 border-black min-w-[90px]
