@@ -40,29 +40,31 @@ const DashboardRouter = () => {
         );
     }
 
-    const dashboardComponents = {
-        trial: () => (
-            <TrialDashboard 
-                remainingDays={subscriptionData.remaining_days || 0}
-                trialStartDate={subscriptionData.trial_start_date}
-            />
-        ),
-        active: () => (
-            <ActiveDashboard 
-                remainingDays={subscriptionData.remaining_days || 0}
-                subscriptionEndDate={subscriptionData.subscription_end_date}
-            />
-        ),
-        expired: () => (
-            <ExpiredDashboard 
-                codesLimit={subscriptionData.codes_limit || 0}
-                subscriptionEndDate={subscriptionData.subscription_end_date}
-            />
-        )
-    };
-
-    const Component = dashboardComponents[subscriptionData.status];
-    return Component ? <Component /> : null;
+    switch (subscriptionData.status) {
+        case 'trial':
+            return (
+                <TrialDashboard 
+                    remainingDays={subscriptionData.remaining_days || 0}
+                    trialStartDate={subscriptionData.trial_start_date}
+                />
+            );
+        case 'active':
+            return (
+                <ActiveDashboard 
+                    remainingDays={subscriptionData.remaining_days || 0}
+                    subscriptionEndDate={subscriptionData.subscription_end_date}
+                />
+            );
+        case 'expired':
+            return (
+                <ExpiredDashboard 
+                    codesLimit={subscriptionData.codes_limit || 0}
+                    subscriptionEndDate={subscriptionData.subscription_end_date}
+                />
+            );
+        default:
+            return null;
+    }
 };
 
 export default DashboardRouter;
