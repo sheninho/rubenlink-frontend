@@ -167,7 +167,7 @@ const TrialDashboard = ({ remainingDays }) => {
                             </h1>
                             {!isLoading &&
                                 <p className="text-white text-sm opacity-90">
-                                    {codes.length} / 100 Rubenlink créés
+                                    {codes.length} / {accountLimits} Rubenlink créés
                                 </p>
                             }
                         </div>

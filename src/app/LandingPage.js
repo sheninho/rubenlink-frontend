@@ -1,5 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Mic, Loader2, AlertTriangle, CheckCircle2, FileText } from 'lucide-react';
+import {
+    ArrowRight,
+    Mic,
+    Loader2,
+    AlertTriangle,
+    CheckCircle2,
+    FileText,
+} from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import axiosService from '@/app/services/axiosService';
 import { API_URL } from '@/app/services/authService';
@@ -9,48 +16,56 @@ const LandingPage = () => {
     const [code, setCode] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
-    const [progress, setProgress] = useState(0);
 
+    // Calcul direct de la progression (0 à 100) en fonction de la longueur du code
+    const progress = (code.length / 5) * 100;
+
+    // Vibrations quand on atteint 5 caractères (optionnel, selon navigateur)
     useEffect(() => {
-        setProgress((code.length / 5) * 100);
+        if (code.length === 5 && 'vibrate' in navigator) {
+            navigator.vibrate(50);
+        }
     }, [code]);
 
+    // Message dynamique de progression
     const getProgressMessage = () => {
         switch (code.length) {
             case 0:
-                return "Entrez votre Rubenlink !";
+                return 'Entrez votre Rubenlink !';
             case 1:
-                return "Super début ! Encore 4...";
+                return 'Super début ! Encore 4...';
             case 2:
-                return "Vous y êtes presque !";
+                return 'Vous y êtes presque !';
             case 3:
-                return "Plus que 2 caractères...";
+                return 'Plus que 2 caractères...';
             case 4:
-                return "Le dernier, vous pouvez le faire !";
+                return 'Le dernier, vous pouvez le faire !';
             case 5:
                 return "Parfait ! C'est parti !";
             default:
-                return "";
+                return '';
         }
     };
 
+    // Segments colorés de la progress bar
     const getProgressColors = () => {
         const colors = [
             'bg-violet-500',
             'bg-pink-500',
             'bg-yellow-500',
             'bg-cyan-500',
-            'bg-green-500'
+            'bg-green-500',
         ];
         return colors.map((color, index) => (
             <div
                 key={index}
-                className={`h-3 w-full first:rounded-l-full last:rounded-r-full transition-all duration-300 
-                    ${index < code.length ? color : 'bg-gray-200'}`}
+                className={`h-3 w-full first:rounded-l-full last:rounded-r-full transition-all duration-300 ${index < code.length ? color : 'bg-gray-200'
+                    }`}
             />
         ));
     };
 
+    // Soumission du formulaire
     const handleSubmit = async (e) => {
         e.preventDefault();
         if (!code.trim() || code.length < 5) return;
@@ -59,24 +74,24 @@ const LandingPage = () => {
         setError('');
 
         try {
-            const response = await axiosService.get(`${API_URL}redirect/${code.trim()}/`);
+            const response = await axiosService.get(
+                `${API_URL}redirect/${code.trim()}/`
+            );
             if (response.data.success) {
+                // Ouvre le lien dans un nouvel onglet
                 window.open(response.data.destination_url, '_blank', 'noopener,noreferrer');
             }
-        } catch (error) {
-            setError(error.response?.data?.error || "Code invalide ou expiré");
+        } catch (err) {
+            // Gestion améliorée de l'erreur
+            if (!err.response) {
+                setError("Impossible de joindre le serveur, réessayez plus tard.");
+            } else {
+                setError(err.response.data?.error || 'Code invalide ou expiré');
+            }
         } finally {
             setIsLoading(false);
         }
     };
-
-    useEffect(() => {
-        if (code.length === 5) {
-            if ('vibrate' in navigator) {
-                navigator.vibrate(50);
-            }
-        }
-    }, [code]);
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-violet-600 to-violet-500 p-4 md:p-8">
@@ -95,18 +110,26 @@ const LandingPage = () => {
 
                         <form onSubmit={handleSubmit} className="space-y-6">
                             <div className="space-y-4">
-                                <div className="flex gap-1">
-                                    {getProgressColors()}
-                                </div>
+                                {/* Barre de progression */}
+                                <div className="flex gap-1">{getProgressColors()}</div>
 
+                                {/* Message de progression */}
                                 <div className="text-center font-medium text-gray-600 h-6 transition-opacity duration-300">
                                     {getProgressMessage()}
                                 </div>
 
+                                {/* Champ texte pour le code */}
                                 <div className="relative">
-                                    <div className={`absolute -top-2 -right-2 w-full h-full bg-cyan-400 rounded-xl -z-10 
-                                        transform transition-all duration-300 ${code.length === 5 ? 'scale-105' : ''}`}></div>
+                                    <div
+                                        className={`absolute -top-2 -right-2 w-full h-full bg-cyan-400 rounded-xl -z-10 
+                    transform transition-all duration-300 ${code.length === 5 ? 'scale-105' : ''}`}
+                                    ></div>
+
+                                    <label htmlFor="rubenlink-code" className="sr-only">
+                                        Rubenlink Code
+                                    </label>
                                     <input
+                                        id="rubenlink-code"
                                         type="text"
                                         placeholder="Ex: R7K9M"
                                         value={code}
@@ -118,16 +141,17 @@ const LandingPage = () => {
                                             }
                                         }}
                                         className={`w-full px-4 py-4 text-lg bg-white border-4 border-black rounded-xl 
-                                            focus:outline-none uppercase disabled:bg-gray-50 text-center tracking-wider
-                                            transition-all duration-300 text-gray-900
-                                            ${code.length === 5 ? 'scale-105 font-bold' : ''}`}
+                      focus:outline-none uppercase disabled:bg-gray-50 text-center tracking-wider
+                      transition-all duration-300 text-gray-900
+                      ${code.length === 5 ? 'scale-105 font-bold' : ''}`}
                                         disabled={isLoading}
                                         style={{
-                                            letterSpacing: `${0.5 + (progress * 0.01)}em`,
-                                            transform: `scale(${1 + (progress * 0.0002)})`
+                                            letterSpacing: `${0.5 + progress * 0.01}em`,
+                                            transform: `scale(${1 + progress * 0.0002})`,
                                         }}
                                     />
 
+                                    {/* Icône check quand le code est complet et valide */}
                                     {code.length === 5 && !error && !isLoading && (
                                         <div className="absolute right-4 top-1/2 -translate-y-1/2">
                                             <CheckCircle2 className="w-6 h-6 text-green-500" />
@@ -135,6 +159,7 @@ const LandingPage = () => {
                                     )}
                                 </div>
 
+                                {/* Message d'erreur éventuel */}
                                 {error && (
                                     <div className="flex items-center gap-2 text-red-600 text-sm justify-center animate-shake">
                                         <AlertTriangle className="w-4 h-4" />
@@ -143,14 +168,15 @@ const LandingPage = () => {
                                 )}
                             </div>
 
+                            {/* Bouton principal de soumission */}
                             <button
                                 type="submit"
                                 disabled={isLoading || code.length < 5}
                                 className={`w-full bg-black text-white py-4 rounded-xl font-bold text-lg 
-                                    hover:bg-gray-800 transform transition-all duration-300 
-                                    flex items-center justify-center gap-2 
-                                    disabled:bg-gray-700 disabled:cursor-not-allowed
-                                    ${code.length === 5 ? 'hover:-translate-y-1 shadow-lg' : ''}`}
+                  hover:bg-gray-800 transform transition-all duration-300 
+                  flex items-center justify-center gap-2 
+                  disabled:bg-gray-700 disabled:cursor-not-allowed
+                  ${code.length === 5 ? 'hover:-translate-y-1 shadow-lg' : ''}`}
                             >
                                 {isLoading ? (
                                     <>
@@ -159,27 +185,35 @@ const LandingPage = () => {
                                     </>
                                 ) : (
                                     <>
-                                        <ArrowRight className={`w-6 h-6 transition-transform duration-300
-                                            ${code.length === 5 ? 'group-hover:translate-x-1' : ''}`} />
-                                        {code.length === 5 ? "Go !!!" : "Entrez le Rubenlink complet"}
+                                        <ArrowRight
+                                            className={`w-6 h-6 transition-transform duration-300 ${code.length === 5 ? 'group-hover:translate-x-1' : ''
+                                                }`}
+                                        />
+                                        {code.length === 5
+                                            ? 'Go !!!'
+                                            : 'Entrez le Rubenlink complet'}
                                     </>
                                 )}
                             </button>
 
+                            {/* Séparateur "ou" */}
                             <div className="relative text-center">
                                 <div className="absolute inset-0 flex items-center">
                                     <div className="w-full border-t-4 border-black border-dashed"></div>
                                 </div>
-                                <span className="relative bg-white px-4 text-lg font-bold text-gray-900">ou</span>
+                                <span className="relative bg-white px-4 text-lg font-bold text-gray-900">
+                                    ou
+                                </span>
                             </div>
 
+                            {/* Bouton secondaire pour se créer un compte / tableau de bord */}
                             <div className="relative">
                                 <div className="absolute -top-2 -right-2 w-full h-full bg-pink-400 rounded-xl -z-10"></div>
                                 <button
                                     type="button"
                                     onClick={() => router.push('/dashboard')}
                                     className="w-full bg-white border-4 border-black py-4 rounded-xl font-bold text-lg 
-                                        hover:bg-gray-50 transform transition hover:-translate-y-1 text-gray-900"
+                    hover:bg-gray-50 transform transition hover:-translate-y-1 text-gray-900"
                                 >
                                     Créer mon propre Rubenlink
                                 </button>
@@ -188,6 +222,7 @@ const LandingPage = () => {
                     </div>
                 </div>
 
+                {/* Section de présentation / mise en avant */}
                 <div className="mt-12 space-y-6">
                     <div className="text-center text-white mb-8">
                         <h2 className="text-4xl md:text-5xl font-bold mb-4">
@@ -205,9 +240,15 @@ const LandingPage = () => {
 
                             <div className="mb-4 p-3 bg-gray-50 rounded-lg">
                                 <div className="flex items-center justify-center gap-3 text-sm">
-                                    <span className="font-mono text-gray-500 truncate">shop.example.com/products/12345</span>
-                                    <span className="font-mono text-gray-900 flex-shrink-0">devient</span>
-                                    <span className="font-mono font-bold text-violet-600">R7K9M</span>
+                                    <span className="font-mono text-gray-500 truncate">
+                                        shop.example.com/products/12345
+                                    </span>
+                                    <span className="font-mono text-gray-900 flex-shrink-0">
+                                        devient
+                                    </span>
+                                    <span className="font-mono font-bold text-violet-600">
+                                        R7K9M
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -226,9 +267,12 @@ const LandingPage = () => {
                                         1
                                     </div>
                                     <div>
-                                        <h4 className="font-semibold mb-1 text-gray-900">Montrez le Rubenlink à l&apos;écran</h4>
+                                        <h4 className="font-semibold mb-1 text-gray-900">
+                                            Montrez le Rubenlink à l&apos;écran
+                                        </h4>
                                         <p className="text-sm text-gray-600">
-                                            Pour que vos viewers puissent facilement le voir et le retenir
+                                            Pour que vos viewers puissent facilement le voir et le
+                                            retenir
                                         </p>
                                     </div>
                                 </div>
@@ -238,7 +282,9 @@ const LandingPage = () => {
                                         2
                                     </div>
                                     <div>
-                                        <h4 className="font-semibold mb-1 text-gray-900">Partagez dans les commentaires</h4>
+                                        <h4 className="font-semibold mb-1 text-gray-900">
+                                            Partagez dans les commentaires
+                                        </h4>
                                         <p className="text-sm text-gray-600">
                                             En réponse aux questions de vos viewers
                                         </p>
@@ -264,11 +310,13 @@ const LandingPage = () => {
                             <button
                                 onClick={() => router.push('/login')}
                                 className="bg-white text-black px-6 py-3 rounded-xl font-bold hover:bg-gray-100 
-                                    transform transition hover:-translate-y-1"
+                  transform transition hover:-translate-y-1"
                             >
                                 Commencer gratuitement
                             </button>
-                            <p className="text-sm mt-3 text-gray-400">1 mois d&apos;essai gratuit sans engagement</p>
+                            <p className="text-sm mt-3 text-gray-400">
+                                1 mois d&apos;essai gratuit sans engagement
+                            </p>
                         </div>
                     </div>
                 </div>
