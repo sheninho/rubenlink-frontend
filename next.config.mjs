@@ -1,14 +1,8 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-    reactStrictMode: true,
-    // Configuration basique
-    experimental: {
-        // Options expérimentales si nécessaire
-    },
-    // Autres configurations standards si nécessaire
-    // webpack: (config, { isServer }) => {
-    //   return config
-    // },
-};
+import createNextIntlPlugin from "next-intl/plugin";
 
-export default nextConfig;
+const withNextIntl = createNextIntlPlugin();
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {};
+
+export default withNextIntl(nextConfig);

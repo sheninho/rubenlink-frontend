@@ -1,0 +1,66 @@
+{
+    "HomePage": {
+        "title": "RubenLink",
+        "enterCode": "Entrez votre Rubenlink !",
+        "progress": {
+            "start": "Super début ! Encore 4...",
+            "almostThere": "Vous y êtes presque !",
+            "twoMore": "Plus que 2 caractères...",
+            "lastOne": "Le dernier, vous pouvez le faire !",
+            "perfect": "Parfait ! C'est parti !"
+        },
+        "input": {
+            "placeholder": "Ex: R7K9M",
+            "label": "Code Rubenlink"
+        },
+        "errors": {
+            "serverError": "Impossible de joindre le serveur, réessayez plus tard.",
+            "invalidCode": "Code invalide ou expiré"
+        },
+        "buttons": {
+            "submit": {
+                "loading": "Redirection...",
+                "ready": "Go !!!",
+                "incomplete": "Entrez le Rubenlink complet"
+            },
+            "or": "ou",
+            "create": "Créer mon propre Rubenlink"
+        },
+        "hero": {
+            "title": "Vous aussi, vous avez du mal à partager vos liens sur TikTok ?",
+            "subtitle": "Bonne nouvelle : on a LA solution pour vous simplifier la vie."
+        },
+        "features": {
+            "shortCode": {
+                "title": "Transformez vos liens en codes courts de 5 caractères",
+                "example": {
+                    "before": "shop.example.com/products/12345",
+                    "becomes": "devient"
+                }
+            },
+            "usage": {
+                "title": "2 façons de profiter de votre Rubenlink sur TikTok",
+                "display": {
+                    "title": "Montrez le Rubenlink à l'écran",
+                    "description": "Pour que vos viewers puissent facilement le voir et le retenir"
+                },
+                "share": {
+                    "title": "Partagez dans les commentaires",
+                    "description": "En réponse aux questions de vos viewers"
+                }
+            }
+        },
+        "cta": {
+            "title": "Boostez votre présence sur TikTok",
+            "subtitle": "Voici les fonctionnalités incluses avec RubenLink :",
+            "features": {
+                "links": "Créez jusqu'à 100 Rubenlink",
+                "stats": "Statistiques détaillées des clics",
+                "management": "Gestion avancée de vos Rubenlink",
+                "support": "Support réactif"
+            },
+            "button": "Commencer gratuitement",
+            "trial": "1 mois d'essai gratuit sans engagement"
+        }
+    }
+}

@@ -1,0 +1,66 @@
+{
+    "HomePage": {
+        "title": "RubenLink",
+        "enterCode": "Enter your Rubenlink!",
+        "progress": {
+            "start": "Great start! 4 more...",
+            "almostThere": "Almost there!",
+            "twoMore": "Just 2 more characters...",
+            "lastOne": "Last one, you can do it!",
+            "perfect": "Perfect! Let's go!"
+        },
+        "input": {
+            "placeholder": "Ex: R7K9M",
+            "label": "Rubenlink Code"
+        },
+        "errors": {
+            "serverError": "Unable to reach server, please try again later.",
+            "invalidCode": "Invalid or expired code"
+        },
+        "buttons": {
+            "submit": {
+                "loading": "Redirecting...",
+                "ready": "Go!!!",
+                "incomplete": "Enter complete Rubenlink"
+            },
+            "or": "or",
+            "create": "Create my own Rubenlink"
+        },
+        "hero": {
+            "title": "Having trouble sharing your links on TikTok?",
+            "subtitle": "Good news: we have THE solution to make your life easier."
+        },
+        "features": {
+            "shortCode": {
+                "title": "Transform your links into 5-character codes",
+                "example": {
+                    "before": "shop.example.com/products/12345",
+                    "becomes": "becomes"
+                }
+            },
+            "usage": {
+                "title": "2 ways to use your Rubenlink on TikTok",
+                "display": {
+                    "title": "Show the Rubenlink on screen",
+                    "description": "So your viewers can easily see and remember it"
+                },
+                "share": {
+                    "title": "Share in comments",
+                    "description": "In response to your viewers' questions"
+                }
+            }
+        },
+        "cta": {
+            "title": "Boost your TikTok presence",
+            "subtitle": "Here are the features included with RubenLink:",
+            "features": {
+                "links": "Create up to 100 Rubenlinks",
+                "stats": "Detailed click statistics",
+                "management": "Advanced Rubenlink management",
+                "support": "Responsive support"
+            },
+            "button": "Start for free",
+            "trial": "1 month free trial, no commitment"
+        }
+    }
+}

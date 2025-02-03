@@ -1,7 +1,7 @@
-// RootLayout.js
 import { Inter } from 'next/font/google'
 import './globals.css'
-import AuthProvider from './context/AuthContext'
+import { NextIntlClientProvider } from 'next-intl'
+import { getLocale, getMessages } from 'next-intl/server'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -10,13 +10,16 @@ export const metadata = {
   description: 'Link as code sharing app',
 }
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const locale = await getLocale()
+  const messages = await getMessages()
+
   return (
-    <html lang="en">
+    <html lang={locale}>
       <body className={inter.className}>
-        <AuthProvider>
+        <NextIntlClientProvider messages={messages}>
           {children}
-        </AuthProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   )
