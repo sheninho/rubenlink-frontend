@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 // On ne peut pas utiliser useAuth() directement ici car c'est un hook
 // Nous allons plutôt créer une fonction de déconnexion réutilisable
 const handleLogout = async () => {
-    const router = useRouter();
     try {
         // Supprimer les cookies via l'API
         await axios.post('/api/auth/logout');
@@ -13,9 +12,6 @@ const handleLogout = async () => {
         // Nettoyer le localStorage si nécessaire
         localStorage.removeItem('accessToken');
         localStorage.removeItem('refreshToken');
-
-        // Redirection vers la page de connexion
-        router.push('/login');
     } catch (error) {
         console.error('Erreur lors de la déconnexion:', error);
     }
