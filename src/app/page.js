@@ -1,6 +1,7 @@
 "use client";
 import { useState } from 'react';
 import LandingPage from './LandingPage';
+import DashboardRouter from './dashboard/page';
 
 export default function Home() {
 

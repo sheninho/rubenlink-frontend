@@ -1,9 +1,11 @@
 import axios from 'axios';
 import { API_URL } from './authService';
+import { useRouter } from 'next/navigation';
 
 // On ne peut pas utiliser useAuth() directement ici car c'est un hook
 // Nous allons plutôt créer une fonction de déconnexion réutilisable
 const handleLogout = async () => {
+    const router = useRouter();
     try {
         // Supprimer les cookies via l'API
         await axios.post('/api/auth/logout');
@@ -67,7 +69,7 @@ axiosService.interceptors.response.use(
             } catch (refreshError) {
                 // Si le refresh échoue, déconnecter l'utilisateur
                 console.error('Erreur lors du rafraîchissement du token:', refreshError);
-                // handleLogout();
+                handleLogout();
                 return Promise.reject(refreshError);
             }
         }
